@@ -25,6 +25,7 @@ The official app does not store the battery you picked. Every time its charge sc
 - **Runs with the screen off** while charging, with a notification when a channel finishes or reports an error
 - **Charge, storage and discharge** for LiPo, LiHV, Li-ion and LiFe
 - **Five displays** to choose from: small batteries, big numbers, one battery, a table, or a layout like the charger's own screen
+- **Buttons that show what is happening:** Charge becomes Stop only after the charger confirms it started. The motion turns off if your phone is set to remove animations
 - **7 languages:** English, Hebrew, Russian, Arabic, Chinese, French and Spanish
 - **No account and no internet access.** The app does not ask for the internet permission
 
@@ -73,7 +74,7 @@ LiPo batteries can catch fire. Check the type, cell count and current before eve
 - [PROTOCOL.md](PROTOCOL.md) describes the Bluetooth protocol
 - `app.html` is the interface and safety logic, `proto.js` the frames, `lang.js` the texts, `src/` the Android Bluetooth layer
 - `bash build.sh` builds the app on Ubuntu. The packages it needs are listed at the top of the file
-- Tests: `node test/t.js` for the protocol; `node test/ui.js`, `node test/link.js` and `node test/fit.js` run the interface against a simulated charger (they need Playwright)
+- Tests: `node test/t.js` for the protocol; `node test/ui.js`, `node test/link.js`, `node test/fit.js` and `node test/anim.js` run the interface against a simulated charger (they need Playwright)
 
 Translation fixes are welcome, they are all in `lang.js`.
 
