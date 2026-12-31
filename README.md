@@ -16,14 +16,15 @@ The official app does not store the battery you picked. Every time its charge sc
 
 ## Features
 
-- **Saved batteries:** name, type, cell count, capacity and charge current, remembered for each channel
+- **Saved batteries:** name, type, cell count, capacity, charge current and discharge current, remembered for each channel
 - **Both channels on one screen**, no scrolling
 - **Every cell:** voltage, estimated percentage and internal resistance
 - **Checks before starting:** it will not start if the cell count or cell voltages do not match the battery you chose
 - **Checks after starting:** if the charger reports a different type, voltage or cell count, the app sends a stop command and warns you
 - **Reconnects by itself** when the Bluetooth link drops
 - **Runs with the screen off** while charging, with a notification when a channel finishes or reports an error
-- **Charge and storage** for LiPo, LiHV, Li-ion and LiFe
+- **Charge, storage and discharge** for LiPo, LiHV, Li-ion and LiFe
+- **Five displays** to choose from: small batteries, big numbers, one battery, a table, or a layout like the charger's own screen
 - **7 languages:** English, Hebrew, Russian, Arabic, Chinese, French and Spanish
 - **No account and no internet access.** The app does not ask for the internet permission
 
@@ -32,6 +33,10 @@ The official app does not store the battery you picked. Every time its charge sc
 Taken from the app with demo data.
 
 ![Screens](images/screens.png)
+
+The five displays:
+
+![Displays](images/views.png)
 
 ## Install
 
@@ -48,6 +53,7 @@ Want to look around first? Tap the **ChargeDeck** title and choose **Demo withou
 ## Good to know
 
 - The stop command in the charger's protocol does not name a channel. ChargeDeck checks both channels after every stop and tells you if the other one stopped too.
+- Discharge stops at 3.60 V per cell for LiPo. The charger can only discharge 15 W per channel, so a 6S pack discharges at about 0.6 A and takes hours. The charger gets hot while discharging: keep its vents clear.
 - The cell percentage is estimated from voltage, so it reads high while charging.
 - Resistance appears only after the charger has measured it.
 - There is no firmware update in this app, on purpose.

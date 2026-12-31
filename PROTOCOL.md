@@ -38,7 +38,7 @@ Every `A5` after the first byte is sent twice. All numbers are little endian.
 | 3 | 1 | connection, copied from the status reply |
 | 4 | 4 | target voltage per cell, mV |
 | 8 | 4 | current, mA |
-| 12 | 17 | zeros for charge and storage |
+| 12 | 17 | zeros for charge, storage and discharge |
 | 29 | 1 | cell count |
 
 ## Status reply (offsets in the whole frame)
@@ -46,7 +46,7 @@ Every `A5` after the first byte is sent twice. All numbers are little endian.
 | Offset | Size | Meaning |
 |---|---|---|
 | 5 | 1 | channel |
-| 6 | 1 | state: 0 idle, 1 charging, 3 complete, 6 and 7 storage, 8 storage complete |
+| 6 | 1 | state: 0 idle, 1 charging, 3 complete, 4 discharging, 5 discharge complete, 6 and 7 storage, 8 storage complete |
 | 7 | 2 | input voltage, mV |
 | 9 | 1 | battery type |
 | 10 | 1 | cell count |
@@ -55,7 +55,7 @@ Every `A5` after the first byte is sent twice. All numbers are little endian.
 | 13, 14, 15 | 1 each | hours, minutes, seconds |
 | 16 | 1 | error code |
 | 17 | 1 | connection: 0 = main and balance plugs |
-| 20 | 2 | output power, W |
+| 20 | 2 | output power, W, signed (negative while discharging) |
 | 22 | 2 | output voltage, mV |
 | 24 | 2 | target voltage per cell, mV |
 | 26 | 4 | target current, mA |

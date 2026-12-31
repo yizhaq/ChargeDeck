@@ -50,7 +50,7 @@ function run(f){
   for(let k=0;k<6;k++){const i=47+k*2;if(i+1<f.length-2){const v=u16(f,i);cells.push(v===0xFFFF?0:v)}}
   for(let k=0;k<6;k++){const i=59+k*2;if(i+1<f.length-2){const v=u16(f,i);res.push(v===0xFFFF?0:v)}}
   return {ch:f[5],status:f[6],vin:u16(f,7),type:f[9]&0x7F,cellsN:f[10]===255?0:f[10],temp:f[11],pct:f[12],
-    h:f[13],m:f[14],s:f[15],err:f[16],conn:f[17],pin:u16(f,18),pout:u16(f,20)===0xFFFF?0:u16(f,20),
+    h:f[13],m:f[14],s:f[15],err:f[16],conn:f[17],pin:u16(f,18),pout:u16(f,20)===0xFFFF?0:(u16(f,20)<<16>>16),
     vout:u16(f,22),tgtV:u16(f,24),tgtA:i32(f,26),mah:i32(f,32),amps:i32(f,36),cells,res};
 }
 function info(f){return f.length<23?null:{sw:f[10]+'.'+f[11]+'.'+f[12],channels:f[13]}}
