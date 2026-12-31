@@ -5,7 +5,7 @@
 body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,Roboto,"Noto Sans Hebrew",Arial,sans-serif;padding:14px 14px 40px;max-width:980px;margin:auto}
 button,input,select{font:inherit;color:inherit}button{min-height:48px;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 16px;cursor:pointer}
 button:disabled{opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:2px}
-.go{background:#3ecf73;border-color:#3ecf73;color:#04210f;font-weight:700}.stop{background:#d32f2f;border-color:#d32f2f;color:#fff;font-weight:700}
+.go{background:#3ecf73;border-color:#3ecf73;color:#04210f;font-weight:700}.fin{border-color:#3ecf73;color:#6fe39a;font-weight:700}.stop{background:#d32f2f;border-color:#d32f2f;color:#fff;font-weight:700}
 header{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}h1{font-size:19px}#st{color:var(--dim);font-size:14px;flex:1;min-width:140px}
 #msg{border:1px solid var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center}#msg span{flex:1}#msg.good{border-color:var(--ok)}
 #chs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
@@ -188,6 +188,8 @@ used:['Discharged','נפרק','Отдано','المفرّغ','已放','Décharg
 view1:['Big numbers','מספרים גדולים','Крупные цифры','أرقام كبيرة','大数字','Grands chiffres','Números grandes'],
 view2:['One battery','סוללה אחת','Одна батарея','بطارية واحدة','整块电池','Une batterie','Una batería'],
 view3:['Table','טבלה','Таблица','جدول','表格','Tableau','Tabla'],
+done:['Done','סיום','Готово','تم','完成','Terminer','Listo'],
+both_stop:['Channel {0} is still working. The charger uses one command for both channels, so it may stop too.','ערוץ {0} עדיין עובד. למטען יש פקודה אחת לשני הערוצים, ולכן ייתכן שגם הוא ייעצר.','Канал {0} ещё работает. Команда общая для обоих каналов, поэтому он тоже может остановиться.','القناة {0} ما زالت تعمل. للشاحن أمر واحد للقناتين، لذا قد تتوقف أيضًا.','通道 {0} 仍在工作。充电器对两个通道使用同一命令，因此它也可能停止。','Le canal {0} fonctionne encore. Le chargeur a une seule commande pour les deux canaux, il peut donc s’arrêter aussi.','El canal {0} sigue trabajando. El cargador usa un solo comando para ambos canales, así que también podría detenerse.'],
 start:['Start','התחל','Старт','ابدأ','开始','Démarrer','Iniciar'],
 battery:['Battery','סוללה','Батарея','البطارية','电池','Batterie','Batería'],
 type:['Type','סוג','Тип','النوع','类型','Type','Tipo'],
@@ -415,13 +417,17 @@ async function doStart(c,p,mode){S.busy[c]=true;draw();try{
   S.guard[c]=q;if(!DONE.includes(S.ch[c].status))msg(t('started','AB'[c],iso(TN[q.type]+' '+(q.mv/1000).toFixed(2)+'V')),true);else msg(chn(c)+': '+stat(S.ch[c].status),true)
  }finally{S.busy[c]=false;draw()}}
 /* STOP carries no channel in the vendor protocol. Their app only polls the channel on screen, so we poll it right before. */
+/* a finished channel stays in its "complete" state until it is released; the charger uses the same command as stop */
+const active=c=>{const r=S.ch[c];return !!r&&!!r.status&&!DONE.includes(r.status)};
+function finish(c){if(active(c)||!active(1-c))return stop(c);
+  dlg(el('h2',{},chn(c)+' · '+t('done')),el('p',{style:'margin-bottom:16px'},t('both_stop','AB'[1-c])),el('div',{class:'row'},el('button',{onclick:closeD},t('cancel')),el('button',{onclick(){closeD();stop(c)}},t('done'))))}
 async function stop(c,why){if(!S.want)return;S.busy[c]=true;draw();
   if(!await alive(c)){S.busy[c]=false;msg((why?why+' ':'')+t('x_nolink'));alarm(t('x_nolink'));draw();return}
-  const o=1-c,before=S.ch[o]&&S.ch[o].status;S.busy[c]=true;draw();try{let done=false;
+  const o=1-c,was=active(c),before=S.ch[o]&&S.ch[o].status;S.busy[c]=true;draw();try{let done=false;
   for(let i=0;i<4&&!done;i++){await poll(c);if(S.ch[c]&&S.ch[c].status===0&&i){done=true;break}await req(P.build(P.CMD.STOP),null,1200);await sleep(500);if(await poll(c))done=S.ch[c].status===0}
   await poll(o);const also=before&&!DONE.includes(before)&&S.ch[o]&&S.ch[o].status===0;S.guard[c]=null;
   if(!done){msg((why?why+' ':'')+t('x_fail'));alarm(t('x_fail'))}
-  else msg((why||t('stopped','AB'[c]))+(also?' '+t('also','AB'[o]):''),!why);if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
+  else msg((why||(was?t('stopped','AB'[c]):chn(c)+': '+stat(0)))+(also?' '+t('also','AB'[o]):''),!why);if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
 
 /* ---------- packs ---------- */
 function dlg(...k){const d=$('#dlg');d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0}
@@ -460,10 +466,10 @@ function cellView(d,w){const om=x=>el('span',{class:'om'},el('b',{},x.r),' mΩ')
 $('#bview').onclick=()=>{const d=[[3943,'3.3'],[3946,'3.6'],[3941,'3.1'],[3948,'3.8']].map(([v,q],i)=>({n:i+1,v:(v/1000).toFixed(3),p:soc(v,1)+'%',w:soc(v,1),r:q,c:''}));
   dlg(el('h2',{},t('view')),...[0,1,2,3,4].map(w=>el('button',{class:'vw'+(w===view?' on':''),onclick(){view=w;store.set('view',w);closeD();draw()}},el('span',{class:'vt'},t('view'+w)),w===4?el('div',{class:'dev',dir:'ltr'},...devView({time:'00:02:21',ch:'A',a:'5.2',mah:'2310',type:'LiPo-4S',state:stat(1)+' 69%',pct:69,d,v:'15.78',w:'82',t:31,sp:7})):el('div',{class:'cells v'+w,dir:'ltr'},...cellView(d,w)))),el('button',{onclick:closeD},t('close')))};
 const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},o.top=el('div',{class:'top'},o.h=el('h2'),o.bat=el('button',{class:'bat',onclick(){pickPack(c)}})),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'}),o.state=el('span',{class:'state'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
-  o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){startFlow(c,'charge')}}),o.sto=el('button',{onclick(){startFlow(c,'storage')}}),o.dis=el('button',{onclick(){startFlow(c,'discharge')}}),o.stop=el('button',{class:'stop',onclick(){stop(c)}})));$('#chs').append(o.root);return o});
+  o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){startFlow(c,'charge')}}),o.sto=el('button',{onclick(){startFlow(c,'storage')}}),o.dis=el('button',{onclick(){startFlow(c,'discharge')}}),o.stop=el('button',{class:'stop',onclick(){finish(c)}})));$('#chs').append(o.root);return o});
 function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
  cards.forEach((o,c)=>{const r=S.ch[c],p=packs.find(x=>x.id===sel[c]),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
-  o.h.textContent=chn(c);o.go.textContent=t('charge');o.sto.textContent=t('storage');o.dis.textContent=t('discharge');o.stop.textContent=t('stop');
+  o.h.textContent=chn(c);o.go.textContent=t('charge');o.sto.textContent=t('storage');o.dis.textContent=t('discharge');o.stop.textContent=t(fin?'done':'stop');o.stop.className=fin?'fin':'stop';
   o.state.textContent=S.busy[c]?t('wait'):old&&r?t('stale'):r?(r.err?errTxt(r.err):stat(r.status)):'—';
   const v=r?live(r):[],sum=v.reduce((a,b)=>a+b,0);o.big.replaceChildren(r&&(r.vout||sum)?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'—',el('small',{},' V'+(run&&r.pct<=100?'  ·  '+r.pct+'%':'')));o.big.dir='ltr';
   const neg=!!r&&[4,5,7].includes(r.status);const two=x=>String(x>99?0:x).padStart(2,'0');o.nums.replaceChildren(...[[t('current'),r?(Math.abs(r.amps)/1000).toFixed(1)+' A':'—'],[t(neg?'used':'charged'),r?Math.abs(r.mah)+' mAh':'—'],[t('time'),r?two(r.h)+':'+two(r.m)+':'+two(r.s):'—'],[t('temp'),r?r.temp+'°':'—']].map(([a,b])=>el('div',{},el('span',{},a),iso(b))));
@@ -475,7 +481,7 @@ function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect'
   if(!v.length)o.cells.append(el('div',{class:'empty'},t(S.ready?'nobat':S.conn?'connecting':'off')));
   o.note.textContent=v.length>1?t('diff',iso((hi-lo)+' mV'))+(run?' · '+t('says',iso((TN[r.type]||r.type)+' '+(r.tgtV/1000).toFixed(2)+'V')):''):'';
   if(o.pk!==lang+JSON.stringify(p||0)){o.pk=lang+JSON.stringify(p||0);o.bat.replaceChildren(p?el('span',{},el('b',{},p.name),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
-  o.bat.disabled=run;{const lowr=(view===4||view===0)&&(run||innerHeight>800),pa=lowr?o.act:o.top,ps=lowr?o.top:o.mid;if(o.bat.parentNode!==pa)lowr?pa.prepend(o.bat):pa.append(o.bat);if(o.state.parentNode!==ps)ps.append(o.state);o.act.classList.toggle('idle',!run);o.root.classList.toggle('lw',lowr)}
+  o.bat.disabled=run&&!fin;{const lowr=(view===4||view===0)&&(run||innerHeight>800),pa=lowr?o.act:o.top,ps=lowr?o.top:o.mid;if(o.bat.parentNode!==pa)lowr?pa.prepend(o.bat):pa.append(o.bat);if(o.state.parentNode!==ps)ps.append(o.state);o.act.classList.toggle('idle',!run);o.root.classList.toggle('lw',lowr)}
   o.go.hidden=o.sto.hidden=o.dis.hidden=run;o.stop.hidden=!run;const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off})}
 
 /* ---------- demo charger (speaks the real frame format) ---------- */

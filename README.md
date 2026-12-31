@@ -53,6 +53,7 @@ Want to look around first? Tap the **ChargeDeck** title and choose **Demo withou
 ## Good to know
 
 - The stop command in the charger's protocol does not name a channel. ChargeDeck checks both channels after every stop and tells you if the other one stopped too.
+- When a channel finishes, tap **Done** to release it. The readings stay on screen until you do.
 - Discharge stops at 3.60 V per cell for LiPo. The charger can only discharge 15 W per channel, so a 6S pack discharges at about 0.6 A and takes hours. The charger gets hot while discharging: keep its vents clear.
 - The cell percentage is estimated from voltage, so it reads high while charging.
 - Resistance appears only after the charger has measured it.
