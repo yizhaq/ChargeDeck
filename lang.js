@@ -56,7 +56,6 @@ view1:['Big numbers','מספרים גדולים','Крупные цифры','أ
 view2:['One battery','סוללה אחת','Одна батарея','بطارية واحدة','整块电池','Une batterie','Una batería'],
 view3:['Table','טבלה','Таблица','جدول','表格','Tableau','Tabla'],
 done:['Done','סיום','Готово','تم','完成','Terminer','Listo'],
-both_stop:['Channel {0} is still working. The charger uses one command for both channels, so it may stop too.','ערוץ {0} עדיין עובד. למטען יש פקודה אחת לשני הערוצים, ולכן ייתכן שגם הוא ייעצר.','Канал {0} ещё работает. Команда общая для обоих каналов, поэтому он тоже может остановиться.','القناة {0} ما زالت تعمل. للشاحن أمر واحد للقناتين، لذا قد تتوقف أيضًا.','通道 {0} 仍在工作。充电器对两个通道使用同一命令，因此它也可能停止。','Le canal {0} fonctionne encore. Le chargeur a une seule commande pour les deux canaux, il peut donc s’arrêter aussi.','El canal {0} sigue trabajando. El cargador usa un solo comando para ambos canales, así que también podría detenerse.'],
 start:['Start','התחל','Старт','ابدأ','开始','Démarrer','Iniciar'],
 battery:['Battery','סוללה','Батарея','البطارية','电池','Batterie','Batería'],
 type:['Type','סוג','Тип','النوع','类型','Type','Tipo'],

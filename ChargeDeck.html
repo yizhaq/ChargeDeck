@@ -60,7 +60,7 @@ header{flex:none;flex-wrap:nowrap;gap:8px;margin-bottom:8px}header button{min-he
 .bat span{min-width:0;width:100%}.bat b,.bat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}.bat small{font-size:12px}.bat:disabled{opacity:.75}
 @media(orientation:landscape) and (min-width:600px){#chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .act button,.row button,header button{border-radius:99px}.act .bat,.top .bat{border-radius:16px}.go,.stop,.goo>div,.pl>div{background-image:linear-gradient(#fff3,#fff0 55%)}
-button{transition:transform .42s cubic-bezier(.25,2.1,.45,1),filter .3s;-webkit-tap-highlight-color:transparent;user-select:none}button:not(:disabled):active{transform:scale(1.055);filter:brightness(1.16);transition:transform .1s ease-out,filter .1s}.li button:not(:disabled):active,.vw:not(:disabled):active,.bat:not(:disabled):active{transform:scale(.975)}
+button{transition:transform .3s cubic-bezier(.25,2.1,.45,1),filter .2s;-webkit-tap-highlight-color:transparent;user-select:none}button:not(:disabled):active{transform:scale(1.055);filter:brightness(1.16);transition:transform .1s ease-out,filter .1s}.li button:not(:disabled):active,.vw:not(:disabled):active,.bat:not(:disabled):active{transform:scale(.975)}
 dialog{border-radius:24px}dialog[open]::backdrop{animation:bk .25s ease-out}dialog.bye{pointer-events:none}dialog.bye::backdrop{opacity:0;transition:opacity .2s}@keyframes bk{from{opacity:0}}
 .ch{position:relative}.mo{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2;overflow:hidden;border-radius:14px}.mo>*{position:absolute}.goo,.pl{top:0;right:0;bottom:0;left:0}.goo{filter:url(#goo)}.goo>div,.pl>div{position:absolute}.lb{display:grid;place-items:center;white-space:nowrap}.rg{border:1px solid #3ecf73}.mo .cc{background:var(--card);margin:0;min-height:0;min-width:0;max-width:none;overflow:hidden;transition:none}
 .wt{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#3ecf73;color:#04210f;margin:0 auto}.wt.rd{background:#d32f2f;color:#fff}.act.wb .bat{flex:0 0 calc(50% - 4px)}.sp{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;opacity:.85;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
@@ -196,7 +196,6 @@ view1:['Big numbers','מספרים גדולים','Крупные цифры','أ
 view2:['One battery','סוללה אחת','Одна батарея','بطارية واحدة','整块电池','Une batterie','Una batería'],
 view3:['Table','טבלה','Таблица','جدول','表格','Tableau','Tabla'],
 done:['Done','סיום','Готово','تم','完成','Terminer','Listo'],
-both_stop:['Channel {0} is still working. The charger uses one command for both channels, so it may stop too.','ערוץ {0} עדיין עובד. למטען יש פקודה אחת לשני הערוצים, ולכן ייתכן שגם הוא ייעצר.','Канал {0} ещё работает. Команда общая для обоих каналов, поэтому он тоже может остановиться.','القناة {0} ما زالت تعمل. للشاحن أمر واحد للقناتين، لذا قد تتوقف أيضًا.','通道 {0} 仍在工作。充电器对两个通道使用同一命令，因此它也可能停止。','Le canal {0} fonctionne encore. Le chargeur a une seule commande pour les deux canaux, il peut donc s’arrêter aussi.','El canal {0} sigue trabajando. El cargador usa un solo comando para ambos canales, así que también podría detenerse.'],
 start:['Start','התחל','Старт','ابدأ','开始','Démarrer','Iniciar'],
 battery:['Battery','סוללה','Батарея','البطارية','电池','Batterie','Batería'],
 type:['Type','סוג','Тип','النوع','类型','Type','Tipo'],
@@ -313,7 +312,8 @@ const chn=c=>t('ch','AB'[c]),volt=v=>iso((v/1000).toFixed(2)+'V'),fsi=x=>'\u2068
 let packs=store.get('packs',[]),sel=store.get('sel',{});
 const S={conn:false,ready:false,ver:'',ch:[null,null],at:[0,0],busy:[false,false],prev:[0,0],guard:[null,null],demo:false};
 const logs=[];const log=(d,m)=>{logs.push(new Date().toTimeString().slice(0,8)+' '+d+' '+m);if(logs.length>500)logs.shift()};
-let mt;function msg(x,good){clearTimeout(mt);if(x&&good)mt=setTimeout(()=>msg(''),7000);const m=$('#msg');m.hidden=!x;m.className=good?'good':'';$('span',m).textContent=x||''}$('#msg button').onclick=()=>msg('');
+/* warnings and errors only: good news is already visible on the card */
+function msg(x){const m=$('#msg');m.hidden=!x;$('span',m).textContent=x||''}$('#msg button').onclick=()=>msg('');
 function beep(){try{const a=new(window.AudioContext||webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=1400;g.gain.value=.25;o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
 
 /* ---------- transports ---------- */
@@ -377,7 +377,7 @@ function keep(){const on=S.ch.some(x=>x&&x.status&&!DONE.includes(x.status));con
 function alarm(x){beep();try{window.Native&&Native.notify(x)}catch(e){}}
 
 function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c];S.ch[c]=r;S.at[c]=Date.now();
-  if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was){msg(h+stat(r.status),true);alarm(h+stat(r.status))}
+  if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was)alarm(h+stat(r.status));
    else if(!r.status&&was&&!DONE.includes(was)&&!S.busy[c]&&!S.busy[1-c]&&!r.err){msg(h+t('halted'));alarm(h+t('halted'))}S.prev[c]=r.status}
   if(r.err&&S['e'+c]!==r.err){const h=chn(c)+': '+errTxt(r.err);msg(h);alarm(h)}S['e'+c]=r.err;
   const g=S.guard[c];if(g&&r.status===0&&!S.busy[c])S.guard[c]=null;
@@ -418,26 +418,24 @@ async function doStart(c,p,mode){S.busy[c]=true;draw();try{
   const q=plan(c,p,mode);q.conn=S.ch[c].conn;S.guard[c]=q;const f=await req(P.start(q),null,2500);
   if(f&&f[5]!==0){S.guard[c]=null;return msg(t('refused',errTxt(f[5])))}
   // even with no reply it may have started, so keep watching what the charger reports
-  let mis=0,bad=t('no_ack');for(let i=0;i<16&&my===session;i++){await sleep(500);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){bad=wrong(r,q);if(!bad||++mis>=3)break}}
+  let mis=0,bad=t('no_ack');for(const end=Date.now()+8000;my===session&&Date.now()<end;){await sleep(mis?500:200);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){bad=wrong(r,q);if(!bad||++mis>=3)break}}
   if(my!==session)return;
   if(bad){S.busy[c]=false;await stop(c,t('i_stopped',bad));return}
-  S.guard[c]=q;if(!DONE.includes(S.ch[c].status))msg(t('started','AB'[c],iso(TN[q.type]+' '+(q.mv/1000).toFixed(2)+'V')),true);else msg(chn(c)+': '+stat(S.ch[c].status),true)
+  S.guard[c]=q;log('..','started '+'AB'[c]+' '+TN[q.type]+' '+q.mv)
  }finally{S.busy[c]=false;draw()}}
 /* STOP carries no channel in the vendor protocol. Their app only polls the channel on screen, so we poll it right before. */
 /* a finished channel stays in its "complete" state until it is released; the charger uses the same command as stop */
 const active=c=>{const r=S.ch[c];return !!r&&!!r.status&&!DONE.includes(r.status)};
-function finish(c){if(active(c)||!active(1-c))return stop(c);
-  dlg(el('h2',{},chn(c)+' · '+t('done')),el('p',{style:'margin-bottom:16px'},t('both_stop','AB'[1-c])),el('div',{class:'row'},el('button',{onclick:closeD},t('cancel')),el('button',{onclick(){closeD();stop(c)}},t('done'))))}
 async function stop(c,why){if(!S.want)return;S.busy[c]=true;draw();
   if(!await alive(c)){S.busy[c]=false;msg((why?why+' ':'')+t('x_nolink'));alarm(t('x_nolink'));draw();return}
   const o=1-c,was=active(c),before=S.ch[o]&&S.ch[o].status;S.busy[c]=true;draw();try{let done=false;
   for(let i=0;i<4&&!done;i++){await poll(c);if(S.ch[c]&&S.ch[c].status===0&&i){done=true;break}await req(P.build(P.CMD.STOP),null,1200);await sleep(500);if(await poll(c))done=S.ch[c].status===0}
   await poll(o);const also=before&&!DONE.includes(before)&&S.ch[o]&&S.ch[o].status===0;S.guard[c]=null;
   if(!done){msg((why?why+' ':'')+t('x_fail'));alarm(t('x_fail'))}
-  else msg((why||(was?t('stopped','AB'[c]):chn(c)+': '+stat(0)))+(also?' '+t('also','AB'[o]):''),!why);if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
+  else if(why||also)msg((why||t('stopped','AB'[c]))+(also?' '+t('also','AB'[o]):''));if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
 
 /* ---------- motion: a picture drawn over the card. The real buttons are already in place and clickable underneath ---------- */
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const still=()=>RM.matches||document.hidden;
+const PACE=1.45,RM=matchMedia('(prefers-reduced-motion: reduce)');const still=()=>RM.matches||document.hidden;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ez=x=>{x=cl(x);return x*x*(3-2*x)};
 const spr=(t,w=14,z=.6)=>{if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
 const rgb=x=>{const m=(x.match(/[\d.]+/g)||[0,0,0,0]).map(Number);return m.length>3&&m[3]===0?null:m.slice(0,3)};
@@ -454,7 +452,7 @@ function morph(o,A,B){const cur=o.an&&o.an.cur;if(o.an)o.an.end();if(!A.b.length
   hide.forEach(e=>e.style.opacity='0');o.root.append(L);
   const put=(e,[x,y,w,h],rr,dy=0)=>{const z=e.style;w=Math.max(0,w);h=Math.max(0,h);z.left=x+'px';z.top=y-dy+'px';z.width=w+'px';z.height=h+'px';z.borderRadius=(rr||h/2)+'px'},RR=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),col=(a,b,k)=>'rgb('+RR(a,b,cl(k)).map(Math.round)+')';
   const t0=performance.now(),an=o.an={cur:null,end(){cancelAnimationFrame(an.id);clearTimeout(an.to);L.remove();hide.forEach(e=>e.style.opacity='');if(o.an===an)o.an=null}};
-  const step=()=>{const t=(performance.now()-t0)/1000;if(t>.85||!o.root.isConnected)return an.end();
+  const step=()=>{const t=(performance.now()-t0)/1000*PACE;if(t>.85||!o.root.isConnected)return an.end();
     if(t>.5)goo.className='pl';
     an.cur=RR(M.a.r,M.b.r,spr(t,many?15:14,many?.62:.76));
     for(const x of bl){let q=an.cur,o1=1;
@@ -468,13 +466,13 @@ function morph(o,A,B){const cur=o.an&&o.an.cur;if(o.an)o.an.end();if(!A.b.length
   an.to=setTimeout(an.end,1300);step()}
 const keys=(f,n=18)=>Array.from({length:n+1},(_,i)=>f(i/n));
 function zoom(d,e,back){const a=e.getBoundingClientRect(),b=d.getBoundingClientRect();if(!a.width||!b.width)return null;const x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2,T=back?.24:.62;
-  return d.animate(keys(i=>{const k=back?1-ez(i):spr(i*T,13,.72);return {transform:'translate('+x*(1-k)+'px,'+y*(1-k)+'px) scale('+mix(a.width/b.width,1,k)+','+mix(a.height/b.height,1,k)+')',opacity:back?cl(k*1.6):cl(.35+k*1.6)}}),{duration:T*1000,easing:'linear'})}
-const popIn=e=>{if(!still())e.animate(keys(i=>({transform:'scale('+mix(.7,1,spr(i*.6,16,.5))+')'})),{duration:600,easing:'linear'})};
+  return d.animate(keys(i=>{const k=back?1-ez(i):spr(i*T,13,.72);return {transform:'translate('+x*(1-k)+'px,'+y*(1-k)+'px) scale('+mix(a.width/b.width,1,k)+','+mix(a.height/b.height,1,k)+')',opacity:back?cl(k*1.6):cl(.35+k*1.6)}}),{duration:T*1000/PACE,easing:'linear'})}
+const popIn=e=>{if(!still())e.animate(keys(i=>({transform:'scale('+mix(.7,1,spr(i*.6,16,.5))+')'})),{duration:600/PACE,easing:'linear'})};
 
 /* ---------- packs ---------- */
 let origin=null,shut=null;
 function dlg(...k){const d=$('#dlg'),was=d.open&&!shut;if(shut){shut.cancel();shut=null}d.inert=false;d.classList.remove('bye');d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0;
-  if(was)return;d.from=origin;origin=null;if(still())return;if(!d.from||!zoom(d,d.from))d.animate(keys(i=>({transform:'scale('+mix(.86,1,spr(i*.55,15,.68))+')',opacity:cl(i*3)})),{duration:550,easing:'linear'})}
+  if(was)return;d.from=origin;origin=null;if(still())return;if(!d.from||!zoom(d,d.from))d.animate(keys(i=>({transform:'scale('+mix(.86,1,spr(i*.55,15,.68))+')',opacity:cl(i*3)})),{duration:550/PACE,easing:'linear'})}
 function closeD(){const d=$('#dlg');if(!d.open||shut)return;const f=d.from&&d.from.offsetParent?d.from:null;d.from=null;if(still())return d.close();
   /* inert first: a second tap on Start while the window shrinks must not send a second command */
   d.inert=true;d.classList.add('bye');const a=f&&zoom(d,f,true)||d.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.93)',opacity:0}],{duration:160,easing:'ease-in'});shut=a;const fin=()=>{if(shut!==a)return;shut=null;d.inert=false;d.classList.remove('bye');d.close()};a.onfinish=fin;setTimeout(fin,400)}
@@ -512,7 +510,7 @@ function cellView(d,w){const om=x=>el('span',{class:'om'},el('b',{},x.r),' mΩ')
 $('#bview').onclick=()=>{origin=$('#bview');const d=[[3943,'3.3'],[3946,'3.6'],[3941,'3.1'],[3948,'3.8']].map(([v,q],i)=>({n:i+1,v:(v/1000).toFixed(3),p:soc(v,1)+'%',w:soc(v,1),r:q,c:''}));
   dlg(el('h2',{},t('view')),...[0,1,2,3,4].map(w=>el('button',{class:'vw'+(w===view?' on':''),onclick(){view=w;store.set('view',w);closeD();draw()}},el('span',{class:'vt'},t('view'+w)),w===4?el('div',{class:'dev',dir:'ltr'},...devView({time:'00:02:21',ch:'A',a:'5.2',mah:'2310',type:'LiPo-4S',state:stat(1)+' 69%',pct:69,d,v:'15.78',w:'82',t:31,sp:7})):el('div',{class:'cells v'+w,dir:'ltr'},...cellView(d,w)))),el('button',{onclick:closeD},t('close')))};
 const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},o.top=el('div',{class:'top'},o.h=el('h2'),o.bat=el('button',{class:'bat',onclick(){origin=this;pickPack(c);origin=null}})),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'}),o.state=el('span',{class:'state'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
-  o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){o.src=0;origin=this;startFlow(c,'charge');origin=null}}),o.sto=el('button',{onclick(){o.src=1;origin=this;startFlow(c,'storage');origin=null}}),o.dis=el('button',{onclick(){o.src=2;origin=this;startFlow(c,'discharge');origin=null}}),o.stop=el('button',{class:'stop',onclick(){origin=this;finish(c);origin=null}}),o.wait=el('div',{class:'wt',hidden:''},el('i',{class:'sp'}))));$('#chs').append(o.root);return o});
+  o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){o.src=0;origin=this;startFlow(c,'charge');origin=null}}),o.sto=el('button',{onclick(){o.src=1;origin=this;startFlow(c,'storage');origin=null}}),o.dis=el('button',{onclick(){o.src=2;origin=this;startFlow(c,'discharge');origin=null}}),o.stop=el('button',{class:'stop',onclick(){origin=this;stop(c);origin=null}}),o.wait=el('div',{class:'wt',hidden:''},el('i',{class:'sp'}))));$('#chs').append(o.root);return o});
 function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
  cards.forEach((o,c)=>{const r=S.ch[c],p=packs.find(x=>x.id===sel[c]),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
   const kind=S.busy[c]?'busy':run?(fin?'fin':'run'):'idle',mv=o.kind&&o.kind!==kind&&!still(),A=mv?snap(o):null;if(kind==='busy'&&o.kind!=='busy'){o.ww=o.kind==='run'||o.kind==='fin';o.wait.classList.toggle('rd',o.kind==='run')}const wide=kind==='busy'?!!o.ww:run;
