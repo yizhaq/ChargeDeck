@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ChargeDeck</title>
+<style>
+:root{--bg:#14181b;--card:#1f2529;--line:#38424a;--tx:#f1f4f5;--dim:#a9b5bc;--go:#ffc233;--ok:#5bd08a;--bad:#ff7a6b}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,Roboto,"Noto Sans Hebrew",Arial,sans-serif;padding:14px 14px 40px;max-width:980px;margin:auto}
+button,input,select{font:inherit;color:inherit}button{min-height:48px;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 16px;cursor:pointer}
+button:disabled{opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.go{background:#3ecf73;border-color:#3ecf73;color:#04210f;font-weight:700}.stop{background:#d32f2f;border-color:#d32f2f;color:#fff;font-weight:700}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}h1{font-size:19px}#st{color:var(--dim);font-size:14px;flex:1;min-width:140px}
+#msg{border:1px solid var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center}#msg span{flex:1}#msg.good{border-color:var(--ok)}
+#chs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ch{background:var(--card);border-radius:14px;padding:16px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.top h2{font-size:17px}.state{font-weight:700}
+.run .state{color:var(--go)}.done .state{color:var(--ok)}.err .state{color:var(--bad)}
+.big{font-size:46px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;margin:6px 0}.big small{font-size:18px;color:var(--dim);font-weight:400}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-variant-numeric:tabular-nums;margin-bottom:14px}.nums div{font-size:17px}.nums span{display:block;font-size:13px;color:var(--dim)}
+.cells{display:flex;gap:6px;height:128px;margin-bottom:4px}.cell{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;gap:3px}
+.tube{height:62px;border:1px solid var(--line);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}.tube i{display:block;width:100%;background:var(--ok)}.cell.low i{background:var(--go)}.cell.none{color:var(--dim)}.cell small{color:var(--dim)}.cell small b{color:var(--tx)}
+.note{font-size:14px;color:var(--dim);margin-bottom:14px;min-height:20px}.bat{width:100%;text-align:start;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;min-height:58px}.bat b{display:block}.bat small{color:var(--dim)}
+.row{display:flex;gap:10px}.row button{flex:1}
+dialog{margin:auto;width:min(440px,calc(100vw - 24px));max-height:88vh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);padding:18px;overflow:auto}dialog::backdrop{background:#000a}dialog h2{font-size:19px;margin-bottom:12px}
+label{display:block;margin-bottom:12px;font-size:14px;color:var(--dim)}label input,label select{display:block;width:100%;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:17px;margin-top:4px}
+label.chk{display:flex;gap:12px;align-items:center;color:var(--tx);font-size:16px}label.chk input{width:24px;min-height:24px;margin:0;flex:none;accent-color:var(--go)}
+.li{display:flex;gap:8px;margin-bottom:8px}.li>button:first-child{flex:1;text-align:start}.li small{display:block;color:var(--dim)}
+.sum{font-size:18px;margin-bottom:12px}.sum div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}.warn{color:var(--go);margin-bottom:12px}
+pre{direction:ltr;text-align:left;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;background:var(--bg);padding:10px;border-radius:8px;max-height:45vh;overflow:auto;margin-bottom:12px;user-select:text}
+.old .big,.old .nums,.old .cells,.old .note{opacity:.45}.old .state{color:var(--dim)!important}
+/* one-screen layout: header + two equal cards fill the viewport */
+html,body{height:100%}body{height:100vh;height:100dvh;padding:8px 10px 10px;display:flex;flex-direction:column;position:relative}
+header{flex:none;flex-wrap:nowrap;gap:8px;margin-bottom:8px}header button{min-height:44px;padding:4px 12px;font-size:15px;white-space:nowrap}h1{font-size:17px;white-space:nowrap}#st{min-width:0;font-size:13px;line-height:1.25}
+#msg{position:absolute;z-index:5;top:6px;left:8px;right:8px;margin:0;padding:5px 12px;background:var(--card);border-width:2px;min-height:50px}#msg button{min-height:40px}
+#chs{flex:1;min-height:0;gap:8px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(232px,1fr)}
+.ch{padding:10px 14px 12px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.top{align-items:center;flex:none}.top h2{white-space:nowrap}.state{font-size:15px;text-align:end;line-height:1.2}
+.big{font-size:clamp(28px,5.4vh,46px);margin:0;flex:none;white-space:nowrap}.nums{margin:0 0 6px;flex:none}.nums div{font-size:16px;line-height:1.3;white-space:nowrap}
+.cells{flex:1;height:auto;min-height:72px;margin:0}.cell{gap:1px;font-size:14px;line-height:1.25;min-width:0}.tube{flex:1;height:auto;min-height:16px;margin-bottom:2px}.cell small{font-size:13px;white-space:nowrap}
+.note{font-size:13px;margin:2px 0 6px;min-height:0;flex:none;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* cells: small battery lying on its side with the percentage, voltage and resistance beside it */
+.cells{display:grid;gap:4px 6px;align-content:space-evenly;grid-template-columns:repeat(var(--n,3),minmax(max-content,1fr))}
+.cell{flex:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;text-align:left}
+.bt{position:relative;flex:none;width:clamp(42px,12.5vw,58px);height:clamp(22px,3.4vh,29px);border:2px solid var(--dim);border-radius:5px;display:grid;place-items:center;font-size:clamp(12px,1.7vh,14px);font-weight:700;font-variant-numeric:tabular-nums}
+.bt:after{content:"";position:absolute;right:-6px;top:28%;height:44%;width:4px;border-radius:0 2px 2px 0;background:var(--dim)}
+.bt i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:2px;background:#23794a}.bt b{position:relative}.low .bt i{background:#8a6410}.bad .bt i{background:#a02a24}
+.cv{display:block;font-size:clamp(15px,2.3vh,19px);font-weight:600;line-height:1.2}
+@media(orientation:landscape) and (min-width:600px){.bt{width:46px;height:24px}}
+@media(max-width:380px){.bt{width:41px}}
+[dir=rtl] .big{text-align:right}#blog{border:0;padding:4px 0;font-size:17px;font-weight:700}.li .on{border-color:var(--go)}.empty{margin:auto;color:var(--dim);text-align:center}
+.act{display:flex;gap:8px;flex:none}.act button{padding:4px 11px;white-space:nowrap}.act .bat{flex:1;width:auto;min-width:0;margin:0;min-height:50px;text-align:start}.act .stop{min-width:44%}
+.bat span{min-width:0;width:100%}.bat b,.bat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}.bat small{font-size:12px}.bat:disabled{opacity:.75}
+@media(orientation:landscape) and (min-width:600px){#chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><h1><button id="blog">ChargeDeck</button></h1><div id="st" role="status"></div><button id="blang"></button><button id="bcon" class="go"></button></header>
+<div id="msg" role="alert" hidden><span></span><button></button></div>
+<main id="chs"></main><dialog id="dlg"></dialog>
+<script>/*PROTO*/</script>
+<script>/*LANG*/</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+function el(t,p={},...k){const e=document.createElement(t);for(const a in p){if(a==='class')e.className=p[a];else if(a.startsWith('on'))e[a]=p[a];else if(a in e)e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e}
+const iso=t=>'\u2066'+t+'\u2069';
+const tm=new Map();let tid=0;
+const later=(f,ms)=>{if(window.Native&&Native.timer){const i=++tid;tm.set(i,f);Native.timer(i,Math.round(ms));return i}return setTimeout(f,ms)};
+const unlater=i=>{if(!tm.delete(i))clearTimeout(i)};
+const sleep=ms=>new Promise(r=>later(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* mv = target per cell; lo/hi = sane cell range before charging */
+const CH={0:{charge:4350,storage:3850,lo:3000,hi:4400},1:{charge:4200,storage:3800,lo:3000,hi:4230},2:{charge:4100,storage:3700,lo:2800,hi:4150},3:{charge:3650,storage:3300,lo:2500,hi:3700}};
+const TN=P.TYPES;
+const stat=c=>TX['s'+c]?t('s'+c):t('s',c);
+const DONE=[3,5,8,10];
+const errTxt=c=>TX['e'+c]?t('e'+c):t('e',c);
+const chn=c=>t('ch','AB'[c]),volt=v=>iso((v/1000).toFixed(2)+'V'),fsi=x=>'\u2068'+x+'\u2069';
+let packs=store.get('packs',[]),sel=store.get('sel',{});
+const S={conn:false,ready:false,ver:'',ch:[null,null],at:[0,0],busy:[false,false],prev:[0,0],guard:[null,null],demo:false};
+const logs=[];const log=(d,m)=>{logs.push(new Date().toTimeString().slice(0,8)+' '+d+' '+m);if(logs.length>500)logs.shift()};
+let mt;function msg(x,good){clearTimeout(mt);if(x&&good)mt=setTimeout(()=>msg(''),7000);const m=$('#msg');m.hidden=!x;m.className=good?'good':'';$('span',m).textContent=x||''}$('#msg button').onclick=()=>msg('');
+function beep(){try{const a=new(window.AudioContext||webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=1400;g.gain.value=.25;o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+
+/* ---------- transports ---------- */
+const T={native:{
+  pick(){Native.scan();devDialog()},send(b){Native.write(P.hex(b))},reopen(){Native.reconnect(store.get('addr',''))},close(){Native.disconnect()}},
+ web:{async pick(){
+   if(!navigator.bluetooth)return msg(t('no_web'));
+   try{const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'D300'}],optionalServices:[0xfff0]});this.d=d;status('connecting');d.addEventListener('gattserverdisconnected',()=>{if(S.conn)dropped()});await this.open()}
+   catch(e){if(e.name!=='NotFoundError'){log('!!',e.message);msg(t('conn_fail'))}status('off')}},
+  async open(){const d=this.d,s=await(await d.gatt.connect()).getPrimaryService(0xfff0);
+    const n=await s.getCharacteristic(0xfff1);this.w=await s.getCharacteristic(0xfff2);
+    n.oncharacteristicvaluechanged=e=>rx(new Uint8Array(e.target.value.buffer));await n.startNotifications();up()},
+  reopen(){try{this.d.gatt.disconnect()}catch(e){}this.open().catch(e=>{log('!!',e.message);failed()})},
+  send(b){const w=this.w;return w.properties.write?w.writeValueWithResponse(b):w.writeValueWithoutResponse(b)},close(){this.d&&this.d.gatt.disconnect()}}};
+let tr=window.Native?T.native:T.web;
+const devs=new Map();
+window.onNative=e=>{
+  if(e.t==='dev'){devs.set(e.addr,e);devRender()}
+  else if(e.t==='timer'){const f=tm.get(e.i);tm.delete(e.i);f&&f()}
+  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();
+  else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log')log('..',e.m)};
+function devDialog(){devs.clear();dlg(el('h2',{},t('pick_dev')),el('div',{id:'devs'}),el('p',{class:'note'},t('pick_hint')),el('button',{onclick(){Native.stopScan();closeD()}},t('cancel')));devRender()}
+function devRender(){const b=$('#devs');if(!b)return;b.replaceChildren(...[...devs.values()].filter(d=>/^D300/i.test(d.name)).map(d=>el('div',{class:'li'},el('button',{onclick(){closeD();status('connecting');store.set('addr',d.addr);Native.connect(d.addr)}},d.name,el('small',{},d.addr)))))}
+
+/* ---------- link: one request at a time, waits for the reply ---------- */
+let parser=new P.Parser(),wait=null,chain=Promise.resolve(),session=0;
+function rx(b){log('<<',P.hex(b));for(const f of parser.push(b)){if(f[1]!==0x20)continue;handle(f);if(wait&&wait.cmd===f[4]&&(wait.ch==null||f[5]===wait.ch)){const w=wait;wait=null;w.res(f)}}}
+function req(frame,ch,ms=900){const cmd=frame[4],my=session;
+  const go=async()=>{if(my!==session||!S.conn)return null;log('>>',P.hex(frame));let to;
+    const p=new Promise(res=>{wait={cmd,ch,res};to=later(()=>{if(wait&&wait.res===res){wait=null;parser.buf=[]}res(null)},ms)});
+    try{await tr.send(frame)}catch(e){log('!!',e.message)}const r=await p;unlater(to);return r};
+  const r=chain.then(go,go);chain=r.catch(()=>{});return r}
+let stk=['off',''];function status(k,x=''){stk=[k,x];$('#st').textContent=t(k)+(x?' · '+x:'')}
+async function up(){clearRe();session++;chain=Promise.resolve();const my=session;S.conn=true;S.ready=false;parser=new P.Parser();wait=null;status('checking');draw();
+  await sleep(300);let a=null;for(let i=0;i<3&&!a&&my===session;i++)a=await req(P.build(P.CMD.AUTH,[...'GREPOW'].map(c=>c.charCodeAt(0))),null,1500);
+  if(my!==session)return;
+  if(!a&&S.want){dropped();return}
+  if(!a||a[5]!==1){msg(t(a?'rejected':'no_reply'));disconnect();return}
+  const i=P.info(await req(P.build(P.CMD.INFO))||[]);S.ver=i?i.sw:S.ver;S.ready=true;S.want=true;miss=0;re.n=0;
+  status(S.demo?'demo':'online',S.ver);draw();loop(my)}
+let miss=0;
+async function poll(c){const f=await req(P.build(P.CMD.RUN,[c]),c);if(!f){return false}return true}
+async function loop(my){while(my===session&&S.conn){for(const c of[0,1]){if(my!==session)return;
+   if(S.busy[0]||S.busy[1]){await sleep(150);continue}
+   if(await poll(c))miss=0;else if(++miss>=5&&!S.busy[0]&&!S.busy[1]){log('..','no reply, reconnecting');dropped();return}
+   await sleep(200)}draw()}}
+/* unexpected loss: keep the last readings (marked stale) and reconnect until it works or the user disconnects */
+const re={n:0,t:null,w:null};function clearRe(){for(const k of['t','w'])if(re[k]!=null){unlater(re[k]);re[k]=null}}
+function dropped(){if(!S.want){down('x');return}session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];status('again');draw();retry(re.n?null:300)}
+function failed(){if(S.want&&!S.conn)retry()}
+function retry(ms){clearRe();re.n++;re.t=later(()=>{re.t=null;if(!S.want||S.conn)return;re.w=later(()=>{re.w=null;failed()},60000);tr.reopen()},ms==null?Math.min(15000,1000*2**Math.min(re.n,4)):ms)}
+function resumed(){if(!S.want)return;if(!S.conn){if(re.w==null){re.n=0;retry(50)}}else if(S.ready&&Date.now()-Math.max(...S.at)>4000&&!S.busy[0]&&!S.busy[1])dropped()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.Native)resumed()});
+function down(why){clearRe();S.want=false;const active=S.ch.some(r=>r&&r.status&&!DONE.includes(r.status));session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];S.ch=[null,null];S.guard=[null,null];S.prev=[0,0];svc=null;keep();status('off');
+  if(active)msg(t('left_on'));draw()}
+function disconnect(){const s=tr;down('user');s.close();if(S.demo){S.demo=false;tr=window.Native?T.native:T.web}}
+let svc='';
+/* background service + wake lock run only while a channel is working */
+function keep(){const on=S.ch.some(x=>x&&x.status&&!DONE.includes(x.status));const x0=on?S.ch.map((x,c)=>x&&x.status?'AB'[c]+': '+stat(x.status)+(DONE.includes(x.status)?'':' '+Math.min(x.pct,100)+'%'):'').filter(Boolean).join('  ·  '):'';
+  if(x0===svc)return;svc=x0;try{window.Native&&Native.service(on,x0,t('working'))}catch(e){}}
+function alarm(x){beep();try{window.Native&&Native.notify(x)}catch(e){}}
+
+function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c];S.ch[c]=r;S.at[c]=Date.now();
+  if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was){msg(h+stat(r.status),true);alarm(h+stat(r.status))}
+   else if(!r.status&&was&&!DONE.includes(was)&&!S.busy[c]&&!S.busy[1-c]&&!r.err){msg(h+t('halted'));alarm(h+t('halted'))}S.prev[c]=r.status}
+  if(r.err&&S['e'+c]!==r.err){const h=chn(c)+': '+errTxt(r.err);msg(h);alarm(h)}S['e'+c]=r.err;
+  const g=S.guard[c];if(g&&r.status===0&&!S.busy[c])S.guard[c]=null;
+  if(g&&!S.busy[c]&&r.status&&!DONE.includes(r.status)){const bad=wrong(r,g)||(Math.max(...r.cells)>g.mv+40&&g.mode===0?t('over'):'');if(bad){S.guard[c]=null;log('!!','guard '+bad);stop(c,t('i_stopped',bad))}}
+  keep();draw()}
+/* rough state of charge from cell voltage (resting curve; reads high while charging) */
+const SOC={1:[[3270,0],[3610,5],[3690,10],[3730,20],[3770,30],[3800,40],[3840,50],[3870,60],[3950,70],[4020,80],[4110,90],[4200,100]],2:[[3000,0],[3400,10],[3500,20],[3600,35],[3700,50],[3800,65],[3900,78],[4000,90],[4100,100]],3:[[2800,0],[3200,20],[3250,40],[3300,60],[3330,80],[3400,100]]};
+function soc(v,ty){if(ty===0)v=v*4200/4350;const c=SOC[ty]||SOC[1];if(v<=c[0][0])return 0;for(let i=1;i<c.length;i++)if(v<=c[i][0]){const [a,b]=c[i-1],[d,e]=c[i];return Math.round(b+(v-a)/(d-a)*(e-b))}return 100}
+const live=r=>r.cells.filter(v=>v>500);
+/* what the charger says it is doing vs. what was asked */
+function wrong(r,g){if(r.type!==g.type)return t('w_type',TN[r.type]||r.type,TN[g.type]);
+  if(Math.abs(r.tgtV-g.mv)>20)return t('w_volt',volt(r.tgtV),volt(g.mv));
+  if(r.tgtA>g.ma+100)return t('w_amp');if(r.cellsN&&r.cellsN!==g.cells)return t('w_cells',r.cellsN,g.cells);return ''}
+
+/* ---------- start / stop ---------- */
+function plan(c,p,mode){const L=CH[p.type];return {ch:c,mode:mode==='storage'?2:0,type:p.type,mv:mode==='storage'?L.storage:L.charge,ma:p.ma,cells:p.cells}}
+function check(r,p,mode){if(!r)return t('no_data');if(r.status!==0)return t('e3');if(r.err)return errTxt(r.err);const v=live(r),L=CH[p.type];
+  if(!v.length)return t('no_cells');if(r.conn!==0)return t('both');
+  if(v.length!==p.cells||(r.cellsN&&r.cellsN!==p.cells))return t('c_cells',v.length,fsi(p.name),p.cells);
+  const lo=Math.min(...v),hi=Math.max(...v);if(lo<L.lo)return t('c_low',volt(lo));
+  if(hi>L.hi)return t('c_high',volt(hi),TN[p.type]);return ''}
+async function startFlow(c,mode){const p=packs.find(x=>x.id===sel[c]);if(!p)return pickPack(c);
+  const e=check(S.ch[c],p,mode);if(e)return msg(chn(c)+': '+e);msg('');
+  const q=plan(c,p,mode),r=S.ch[c],v=live(r),d=Math.max(...v)-Math.min(...v),line=(a,b)=>el('div',{},el('span',{},a),el('b',{},/^[0-9.]+ /.test(b)?iso(b):b));
+  let ack=true,ok;const need=p.type===0;if(need)ack=false;
+  dlg(el('h2',{},chn(c)+' · '+t(mode)),el('div',{class:'sum'},line(t('battery'),fsi(p.name)),line(t('type'),TN[p.type]),line(t('cells'),p.cells+'S'),line(t('target'),(q.mv/1000).toFixed(2)+' V'),line(t('current'),(q.ma/1000).toFixed(1)+' A')),
+   d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
+   need?el('label',{class:'chk'},el('input',{type:'checkbox',onchange(){ok.disabled=!this.checked}}),t('hv')):null,
+   el('div',{class:'row'},ok=el('button',{class:'go',disabled:!ack,onclick(){closeD();doStart(c,p,mode)}},t('start')),el('button',{onclick:closeD},t('cancel'))))}
+/* make sure the link is alive before a command; a dead link is reopened once */
+async function alive(c){if(S.conn&&S.ready&&(await poll(c)||await poll(c)))return true;if(!S.want)return false;
+  log('..','link dead before command');if(S.conn){re.n=0;dropped()}else if(re.w==null){re.n=0;retry(50)}
+  for(let i=0;i<50&&S.want;i++){S.busy[c]=true;if(S.ready&&await poll(c))return true;await sleep(400)}return false}
+async function doStart(c,p,mode){S.busy[c]=true;draw();try{
+  if(!await alive(c))return msg(t('s_nolink'));const my=session;S.busy[c]=true;
+  const e=check(S.ch[c],p,mode);if(e)return msg(e);
+  const q=plan(c,p,mode);q.conn=S.ch[c].conn;S.guard[c]=q;const f=await req(P.start(q),null,2500);
+  if(f&&f[5]!==0){S.guard[c]=null;return msg(t('refused',errTxt(f[5])))}
+  // even with no reply it may have started, so keep watching what the charger reports
+  let mis=0,bad=t('no_ack');for(let i=0;i<16&&my===session;i++){await sleep(500);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){bad=wrong(r,q);if(!bad||++mis>=3)break}}
+  if(my!==session)return;
+  if(bad){S.busy[c]=false;await stop(c,t('i_stopped',bad));return}
+  S.guard[c]=q;if(!DONE.includes(S.ch[c].status))msg(t('started','AB'[c],iso(TN[q.type]+' '+(q.mv/1000).toFixed(2)+'V')),true);else msg(chn(c)+': '+stat(S.ch[c].status),true)
+ }finally{S.busy[c]=false;draw()}}
+/* STOP carries no channel in the vendor protocol. Their app only polls the channel on screen, so we poll it right before. */
+async function stop(c,why){if(!S.want)return;S.busy[c]=true;draw();
+  if(!await alive(c)){S.busy[c]=false;msg((why?why+' ':'')+t('x_nolink'));alarm(t('x_nolink'));draw();return}
+  const o=1-c,before=S.ch[o]&&S.ch[o].status;S.busy[c]=true;draw();try{let done=false;
+  for(let i=0;i<4&&!done;i++){await poll(c);if(S.ch[c]&&S.ch[c].status===0&&i){done=true;break}await req(P.build(P.CMD.STOP),null,1200);await sleep(500);if(await poll(c))done=S.ch[c].status===0}
+  await poll(o);const also=before&&!DONE.includes(before)&&S.ch[o]&&S.ch[o].status===0;S.guard[c]=null;
+  if(!done){msg((why?why+' ':'')+t('x_fail'));alarm(t('x_fail'))}
+  else msg((why||t('stopped','AB'[c]))+(also?' '+t('also','AB'[o]):''),!why);if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
+
+/* ---------- packs ---------- */
+function dlg(...k){const d=$('#dlg');d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0}
+function closeD(){$('#dlg').close()}
+const sub=p=>iso(TN[p.type]+' · '+p.cells+'S · '+p.mah+'mAh · '+(p.ma/1000).toFixed(1)+'A');
+function pickPack(c){if(!packs.length)return editPack(null,c);dlg(el('h2',{},t('bat_for','AB'[c])),...packs.map(p=>el('div',{class:'li'},el('button',{onclick(){sel[c]=p.id;store.set('sel',sel);closeD();draw()}},p.name,el('small',{},sub(p))),el('button',{onclick(){editPack(p,c)}},t('edit')))),el('div',{class:'row'},el('button',{class:'go',onclick(){editPack(null,c)}},t('bat_new')),el('button',{onclick:closeD},t('close'))))}
+function editPack(p,c){const n=!p;const seen=S.ch[c]?live(S.ch[c]).length:0;p=p||{type:1,cells:seen||6,mah:5000,ma:5000,name:''};
+  const name=el('input',{value:p.name,maxLength:30}),type=el('select',{},...[1,0,2,3].map(i=>el('option',{value:i,selected:i===p.type},TN[i]))),cells=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,selected:i===p.cells},i+'S'))),mah=el('input',{type:'number',inputMode:'numeric',value:p.mah}),amp=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:p.ma/1000}),er=el('p',{class:'warn'});
+  dlg(el('h2',{},n?t('bat_new'):t('bat_edit')),el('label',{},t('name'),name),el('label',{},t('type'),type),el('label',{},t('cells'),cells),el('label',{},t('cap'),mah),el('label',{},t('amps'),amp),er,
+   el('div',{class:'row'},el('button',{class:'go',onclick(){const q={id:p.id||Date.now().toString(36),type:+type.value,cells:+cells.value,mah:Math.round(+mah.value),ma:Math.round(+amp.value*10)*100};q.name=name.value.trim()||TN[q.type]+' '+q.cells+'S '+q.mah;
+     if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');
+     const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;sel[c]=q.id;store.set('packs',packs);store.set('sel',sel);closeD();draw()}},t('save')),
+    n?null:el('button',{onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
+$('#blog').onclick=()=>dlg(el('h2',{},t('log')),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo()}},t('demo_go'))),el('pre',{},logs.slice(-150).join('\n')||t('empty')),
+  el('div',{class:'row'},el('button',{onclick(){const x=logs.join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
+function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#msg button').textContent=t('close');status(...stk)}
+$('#blang').onclick=()=>dlg(el('h2',{},t('language')),...LANGS.map(x=>el('div',{class:'li'},el('button',{lang:x[0],class:x[0]===lang?'on':'',onclick(){store.set('lang',x[0]);closeD();msg('');setLang(x[0]);svc=null;draw();keep()}},x[1]))));
+$('#bcon').onclick=()=>{if(S.conn||S.want){disconnect()}else{msg('');tr.pick()}};
+
+/* ---------- view ---------- */
+const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},el('div',{class:'top'},o.h=el('h2'),o.state=el('span',{class:'state'})),o.big=el('div',{class:'big'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
+  el('div',{class:'act'},o.bat=el('button',{class:'bat',onclick(){pickPack(c)}}),o.go=el('button',{class:'go',onclick(){startFlow(c,'charge')}}),o.sto=el('button',{onclick(){startFlow(c,'storage')}}),o.stop=el('button',{class:'stop',onclick(){stop(c)}})));$('#chs').append(o.root);return o});
+function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
+ cards.forEach((o,c)=>{const r=S.ch[c],p=packs.find(x=>x.id===sel[c]),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
+  o.h.textContent=chn(c);o.go.textContent=t('charge');o.sto.textContent=t('storage');o.stop.textContent=t('stop');
+  o.state.textContent=S.busy[c]?t('wait'):old&&r?t('stale'):r?(r.err?errTxt(r.err):stat(r.status)):'—';
+  const v=r?live(r):[],sum=v.reduce((a,b)=>a+b,0);o.big.replaceChildren(r&&(r.vout||sum)?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'—',el('small',{},' V'+(run&&r.pct<=100?'  ·  '+r.pct+'%':'')));o.big.dir='ltr';
+  const two=x=>String(x>99?0:x).padStart(2,'0');o.nums.replaceChildren(...[[t('current'),r?(Math.abs(r.amps)/1000).toFixed(1)+' A':'—'],[t('charged'),r?r.mah+' mAh':'—'],[t('time'),r?two(r.h)+':'+two(r.m)+':'+two(r.s):'—'],[t('temp'),r?r.temp+'°':'—']].map(([a,b])=>el('div',{},el('span',{},a),iso(b))));
+  const ty=run?r.type:p?p.type:1,lo=Math.min(...v),hi=Math.max(...v),last=v.length?Math.max(...r.cells.map((x,i)=>x>500?i+1:0)):0;
+  o.cells.style.setProperty('--n',last>4?3:2);
+  o.cells.replaceChildren(...Array.from({length:last},(_,i)=>{const x=r.cells[i],has=x>500,pc=has?soc(x,ty):0;return el('div',{class:'cell'+(!has?' none':pc<10?' bad':hi-lo>30&&x===lo?' low':'')},el('div',{class:'bt'},el('i',{style:'width:calc('+pc+'% - 2px)'}),el('b',{},has?pc+'%':'–')),el('div',{},el('span',{class:'cv'},has?(x/1000).toFixed(3):'–'),el('small',{},el('b',{},has&&r.res[i]>0?(r.res[i]/10).toFixed(1):'–'),' mΩ')))}));
+  if(!v.length)o.cells.append(el('div',{class:'empty'},t(S.ready?'nobat':S.conn?'connecting':'off')));
+  o.note.textContent=v.length>1?t('diff',iso((hi-lo)+' mV'))+(run?' · '+t('says',iso((TN[r.type]||r.type)+' '+(r.tgtV/1000).toFixed(2)+'V')):''):'';
+  if(o.pk!==lang+JSON.stringify(p||0)){o.pk=lang+JSON.stringify(p||0);o.bat.replaceChildren(p?el('span',{},el('b',{},p.name),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
+  o.bat.disabled=run;o.go.hidden=o.sto.hidden=run;o.stop.hidden=!run;const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=off;o.stop.disabled=off})}
+
+/* ---------- demo charger (speaks the real frame format) ---------- */
+function demo(opt={}){S.demo=true;tr=T.demo=mkDemo(opt);status('demo');up()}
+function mkDemo(opt){const n=[6,4],ch=[0,1].map(i=>({st:0,type:3,mv:3650,ma:2000,mah:0,sec:0,cells:Array.from({length:6},(_,k)=>k<n[i]?3790+((k*7+i*5)%19):0),n:n[i]}));let last=0;
+ const reply=(cmd,d)=>{const f=P.build(cmd,d,0x20,0x11);setTimeout(()=>{for(let i=0;i<f.length;i+=20)rx(f.slice(i,i+20))},15)},w=v=>[v&255,(v>>8)&255];
+ const tick=setInterval(()=>ch.forEach(h=>{if(h.st===1||h.st===6){h.sec++;h.mah+=Math.round(h.ma/60);h.cells=h.cells.map(v=>v?Math.min(h.mv,v+(opt.rate||2)):0);if(h.cells.slice(0,h.n).every(v=>v>=h.mv))h.st=h.st===1?3:8}}),1000);
+ return {opt,ch,sent:[],close(){clearInterval(tick)},pick(){},reopens:0,reopen(){this.reopens++;setTimeout(()=>{if(opt.noConn)failed();else{opt.hang=false;up()}},50)},send(b){this.sent.push(P.hex(b));if(opt.hang)return;const f=new P.Parser().push(b)[0],c=f[5];if(opt.dead)return;
+  if(f[4]===0x40)reply(0x40,[1]);else if(f[4]===0x42)reply(0x42,[1,0,1,0,0,1,0,13,2,6,1,2,3,4,0x80,0x3e,0x80,0x3e]);
+  else if(f[4]===0x43){last=c;const h=ch[c],d=[c,h.st,...w(24000),h.type,h.n,31,h.st===3||h.st===8?100:h.st?62:0,0,(h.sec/60)|0,h.sec%60,0,0,...w(80),...w(h.st?75:0),...w(h.cells.reduce((a,b)=>a+b,0)),...w(h.mv),...P.le32(h.ma),0,0,...P.le32(h.mah),...P.le32(h.st===1||h.st===6?h.ma:0),0,0,0,0,0,0,0,...h.cells.flatMap(v=>w(v||0xffff)),...h.cells.flatMap(v=>v&&h.st?w(17+(v%23)):[255,255])];reply(0x43,d)}
+  else if(f[4]===0x44){const h=ch[c];if(opt.refuse)return reply(0x44,[7,c]);h.type=opt.liar?3:f[7];h.mv=f[9]|f[10]<<8;h.ma=f[13]|f[14]<<8;h.mah=h.sec=0;h.st=f[6]===2?6:1;reply(0x44,[0,c])}
+  else if(f[4]===0x45){if(opt.stuck)return;ch[last].st=0;if(opt.stopAll)ch.forEach(h=>h.st=0);reply(0x45,[0,last])}}}}
+setLang(store.get('lang','en'));draw();
+if(!store.get('seen',0))dlg(el('h2',{},'ChargeDeck'),el('p',{style:'margin-bottom:16px'},t('notice')),el('div',{class:'row'},el('button',{class:'go',onclick(){store.set('seen',1);closeD()}},'OK')));
+if(window.Native){const a=store.get('addr','');if(a){status('connecting');Native.connect(a)}}
+</script></body></html>
