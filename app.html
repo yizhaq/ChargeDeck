@@ -66,6 +66,11 @@ dialog{border-radius:24px}dialog[open]::backdrop{animation:bk .25s ease-out}dial
 .wt{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#3ecf73;color:#04210f;margin:0 auto}.wt.rd{background:#d32f2f;color:#fff}.act.wb .bat{flex:0 0 calc(50% - 4px)}.sp{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;opacity:.85;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
 @media(max-height:720px){.wt{height:42px;width:42px}}
 @media(prefers-reduced-motion:reduce){button,button:not(:disabled):active{transition:none;transform:none!important}dialog[open]::backdrop{animation:none}.sp{animation-duration:2.4s}}
+.sh{width:min(560px,calc(100vw - 14px));max-width:none;height:calc(100vh - 20px);max-height:none;padding:14px 16px}.sx{display:flex;flex-direction:column;gap:9px;min-height:100%}.hh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hh h2{margin:0;font-size:21px;line-height:1.25;overflow-wrap:anywhere}.un{color:#3ecf73}.nx{min-height:36px;width:36px;padding:0;border-radius:50%;margin-inline-start:8px;font-size:15px;vertical-align:middle}dialog:focus{outline:none}.hh small,.ht,.hq span,.ns small{color:var(--dim)}.hh small{font-size:13px}.hx{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.sg{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sg>div{display:flex;gap:4px;align-items:center}.sg button{min-height:40px;padding:4px 15px;border-radius:99px}.sg .on,.ns .on{border-color:#3ecf73;background:#3ecf7326;font-weight:700}.ct{font-weight:700}.hq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:solid var(--line);border-width:1px 0;padding:7px 0}.hq b{display:block;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}.hq span{font-size:12px;line-height:1.2;display:block}
+.hg{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:5px}.ht{font-size:13px}.gr{display:block;width:100%;max-width:520px;margin:0 auto;direction:ltr;overflow:visible}.gr text{font-size:12px;fill:var(--dim);font-variant-numeric:tabular-nums}.br{cursor:pointer}.hw{border:1px solid #ffb938;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;background:#ffb93814}.hw b{color:#ffb938}.sh .row{gap:8px}.sh .row button{padding:4px 6px;min-width:0}.lo button{min-height:42px;font-size:14px;color:var(--dim)}
+.nr{margin:2px 0 8px}.sh .nr{margin:0}.ns{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.ns button{flex:none;min-width:54px;min-height:48px;padding:3px 8px;border-radius:14px;line-height:1.15}.ns b,.ns small{display:block}.ns small{font-size:11px;font-weight:400}.tn{font-size:20px;font-weight:700;margin-bottom:8px}#tagm{font-size:16px;margin-bottom:8px;min-height:3em}.okk{color:#6fe39a;font-weight:700}#bkm{min-height:1.5em;color:#6fe39a}
+.nfb{position:fixed;z-index:20;left:calc(50% - 32px);top:calc(50% - 32px);width:64px;height:64px;border-radius:50%;background:#3ecf73;color:#04210f;display:grid;place-items:center;pointer-events:none;animation:nb .4s cubic-bezier(.3,1.9,.5,1)}.nfb svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.nfb i{position:absolute;inset:0;border-radius:50%;border:2px solid #3ecf73;animation:nr .55s ease-out both}@keyframes nb{from{transform:scale(0)}}@keyframes nr{to{transform:scale(4.2);opacity:0}}
 </style></head><body>
 <header><div class="hd"><h1><button id="blog">ChargeDeck</button></h1><div id="st" role="status"></div></div><button id="bview"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h9M18 6h2M18 12h2M18 18h2"/></svg></button><button id="blang"></button><button id="bcon" class="go"></button></header>
 <div id="msg" role="alert" hidden><span></span><button></button></div>
@@ -80,7 +85,9 @@ const tm=new Map();let tid=0;
 const later=(f,ms)=>{if(window.Native&&Native.timer){const i=++tid;tm.set(i,f);Native.timer(i,Math.round(ms));return i}return setTimeout(f,ms)};
 const unlater=i=>{if(!tm.delete(i))clearTimeout(i)};
 const sleep=ms=>new Promise(r=>later(r,ms));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* in the app the valuable things go to files (written at once); browser storage is the fallback and holds data of older versions */
+const FILES=['packs','sel','hist','cur'],inFile=k=>window.Native&&Native.put&&FILES.includes(k);
+const store={get(k,d){if(inFile(k))try{const v=Native.get(k);if(v)return JSON.parse(v)}catch(e){}try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){const x=JSON.stringify(v);if(inFile(k)&&Native.put(k,x)){try{localStorage.removeItem(k)}catch(e){}return}try{localStorage.setItem(k,x)}catch(e){}}};
 /* mv = target per cell; lo/hi = sane cell range before charging */
 const CH={0:{charge:4350,storage:3850,discharge:3700,lo:3000,hi:4400},1:{charge:4200,storage:3800,discharge:3600,lo:3000,hi:4230},2:{charge:4100,storage:3700,discharge:3500,lo:2800,hi:4150},3:{charge:3650,storage:3300,discharge:3200,lo:2500,hi:3700}};
 const TN=P.TYPES;
@@ -89,6 +96,8 @@ const DONE=[3,5,8,10];
 const errTxt=c=>TX['e'+c]?t('e'+c):t('e',c);
 const chn=c=>t('ch','AB'[c]),volt=v=>iso((v/1000).toFixed(2)+'V'),fsi=x=>'\u2068'+x+'\u2069';
 let packs=store.get('packs',[]),sel=store.get('sel',{});
+/* un = number written on the battery (0 = none), hist = finished runs, cur = runs in progress. Demo data is never saved. */
+let un=[0,0],hist=store.get('hist',[]),cur=store.get('cur',[null,null]);const lastR=[null,null],plug=[0,0];
 const S={conn:false,ready:false,ver:'',ch:[null,null],at:[0,0],busy:[false,false],prev:[0,0],guard:[null,null],demo:false};
 const logs=[];const log=(d,m)=>{logs.push(new Date().toTimeString().slice(0,8)+' '+d+' '+m);if(logs.length>500)logs.shift()};
 /* warnings and errors only: good news is already visible on the card */
@@ -112,7 +121,7 @@ const devs=new Map();
 window.onNative=e=>{
   if(e.t==='dev'){devs.set(e.addr,e);devRender()}
   else if(e.t==='timer'){const f=tm.get(e.i);tm.delete(e.i);f&&f()}
-  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();
+  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();else if(e.t==='nfc')nfcIn();else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
   else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log')log('..',e.m)};
 function devDialog(){devs.clear();dlg(el('h2',{},t('pick_dev')),el('div',{id:'devs'}),el('p',{class:'note'},t('pick_hint')),el('button',{onclick(){Native.stopScan();closeD()}},t('cancel')));devRender()}
 function devRender(){const b=$('#devs');if(!b)return;b.replaceChildren(...[...devs.values()].filter(d=>/^D300/i.test(d.name)).map(d=>el('div',{class:'li'},el('button',{onclick(){closeD();status('connecting');store.set('addr',d.addr);Native.connect(d.addr)}},d.name,el('small',{},d.addr)))))}
@@ -148,14 +157,15 @@ function resumed(){if(!S.want)return;if(!S.conn){if(re.w==null){re.n=0;retry(50)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.Native)resumed()});
 function down(why){clearRe();S.want=false;const active=S.ch.some(r=>r&&r.status&&!DONE.includes(r.status));session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];S.ch=[null,null];S.guard=[null,null];S.prev=[0,0];svc=null;keep();status('off');
   if(active)msg(t('left_on'));draw()}
-function disconnect(){const s=tr;down('user');s.close();if(S.demo){S.demo=false;tr=window.Native?T.native:T.web}}
+function disconnect(){const s=tr;down('user');s.close();if(S.demo){S.demo=false;hist=store.get('hist',[]);cur=store.get('cur',[null,null]);lastR.fill(null);tr=window.Native?T.native:T.web}}
 let svc='';
 /* background service + wake lock run only while a channel is working */
 function keep(){const on=S.ch.some(x=>x&&x.status&&!DONE.includes(x.status));const x0=on?S.ch.map((x,c)=>x&&x.status?'AB'[c]+': '+stat(x.status)+(DONE.includes(x.status)?'':' '+Math.min(x.pct,100)+'%'):'').filter(Boolean).join('  ·  '):'';
   if(x0===svc)return;svc=x0;try{window.Native&&Native.service(on,x0,t('working'))}catch(e){}}
 function alarm(x){beep();try{window.Native&&Native.notify(x)}catch(e){}}
 
-function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c];S.ch[c]=r;S.at[c]=Date.now();
+function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c],had=S.ch[c]&&live(S.ch[c]).length,has=live(r).length;
+  if(!r.status&&S.ch[c]&&!had&&has)plug[c]=Date.now();if(!r.status&&had&&!has&&un[c]){un[c]=0}/* unplugged: the next battery may be another one */S.ch[c]=r;record(c,r);S.at[c]=Date.now();
   if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was)alarm(h+stat(r.status));
    else if(!r.status&&was&&!DONE.includes(was)&&!S.busy[c]&&!S.busy[1-c]&&!r.err){msg(h+t('halted'));alarm(h+t('halted'))}S.prev[c]=r.status}
   if(r.err&&S['e'+c]!==r.err){const h=chn(c)+': '+errTxt(r.err);msg(h);alarm(h)}S['e'+c]=r.err;
@@ -182,9 +192,9 @@ function check(r,p,mode){if(!r)return t('no_data');if(r.status!==0)return t('e3'
 async function startFlow(c,mode){const p=packs.find(x=>x.id===sel[c]);if(!p)return pickPack(c);
   const e=check(S.ch[c],p,mode);if(e)return msg(chn(c)+': '+e);msg('');
   const q=plan(c,p,mode),r=S.ch[c],v=live(r),d=Math.max(...v)-Math.min(...v),line=(a,b)=>el('div',{},el('span',{},a),el('b',{},/^[0-9.]+ /.test(b)?iso(b):b));
-  let ack=true,ok;const need=p.type===0;if(need)ack=false;
-  dlg(el('h2',{},chn(c)+' · '+t(mode)),el('div',{class:'sum'},line(t('battery'),fsi(p.name)),line(t('type'),TN[p.type]),line(t('cells'),p.cells+'S'),line(t('target'),(q.mv/1000).toFixed(2)+' V'),line(t('current'),(q.ma/1000).toFixed(1)+' A')),
-   d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
+  const nums=()=>numRow(p,un[c],u=>{setBat(c,p.id,u);draw();$('#dlg .nr').replaceWith(nums());$('#dlg .sum b').textContent=fsi(nameOf(p,un[c]))});let ack=true,ok;const need=p.type===0;if(need)ack=false;
+  dlg(el('h2',{},chn(c)+' · '+t(mode)),el('div',{class:'sum'},line(t('battery'),fsi(nameOf(p,un[c]))),line(t('type'),TN[p.type]),line(t('cells'),p.cells+'S'),line(t('target'),(q.mv/1000).toFixed(2)+' V'),line(t('current'),(q.ma/1000).toFixed(1)+' A')),
+   p.n>1?nums():null,d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
    need?el('label',{class:'chk'},el('input',{type:'checkbox',onchange(){ok.disabled=!this.checked}}),t('hv')):null,
    el('div',{class:'row'},ok=el('button',{class:'go',disabled:!ack,onclick(){closeD();doStart(c,p,mode)}},t('start')),el('button',{onclick:closeD},t('cancel'))))}
 /* make sure the link is alive before a command; a dead link is reopened once */
@@ -248,23 +258,129 @@ function zoom(d,e,back){const a=e.getBoundingClientRect(),b=d.getBoundingClientR
   return d.animate(keys(i=>{const k=back?1-ez(i):spr(i*T,13,.72);return {transform:'translate('+x*(1-k)+'px,'+y*(1-k)+'px) scale('+mix(a.width/b.width,1,k)+','+mix(a.height/b.height,1,k)+')',opacity:back?cl(k*1.6):cl(.35+k*1.6)}}),{duration:T*1000/PACE,easing:'linear'})}
 const popIn=e=>{if(!still())e.animate(keys(i=>({transform:'scale('+mix(.7,1,spr(i*.6,16,.5))+')'})),{duration:600/PACE,easing:'linear'})};
 
+/* ---------- history: one record per run, built only from what the charger reports ---------- */
+/* i battery id, u number, m mode (0 charge 1 discharge 2 storage), t start, d seconds, q mAh, v0/v1 first and last cell mV, r cell resistance (0.1 mOhm), T max temp, e end (0 unknown 1 done 2 stopped 3 error), k curve [sec, mA, ...cell mV] */
+const saveCur=()=>{if(!S.demo)store.set('cur',cur)};
+function record(c,r){let k=cur[c];const on=r.status&&!DONE.includes(r.status),sec=r.h>99?0:r.h*3600+r.m*60+r.s,n=r.cells.reduce((a,v,i)=>v>500?i+1:a,0),cells=r.cells.slice(0,n);
+  if(k&&on&&sec+5<k.d){endRec(c,0);k=null}
+  if(on&&!k){const g=S.guard[c],p=g&&packs.find(x=>x.id===sel[c]);if(!n)return;lastR[c]=null;
+    k=cur[c]={i:p?p.id:'',u:p?un[c]:0,c,m:[4,5].includes(r.status)?1:[6,7].includes(r.status)?2:0,y:r.type,t:Date.now()-sec*1000,d:0,q:0,v0:cells,v1:cells,r:[],T:0,e:0,k:[],s:5,w:0};saveCur()}
+  if(!k)return;
+  if(r.status){k.d=Math.max(k.d,sec);k.q=Math.max(k.q,Math.abs(r.mah));k.T=Math.max(k.T,r.temp);if(n)k.v1=cells;r.res.forEach((x,i)=>{if(x>0&&x<5000&&i<n)k.r[i]=x});for(let i=0;i<k.r.length;i++)k.r[i]=k.r[i]||0}
+  if(on&&n){const l=k.k[k.k.length-1];if(!l||sec-l[0]>=k.s){k.k.push([sec,Math.abs(r.amps),...cells]);if(k.k.length>90){k.k=k.k.filter((x,i)=>!(i%2));k.s*=2}saveCur()}}
+  if(DONE.includes(r.status))endRec(c,1);else if(!r.status)endRec(c,r.err?3:Date.now()-k.w>30000?0:2);else k.w=Date.now()}
+function endRec(c,e){const k=cur[c];cur[c]=null;saveCur();if(!k)return;k.e=e;delete k.w;delete k.s;if(e!==1&&k.d<30&&k.q<20)return;
+  while(k.k.length>46)k.k=k.k.filter((x,i)=>!(i%2)||i===k.k.length-1);lastR[c]=k;hist.push(k);const old=hist[hist.length-151];if(old)old.k=[];if(hist.length>4000)hist.shift();if(!S.demo)store.set('hist',hist)}
+const recsOf=(id,u)=>hist.filter(k=>k.i===id&&k.u===u&&k.m===0).sort((a,b)=>a.t-b.t);
+/* a cell is reported only when the rise is steady and the other cells did not rise with it (a cold battery lifts them all) */
+function weakCell(L){L=L.filter(k=>k.r.length&&k.r.every(x=>x>0));if(L.length<6)return null;const n=L[L.length-1].r.length,avg=(a,i)=>a.reduce((s,k)=>s+(k.r[i]||0),0)/a.length,A=L.slice(0,3),B=L.slice(-3);
+  const g=Array.from({length:n},(_,i)=>avg(B,i)/avg(A,i)),i=g.indexOf(Math.max(...g)),o=g.filter((_,j)=>j!==i).sort((a,b)=>a-b),mid=o.length?o[o.length>>1]:1;
+  return g[i]>1.5&&g[i]/mid>1.3&&B.every(k=>k.r[i]>avg(A,i)*1.35)?{cell:i+1,up:Math.round((g[i]-1)*100),n:L.length}:null}
+function demoHist(){const p=packs.find(x=>x.id===sel[0]);if(!p)return;const R=(i,j)=>Math.round(29+((i*7+j*5)%4)+(i===1&&p.cells>1?38*(j/11)**2:0));
+  hist=Array.from({length:12},(_,j)=>({i:p.id,u:0,c:0,m:0,y:p.type,t:Date.now()-(12-j)*7.3*864e5,d:3300+j*17%400,q:Math.round(p.mah*(.92-j*.009+(j%3)*.012)),v0:Array(p.cells).fill(3780),v1:Array(p.cells).fill(4198),r:Array.from({length:p.cells},(_,i)=>R(i,j)),T:39,e:1,
+   k:Array.from({length:40},(_,x)=>[x*85,x<28?p.ma:Math.round(p.ma*Math.exp(-(x-28)/5)),...Array.from({length:p.cells},(_,i)=>Math.min(4200,Math.round(3790+i*3+410*Math.min(1,x/28)**1.2)))])}))}
+
+/* ---------- drawings: the battery outline, one part per cell ---------- */
+const CC=['#3ecf73','#8fb7d9','#c79bf2','#5fd3c9','#e08fb0','#b9c46a'],GW=336;let gid=0;
+const valAt=(a,p)=>{const x=p*(a.length-1),i=Math.min(Math.max(0,a.length-2),Math.floor(x));return a.length<2?a[0]:a[i]+(a[i+1]-a[i])*(x-i)};
+/* xs 0..1, vals numbers, p = how much is already drawn */
+function areaG(xs,vals,w,h,p,col,lo,hi,lw=3){const y=v=>h-5-(v-lo)/(hi-lo||1)*(h-14),X=x=>4+x*(w-11),P=vals.map((v,i)=>[X(xs[i]).toFixed(1),y(v).toFixed(1)]),id='g'+gid++;if(!vals.length)return '';
+  let e=0;while(e<xs.length-2&&xs[e+1]<p)e++;const f=xs.length<2?0:cl((p-xs[e])/(xs[e+1]-xs[e]||1)),v=xs.length<2?vals[0]:mix(vals[e],vals[e+1],f),x=X(xs.length<2?xs[0]:mix(xs[e],xs[e+1],f));
+  return `<defs><linearGradient id="a${id}" x2="0" y2="1"><stop stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><clipPath id="${id}"><rect y="-10" width="${x}" height="${h+20}"/></clipPath></defs><g clip-path="url(#${id})"><polygon points="${P[0][0]},${h} ${P.join(' ')} ${P[P.length-1][0]},${h}" fill="url(#a${id})"/><polyline points="${P.join(' ')}" fill="none" stroke="${col}" stroke-width="${lw}" stroke-linejoin="round"/></g><circle cx="${x}" cy="${y(v)}" r="${lw+1.2}" fill="${col}"/>`}
+const svg=(h,x,k='')=>`<svg class="gr" viewBox="0 0 ${GW} ${h}" ${k}>${x}</svg>`;
+function packG(xs,cells,fmt,p,o={}){const n=cells.length,H=innerHeight>=820?230:innerHeight>=720?178:150,W=GW-15,w=(W-16)/n,all=cells.flat(),mn=Math.min(...all),mx=Math.max(...all),pad=Math.max(o.span||0,mx-mn)*.16,lo=mn-pad,hi=Math.max(mx,mn+(o.span||0))+pad*.4,fs=n>4?16:n>3?20:27;
+  return svg(H,`<rect x="1.5" y="1.5" width="${W}" height="${H-3}" rx="22" fill="none" stroke="#c9d4da" stroke-width="3"/><rect x="${W+5}" y="${H*.37}" width="9" height="${H*.26}" rx="4" fill="#c9d4da"/>`+cells.map((v,i)=>{const x=9.5+i*w,col=o.bad===i?'#ffb938':CC[i],id='p'+gid++,gh=H-18-68;
+   return `<clipPath id="${id}"><rect x="${x+1.5}" y="9" width="${w-3}" height="${H-18}" rx="${n>4?10:14}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="9" width="${w}" height="${H}" fill="${col}1f"/><g transform="translate(${x+1.5},${H-9-gh})">${v.length?areaG(xs,v,w-3,gh,p,col,lo,hi,n>4?2.2:3):''}</g></g><text x="${x+w/2}" y="46" text-anchor="middle" style="font-size:${fs}px;font-weight:700;fill:${o.bad===i?'#ffb938':'var(--tx)'}">${v.length?fmt(valAt(v,p)):'–'}</text><text x="${x+w/2}" y="65" text-anchor="middle">${i+1}</text>`}).join(''),'role="img"')}
+const hm=s=>s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const day=x=>{const d=new Date(x);return d.getDate()+'/'+(d.getMonth()+1)};
+/* ---------- battery screen: live charge and history ---------- */
+let sh=null;const shOn=()=>sh&&$('#dlg').open&&!shut&&$('#dlg').classList.contains('sh');
+const nameOf=(p,u)=>p.name+(u?' #'+u:'');
+function numRow(p,u,pick){const last=n=>{const L=recsOf(p.id,n);return L.length?day(L[L.length-1].t):'–'};return el('div',{class:'nr'},el('span',{class:'ht'},t('num')),el('div',{class:'ns',dir:'ltr'},...Array.from({length:p.n},(_,i)=>el('button',{class:i+1===u?'on':'','aria-pressed':String(i+1===u),onclick(){pick(i+1===u?0:i+1)}},el('b',{},'#'+(i+1)),el('small',{},last(i+1))))))}
+function setBat(c,id,u){sel[c]=id;un[c]=u||0;const k=cur[c];if(k){k.i=id;k.u=un[c];saveCur()}store.set('sel',sel)}
+function openSheet(o){sh={rec:null,t0:performance.now(),...o};big=true;dlg(el('div',{class:'sx'}));big=false;sh.sig='';shDraw()}
+const liveRec=c=>c==null?null:cur[c]||(S.ch[c]&&DONE.includes(S.ch[c].status)?lastR[c]:null);
+function shDraw(){if(!shOn())return;const box=$('#dlg .sx');if(!box)return;
+  if(sh.auto&&S.ready&&S.ch[0]&&S.ch[1]&&S.at.every(x=>x>sh.at))pickCh();
+  const c=sh.c,p=packs.find(x=>x.id===sh.id);if(!p)return closeD();const r=c==null?null:S.ch[c],lr=liveRec(c),mine=lr&&(lr.i===p.id&&lr.u===sh.u||!lr.i),run=!!(r&&r.status),fin=run&&DONE.includes(r.status),L=recsOf(p.id,sh.u),busy=c!=null&&S.busy[c];
+  if(!sh.tab)sh.tab=mine&&run?'now':'hist';if(sh.tab==='now'&&!mine&&!sh.rec)sh.tab='hist';
+  const rec=sh.tab==='now'?sh.rec||lr:null,free=c!=null&&!run&&!busy,sig=[sh.tab,c,sh.id,sh.u,run,fin,busy,S.ready,L.length,!!mine,sh.ask,sh.nums,rec&&rec.t,JSON.stringify(p),lang].join('|');
+  if(sig!==sh.sig){if(sh.gk!==sh.tab+(rec&&rec.t)+sh.u){sh.gk=sh.tab+(rec&&rec.t)+sh.u;sh.t0=performance.now()}sh.sig=sig;
+    const w=sh.tab==='hist'?weakCell(L):null,seg=(k,x,f)=>el('button',{class:k?'on':'','aria-pressed':String(!!k),onclick:f},x);sh.bad=w?w.cell-1:-1;
+    const off=!S.ready||S.busy[0]||S.busy[1],go=m=>el('button',{class:m==='charge'?'go':'',disabled:off||c==null,onclick(){setBat(c,p.id,sh.u);startFlow(c,m)}},t(m));
+    box.replaceChildren(...[el('div',{class:'hh'},el('div',{},el('h2',{},el('bdi',{},p.name,sh.u?el('span',{class:'un'},' #'+sh.u):null),p.n>1&&sh.u&&!sh.rec?el('button',{class:'nx','aria-label':t('num'),'aria-expanded':String(!!sh.nums),onclick(){sh.nums=!sh.nums;shDraw()}},'▾'):null),el('small',{},sub(p))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
+     el('div',{class:'sg'},el('div',{},...(run&&!sh.auto?[el('span',{class:'ct'},chn(c))]:[0,1].map(i=>seg(c===i,'AB'[i],()=>{sh.auto=sh.ask=false;useCh(i);shDraw();draw()})))),
+      mine||sh.rec?el('div',{},seg(sh.tab==='now',sh.rec?day(sh.rec.t):t('now'),()=>{sh.tab='now';shDraw()}),seg(sh.tab==='hist',t('hist'),()=>{sh.tab='hist';sh.rec=null;shDraw()})):null),
+     sh.ask?el('p',{class:'hw'},t('which')):null,
+     p.n>1&&!sh.rec&&(!sh.u||sh.nums)?numRow(p,sh.u,u=>{sh.u=u;sh.nums=false;if(c!=null&&(free||mine&&cur[c]))setBat(c,p.id,u);draw();shDraw()}):null,
+     el('div',{class:'hq'}),el('div',{class:'hg'}),
+     w?el('p',{class:'hw'},el('b',{},t('weak',w.cell)),' ',t('weak2',w.up,w.n)):null,
+     el('div',{class:'row'},...(busy?[el('div',{class:'wt'},el('i',{class:'sp'}))]:run?[el('button',{class:fin?'fin':'stop',disabled:off,onclick(){closeD();stop(c)}},t(fin?'done':'stop'))]:[go('charge'),go('storage'),go('discharge')])),
+     el('div',{class:'row lo'},el('button',{onclick(){pickPack(c==null?0:c)}},t('chg_bat')),window.Native&&Native.tagWrite?el('button',{disabled:p.n>1&&!sh.u,onclick(){tagDlg(p,sh.u,c)}},t('tag_w')):null)].filter(Boolean))}
+  /* only numbers and drawings change between polls, so a finger on a button is never interrupted */
+  const pr=still()?1:1-Math.pow(1-cl((performance.now()-sh.t0-120)/900),2.2),q=$('.hq',box),g=$('.hg',box),st=a=>q.replaceChildren(...a.map(([v,l])=>el('div',{},el('b',{},iso(v)),el('span',{},l))));
+  if(rec){const k=rec.k.length?rec.k:[[0,0,...rec.v1]],end=Math.max(1,k[k.length-1][0]),xs=k.map(x=>x[0]/end),n=k[k.length-1].length-2,am=k.map(x=>x[1]/1000);
+    const h=sh.rec?t('end'+rec.e):fin?stat(r.status):null;st([[hm(rec.d),h||t('time')],[rec.q+' mAh',t(rec.m===1?'used':'charged')],[sh.rec||fin?rec.T+'°':(Math.abs(r.amps)/1000).toFixed(1)+' A',t(sh.rec||fin?'temp':'current')]]);
+    g.innerHTML=`<div class="ht">${t('g_v')}</div>`+packG(xs,Array.from({length:n},(_,i)=>k.map(x=>x[i+2]||rec.v1[i]||0)),v=>(v/1000).toFixed(n>4?2:3),pr,{span:60})+`<div class="ht">${t('g_a')}</div>`+svg(104,`<g>${areaG(xs,am,GW,84,pr,'#3ecf73',0,Math.max(...am,.1)*1.1)}</g><text x="2" y="101">0:00</text><text x="${GW-2}" y="101" text-anchor="end">${hm(end)}</text>`)}
+  else{const full=L.filter(k=>k.e===1),B=L.slice(-14),R=L.filter(k=>k.r.some(x=>x>0)).slice(-30);
+    st([[String(L.length),t('n_ch')],[L.length?day(L[L.length-1].t):'–',t('last_ch')],[full.length?String(Math.round(full.reduce((a,k)=>a+k.q,0)/full.length)):'–',t('avg')]]);
+    if(!L.length)g.innerHTML=packG([0],Array(p.cells).fill([]),x=>x,1)+`<p class="ht" style="text-align:center">${t('h_none')}</p>`;
+    else{const mx=Math.max(...B.map(k=>k.q),1),bw=Math.min(40,(GW-(B.length-1)*7)/B.length);
+     if(!g.firstChild||sh.gs!==sig||pr<1||!sh.dn){sh.gs=sig;sh.dn=pr>=1;const n=p.cells;
+      g.innerHTML=`<div class="ht">${t('g_res')}</div>`+packG(R.length>1?R.map((_,i)=>i/(R.length-1)):[.5],Array.from({length:n},(_,i)=>{const v=R.map(k=>(k.r[i]||0)/10);return v.length&&v.every(x=>x>0)?v:v.filter(x=>x>0).length?v.map((x,j)=>x||v.slice(0,j).reverse().find(y=>y>0)||v.find(y=>y>0)):[]}),v=>v.toFixed(1),pr,{span:2,bad:sh.bad})+`<div class="ht">${t('g_q')}</div>`+
+      svg(98,B.map((k,i)=>{const hh=76*(k.q/mx)*(pr>=1?1:cl(spr(pr*1.5-i*.05,13,.75))),x=i*(bw+7);return `<g data-i="${i}" class="br"><rect x="${x-3}" y="0" width="${bw+6}" height="98" fill="transparent"/><rect x="${x}" y="${80-hh}" width="${bw}" height="${hh}" rx="5" fill="${i===B.length-1?'#3ecf73':'#3ecf7377'}"/></g>`}).join('')+`<text x="0" y="96">${day(B[0].t)}</text>${B.length>3?`<text x="${B.length*(bw+7)-7}" y="96" text-anchor="end">${day(B[B.length-1].t)}</text>`:''}`);
+      g.onclick=e=>{const b=e.target.closest('.br');if(b){sh.rec=B[+b.dataset.i];sh.tab='now';shDraw()}}}}}
+  if(rec)g.onclick=null;cancelAnimationFrame(sh.af);if(pr<1)sh.af=requestAnimationFrame(shDraw)}
+function useCh(i){const p=packs.find(x=>x.id===sh.id),o=sh.c,run=S.ch[i]&&S.ch[i].status;if(!p)return;if(sh.tagged&&o!=null&&o!==i&&sh.back)setBat(o,...sh.back);sh.c=i;sh.back=null;if(sh.tagged){if(!run){sh.back=[sel[i],un[i]];setBat(i,p.id,sh.u)}}else{sh.id=sel[i]||sh.id;sh.u=sel[i]?un[i]:sh.u}sh.tab='';sh.rec=null}
+/* a tag names the battery, not the channel. Take the free channel with the right cell count; if both fit, the one plugged in just now; otherwise ask */
+function pickCh(){const p=packs.find(x=>x.id===sh.id);sh.auto=false;if(!p)return;const on=[0,1].find(c=>cur[c]&&cur[c].i===sh.id&&cur[c].u===sh.u);if(on!=null)return useCh(on);
+  let f=[0,1].filter(c=>!S.ch[c].status&&live(S.ch[c]).length===p.cells);if(f.length===2){const n=f.filter(c=>Date.now()-plug[c]<60000);if(n.length===1)f=n}
+  if(f.length===1)useCh(f[0]);else sh.ask=true;draw()}
+
+/* ---------- battery tags ---------- */
+const okPack=q=>q&&typeof q.id==='string'&&/^[\w-]{1,24}$/.test(q.id)&&typeof q.name==='string'&&q.name.length<=30&&CH[q.type]&&[1,2,3,4,5,6].includes(q.cells)&&q.mah>=50&&q.mah<=50000&&q.ma>=100&&q.ma<=16000&&q.ma<=q.mah*2&&q.da>=100&&q.da<=3000&&q.n>=1&&q.n<=99&&[q.type,q.mah,q.ma,q.da,q.n].every(Number.isInteger);
+let lastTag='',lastAt=0;
+function nfcIn(){const x=window.Native&&Native.tagged?Native.tagged():'';if(!x)return;if(x===lastTag&&Date.now()-lastAt<4000){lastAt=Date.now();return}lastTag=x;lastAt=Date.now();
+  let a;try{a=JSON.parse(x)}catch(e){}if(!Array.isArray(a)||a[0]!==1)return msg(t('tag_bad'));const [,id,u,name,type,cells,mah,ma,da]=a,q={id,type,cells,mah,ma,da,n:Math.max(1,u),name};if(!Number.isInteger(u)||u<0||!okPack(q))return msg(t('tag_bad'));
+  let p=packs.find(y=>y.id===id);if(!p){packs.push(p=q);store.set('packs',packs)}else if(u>(p.n||1)){p.n=u;store.set('packs',packs)}
+  msg('');const ad=store.get('addr','');if(!S.conn&&!S.want&&ad&&window.Native&&stk[0]!=='connecting'){status('connecting');Native.connect(ad)}
+  const go=()=>openSheet({id,u,c:null,auto:true,tagged:true,at:Date.now()-(S.ready?3000:0)});if(still())return go();
+  const b=el('div',{class:'nfb'},...[0,1,2].map(i=>el('i',{style:'animation-delay:'+i*.1+'s'})),ico('M7 9q3 3 0 6M11 6q5 6 0 12M15 3q7 9 0 18'));($('#dlg').open?$('#dlg'):document.body).append(b);setTimeout(()=>{const old=$('#dlg').open;origin=old?null:b;go();origin=null;b.remove()},430)}
+const tagText=(p,u)=>JSON.stringify([1,p.id,u,p.name,p.type,p.cells,p.mah,p.ma,p.da||1000]);
+let tagTo=null;
+function tagDlg(p,u,c){const s=Native.nfc();if(s==='on'){tagTo={p,u,c};Native.tagWrite(tagText(p,u))}
+  dlg(el('h2',{},t('tag_w')),el('p',{class:'tn'},nameOf(p,u)),el('p',{id:'tagm',role:'status'},t(s==='on'?'tag_hold':'tag_'+s)),s==='on'?el('p',{class:'note'},t('tag_over')):null,el('div',{class:'row'},el('button',{onclick(){Native.tagWrite('');tagTo=null;openSheet({id:p.id,u,c})}},t('close'))))}
+function nfcDone(x){const m=$('#tagm');if(!m)return;m.textContent=t('tag_'+x);m.className=x==='ok'?'okk':'warn';if(x==='ok'){lastTag=tagText(tagTo.p,tagTo.u);lastAt=Date.now()+3000;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}popIn(m)}}
+
+/* ---------- backup ---------- */
+function outFile(name,type,text){if(window.Native)return Native.save(name,type,text);const a=el('a',{download:name,href:URL.createObjectURL(new Blob([text],{type}))});a.click()}
+const okRec=k=>k&&typeof k.i==='string'&&[k.u,k.c,k.m,k.t,k.d,k.q,k.e,k.T].every(Number.isFinite)&&[k.v0,k.v1,k.r].every(a=>Array.isArray(a)&&a.length<=6&&a.every(Number.isFinite))&&Array.isArray(k.k)&&k.k.length<=100&&k.k.every(a=>Array.isArray(a)&&a.length>=2&&a.length<=8&&a.every(Number.isFinite));
+function restore(x){let d;try{d=JSON.parse(x)}catch(e){}if(!d||d.app!=='ChargeDeck'||!Array.isArray(d.packs)||!Array.isArray(d.hist))return t('b_bad');let a=0,b=0;
+  for(const p of d.packs){const q={id:p.id,name:p.name,type:p.type,cells:p.cells,mah:p.mah,ma:p.ma,da:p.da||1000,n:p.n||1};if(okPack(q)&&!packs.some(y=>y.id===q.id)){packs.push(q);a++}}
+  const key=k=>k.t+'/'+k.c,h=new Set(hist.map(key));for(const k of d.hist)if(okRec(k)&&!h.has(key(k))){h.add(key(k));hist.push(k);b++}hist.sort((x,y)=>x.t-y.t);store.set('packs',packs);if(!S.demo)store.set('hist',hist);draw();return t('b_ok',a,b)}
+function csv(){const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',two=x=>String(x).padStart(2,'0');return '\ufeff'+[['Date','Battery','Number','Mode','Channel','Minutes','mAh','Max temp C','End','Start V (cells)','End V (cells)','Resistance mOhm (cells)'],...hist.map(k=>{const d=new Date(k.t),p=packs.find(x=>x.id===k.i),v=a=>a.map(x=>(x/1000).toFixed(3)).join(' / ');
+  return [d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes()),p?p.name:k.i||'?',k.u||'',['charge','discharge','storage'][k.m],'AB'[k.c],(k.d/60).toFixed(1),k.q,k.T,['incomplete','completed','stopped','error'][k.e],v(k.v0),v(k.v1),k.r.map(x=>(x/10).toFixed(1)).join(' / ')]})].map(a=>a.map(q).join(',')).join('\r\n')}
+function backupDlg(){const d=new Date().toISOString().slice(0,10);dlg(el('h2',{},t('backup')),el('p',{style:'margin-bottom:12px'},t('b_text')),el('p',{id:'bkm',role:'status'}),...[['b_save',()=>outFile('ChargeDeck-'+d+'.json','application/json',JSON.stringify({app:'ChargeDeck',v:1,packs,hist}))],['b_load',()=>{if(window.Native)return Native.load();const i=el('input',{type:'file',onchange(){this.files[0].text().then(x=>$('#bkm').textContent=restore(x))}});i.click()}],['b_xls',()=>outFile('ChargeDeck-'+d+'.csv','text/csv',csv())]].map(([k,f])=>el('div',{class:'li'},el('button',{onclick:f},t(k)))),el('div',{class:'row'},el('button',{onclick:closeD},t('close'))))}
+function fileIn(e){const m=$('#bkm'),x=e.r==='loaded'?restore(e.d):t(e.r==='saved'?'b_saved':'b_bad');if(m){m.textContent=x;popIn(m)}else msg(x)}
+
 /* ---------- packs ---------- */
+let big=false;
 let origin=null,shut=null;
-function dlg(...k){const d=$('#dlg'),was=d.open&&!shut;if(shut){shut.cancel();shut=null}d.inert=false;d.classList.remove('bye');d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0;
+function dlg(...k){const d=$('#dlg'),was=d.open&&!shut;if(shut){shut.cancel();shut=null}d.inert=false;d.classList.remove('bye');d.classList.toggle('sh',big);if(tagTo&&!k.some(x=>x&&x.id==='tagm')){Native.tagWrite('');tagTo=null}d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0;
   if(was)return;d.from=origin;origin=null;if(still())return;if(!d.from||!zoom(d,d.from))d.animate(keys(i=>({transform:'scale('+mix(.86,1,spr(i*.55,15,.68))+')',opacity:cl(i*3)})),{duration:550/PACE,easing:'linear'})}
-function closeD(){const d=$('#dlg');if(!d.open||shut)return;const f=d.from&&d.from.offsetParent?d.from:null;d.from=null;if(still())return d.close();
+function closeD(){const d=$('#dlg');if(!d.open||shut)return;if(tagTo){Native.tagWrite('');tagTo=null}const f=d.from&&d.from.offsetParent?d.from:null;d.from=null;if(still())return d.close();
   /* inert first: a second tap on Start while the window shrinks must not send a second command */
   d.inert=true;d.classList.add('bye');const a=f&&zoom(d,f,true)||d.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.93)',opacity:0}],{duration:160,easing:'ease-in'});shut=a;const fin=()=>{if(shut!==a)return;shut=null;d.inert=false;d.classList.remove('bye');d.close()};a.onfinish=fin;setTimeout(fin,400)}
 const sub=p=>iso(TN[p.type]+' · '+p.cells+'S · '+p.mah+'mAh · '+(p.ma/1000).toFixed(1)+'A');
-function pickPack(c){if(!packs.length)return editPack(null,c);dlg(el('h2',{},t('bat_for','AB'[c])),...packs.map(p=>el('div',{class:'li'},el('button',{onclick(){sel[c]=p.id;store.set('sel',sel);closeD();draw()}},p.name,el('small',{},sub(p))),el('button',{onclick(){editPack(p,c)}},t('edit')))),el('div',{class:'row'},el('button',{class:'go',onclick(){editPack(null,c)}},t('bat_new')),el('button',{onclick:closeD},t('close'))))}
+function pickPack(c){if(!packs.length)return editPack(null,c);dlg(el('h2',{},t('bat_for','AB'[c])),...packs.map(p=>el('div',{class:'li'},el('button',{onclick(){setBat(c,p.id,0);closeD();draw()}},p.name+((p.n||1)>1?' ×'+p.n:''),el('small',{},sub(p))),el('button',{onclick(){editPack(p,c)}},t('edit')))),el('div',{class:'row'},el('button',{class:'go',onclick(){editPack(null,c)}},t('bat_new')),el('button',{onclick:backupDlg},t('backup')),el('button',{onclick:closeD},t('close'))))}
 function editPack(p,c){const n=!p;const seen=S.ch[c]?live(S.ch[c]).length:0;p=p||{type:1,cells:seen||6,mah:5000,ma:5000,da:1000,name:''};
-  const name=el('input',{value:p.name,maxLength:30}),type=el('select',{},...[1,0,2,3].map(i=>el('option',{value:i,selected:i===p.type},TN[i]))),cells=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,selected:i===p.cells},i+'S'))),mah=el('input',{type:'number',inputMode:'numeric',value:p.mah}),amp=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:p.ma/1000}),dam=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:(p.da||1000)/1000}),er=el('p',{class:'warn'});
-  dlg(el('h2',{},n?t('bat_new'):t('bat_edit')),el('label',{},t('name'),name),el('label',{},t('type'),type),el('label',{},t('cells'),cells),el('label',{},t('cap'),mah),el('label',{},t('amps'),amp),el('label',{},t('damps'),dam),er,
-   el('div',{class:'row'},el('button',{class:'go',onclick(){const q={id:p.id||Date.now().toString(36),type:+type.value,cells:+cells.value,mah:Math.round(+mah.value),ma:Math.round(+amp.value*10)*100,da:Math.round(+dam.value*10)*100};q.name=name.value.trim()||TN[q.type]+' '+q.cells+'S '+q.mah;
-     if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');
-     const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;sel[c]=q.id;store.set('packs',packs);store.set('sel',sel);closeD();draw()}},t('save')),
+  const name=el('input',{value:p.name,maxLength:30}),type=el('select',{},...[1,0,2,3].map(i=>el('option',{value:i,selected:i===p.type},TN[i]))),cells=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,selected:i===p.cells},i+'S'))),mah=el('input',{type:'number',inputMode:'numeric',value:p.mah}),amp=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:p.ma/1000}),dam=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:(p.da||1000)/1000}),qt=el('input',{type:'number',inputMode:'numeric',value:p.n||1}),er=el('p',{class:'warn'});
+  dlg(el('h2',{},n?t('bat_new'):t('bat_edit')),el('label',{},t('name'),name),el('label',{},t('type'),type),el('label',{},t('cells'),cells),el('label',{},t('cap'),mah),el('label',{},t('amps'),amp),el('label',{},t('damps'),dam),el('label',{},t('qty'),qt),er,
+   el('div',{class:'row'},el('button',{class:'go',onclick(){const q={id:p.id||Date.now().toString(36),type:+type.value,cells:+cells.value,mah:Math.round(+mah.value),ma:Math.round(+amp.value*10)*100,da:Math.round(+dam.value*10)*100,n:Math.round(+qt.value)};q.name=name.value.trim()||TN[q.type]+' '+q.cells+'S '+q.mah;
+     if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');if(!(q.n>=1&&q.n<=99))return er.textContent=t('e_qty');
+     const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;store.set('packs',packs);setBat(c,q.id,sel[c]===q.id&&un[c]<=q.n?un[c]:0);closeD();draw()}},t('save')),
     n?null:el('button',{onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
-$('#blog').onclick=()=>dlg(el('h2',{},t('log')),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo()}},t('demo_go'))),el('pre',{},logs.slice(-150).join('\n')||t('empty')),
+$('#blog').onclick=()=>dlg(el('h2',{},t('log')),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist()}},t('demo_go'))),el('pre',{},logs.slice(-150).join('\n')||t('empty')),
   el('div',{class:'row'},el('button',{onclick(){const x=logs.join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
 function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#bview').setAttribute('aria-label',t('view'));$('#msg button').textContent=t('close');status(...stk)}
 $('#blang').onclick=()=>{origin=$('#blang');dlg(el('h2',{},t('language')),...LANGS.map(x=>el('div',{class:'li'},el('button',{lang:x[0],class:x[0]===lang?'on':'',onclick(){store.set('lang',x[0]);closeD();msg('');setLang(x[0]);svc=null;draw();keep()}},x[1]))))};
@@ -288,7 +404,7 @@ function cellView(d,w){const om=x=>el('span',{class:'om'},el('b',{},x.r),' mΩ')
   return d.map(x=>el('div',{class:'k rw'+x.c},el('span',{class:'no'},x.n),bar(x),el('b',{class:'cv'},x.v),el('span',{class:'pc'},x.p),om(x)))}
 $('#bview').onclick=()=>{origin=$('#bview');const d=[[3943,'3.3'],[3946,'3.6'],[3941,'3.1'],[3948,'3.8']].map(([v,q],i)=>({n:i+1,v:(v/1000).toFixed(3),p:soc(v,1)+'%',w:soc(v,1),r:q,c:''}));
   dlg(el('h2',{},t('view')),...[0,1,2,3,4].map(w=>el('button',{class:'vw'+(w===view?' on':''),onclick(){view=w;store.set('view',w);closeD();draw()}},el('span',{class:'vt'},t('view'+w)),w===4?el('div',{class:'dev',dir:'ltr'},...devView({time:'00:02:21',ch:'A',a:'5.2',mah:'2310',type:'LiPo-4S',state:stat(1)+' 69%',pct:69,d,v:'15.78',w:'82',t:31,sp:7})):el('div',{class:'cells v'+w,dir:'ltr'},...cellView(d,w)))),el('button',{onclick:closeD},t('close')))};
-const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},o.top=el('div',{class:'top'},o.h=el('h2'),o.bat=el('button',{class:'bat',onclick(){origin=this;pickPack(c);origin=null}})),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'}),o.state=el('span',{class:'state'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
+const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},o.top=el('div',{class:'top'},o.h=el('h2'),o.bat=el('button',{class:'bat',onclick(){origin=this;const p=packs.find(x=>x.id===sel[c]),k=cur[c];if(!p||k&&!k.i)pickPack(c);else openSheet({id:p.id,u:un[c],c});origin=null}})),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'}),o.state=el('span',{class:'state'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
   o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){o.src=0;origin=this;startFlow(c,'charge');origin=null}}),o.sto=el('button',{onclick(){o.src=1;origin=this;startFlow(c,'storage');origin=null}}),o.dis=el('button',{onclick(){o.src=2;origin=this;startFlow(c,'discharge');origin=null}}),o.stop=el('button',{class:'stop',onclick(){origin=this;stop(c);origin=null}}),o.wait=el('div',{class:'wt',hidden:''},el('i',{class:'sp'}))));$('#chs').append(o.root);return o});
 function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
  cards.forEach((o,c)=>{const r=S.ch[c],p=packs.find(x=>x.id===sel[c]),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
@@ -304,12 +420,12 @@ function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect'
     d:Array.from({length:last},(_,i)=>{const x=r.cells[i];return {n:i+1,v:x>500?(x/1000).toFixed(3)+'V':'–',r:x>500&&r.res[i]>0?(r.res[i]/10).toFixed(1):'–',c:x>500&&hi-lo>30&&x===lo?' low':''}}),empty:v.length?'':none,v:r?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'-',w:r?sg(Math.abs(r.pout)):'-',t:r?r.temp:'-',sp:v.length>1?hi-lo:'-'}))}
   if(!v.length)o.cells.append(el('div',{class:'empty'},t(S.ready?'nobat':S.conn?'connecting':'off')));
   o.note.textContent=v.length>1?t('diff',iso((hi-lo)+' mV'))+(run?' · '+t('says',iso((TN[r.type]||r.type)+' '+(r.tgtV/1000).toFixed(2)+'V')):''):'';
-  if(o.pk!==lang+JSON.stringify(p||0)){o.pk=lang+JSON.stringify(p||0);o.bat.replaceChildren(p?el('span',{},el('b',{},p.name),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
-  o.bat.disabled=kind==='busy'||run&&!fin;{const lowr=(view===4||view===0)&&(wide||innerHeight>800),pa=lowr?o.act:o.top,ps=lowr?o.top:o.mid;if(o.bat.parentNode!==pa)lowr?pa.prepend(o.bat):pa.append(o.bat);if(o.state.parentNode!==ps)ps.append(o.state);o.act.classList.toggle('idle',!wide);o.act.classList.toggle('wb',wide&&kind==='busy');o.root.classList.toggle('lw',lowr)}
-  o.go.hidden=o.sto.hidden=o.dis.hidden=kind!=='idle';o.stop.hidden=kind!=='run'&&kind!=='fin';o.wait.hidden=kind!=='busy';const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off;o.kind=kind;if(mv)morph(o,A,snap(o));if(o.stx!==o.state.textContent){if(o.stx)popIn(o.state);o.stx=o.state.textContent}})}
+  const pk=lang+un[c]+!!(cur[c]&&!cur[c].i)+JSON.stringify(p||0);if(o.pk!==pk){o.pk=pk;o.bat.replaceChildren(p&&!(cur[c]&&!cur[c].i)?el('span',{},el('b',{},nameOf(p,un[c])),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
+  o.bat.disabled=kind==='busy';{const lowr=(view===4||view===0)&&(wide||innerHeight>800),pa=lowr?o.act:o.top,ps=lowr?o.top:o.mid;if(o.bat.parentNode!==pa)lowr?pa.prepend(o.bat):pa.append(o.bat);if(o.state.parentNode!==ps)ps.append(o.state);o.act.classList.toggle('idle',!wide);o.act.classList.toggle('wb',wide&&kind==='busy');o.root.classList.toggle('lw',lowr)}
+  o.go.hidden=o.sto.hidden=o.dis.hidden=kind!=='idle';o.stop.hidden=kind!=='run'&&kind!=='fin';o.wait.hidden=kind!=='busy';const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off;o.kind=kind;if(mv)morph(o,A,snap(o));if(o.stx!==o.state.textContent){if(o.stx)popIn(o.state);o.stx=o.state.textContent}});shDraw()}
 
 /* ---------- demo charger (speaks the real frame format) ---------- */
-function demo(opt={}){S.demo=true;tr=T.demo=mkDemo(opt);status('demo');up()}
+function demo(opt={}){S.demo=true;hist=[];cur=[null,null];tr=T.demo=mkDemo(opt);status('demo');up()}
 function mkDemo(opt){const n=[6,4],ch=[0,1].map(i=>({st:0,type:3,mv:3650,ma:2000,mah:0,sec:0,cells:Array.from({length:6},(_,k)=>k<n[i]?3790+((k*7+i*5)%19):0),n:n[i]}));let last=0;
  const reply=(cmd,d)=>{const f=P.build(cmd,d,0x20,0x11);setTimeout(()=>{for(let i=0;i<f.length;i+=20)rx(f.slice(i,i+20))},15)},w=v=>[v&255,(v>>8)&255];
  const tick=setInterval(()=>ch.forEach(h=>{if(h.st===4){h.sec++;h.mah+=Math.round(h.ma/60);h.cells=h.cells.map(v=>v?Math.max(h.mv,v-(opt.rate||2)):0);if(h.cells.slice(0,h.n).every(v=>v<=h.mv))h.st=5}
@@ -321,5 +437,7 @@ function mkDemo(opt){const n=[6,4],ch=[0,1].map(i=>({st:0,type:3,mv:3650,ma:2000
   else if(f[4]===0x45){if(opt.stuck)return;ch[last].st=0;if(opt.stopAll)ch.forEach(h=>h.st=0);reply(0x45,[0,last])}}}}
 setLang(store.get('lang','en'));draw();
 if(!store.get('seen',0))dlg(el('h2',{},'ChargeDeck'),el('p',{style:'margin-bottom:16px'},t('notice')),el('div',{class:'row'},el('button',{class:'go',onclick(){store.set('seen',1);closeD()}},'OK')));
+cur.forEach((k,c)=>{if(k&&k.i&&k.i===sel[c])un[c]=k.u});draw();
 if(window.Native){const a=store.get('addr','');if(a){status('connecting');Native.connect(a)}}
+nfcIn();
 </script></body></html>

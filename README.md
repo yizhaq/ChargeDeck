@@ -8,7 +8,7 @@
 
 ![ChargeDeck](images/banner.png)
 
-> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested.
+> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested. Battery tags and history are new in 0.8.0: they pass the simulated tests but have not been tried on a real phone and charger yet.
 
 ## Why
 
@@ -17,6 +17,10 @@ The official app does not store the battery you picked. Every time its charge sc
 ## Features
 
 - **Saved batteries:** name, type, cell count, capacity, charge current and discharge current, remembered for each channel
+- **History for every battery:** each charge is saved with its capacity, time and the resistance of every cell, so a cell that is getting weaker shows up early
+- **Live graph** of cell voltages and current while charging: tap the battery
+- **NFC tags:** stick a tag on a battery and hold the phone to it. The app opens on that battery, with its settings and history
+- **Backup** to a file, and a table for Excel
 - **Both channels on one screen**, no scrolling
 - **Every cell:** voltage, estimated percentage and internal resistance
 - **Checks before starting:** it will not start if the cell count or cell voltages do not match the battery you chose
@@ -51,6 +55,16 @@ Want to look around first? Tap the **ChargeDeck** title and choose **Demo withou
 
 **On a computer:** download [`ChargeDeck.html`](https://github.com/yizhaq/ChargeDeck/releases/latest/download/ChargeDeck.html) and open it in Chrome or Edge on a computer with Bluetooth. This version has had less testing.
 
+## Battery tags and history
+
+1. Tap the battery on a channel, then **Write NFC tag**, and hold a tag to the back of the phone. Do this once per battery.
+2. From then on: plug the battery in and hold the phone to its tag. The phone must be unlocked; the app does not have to be open.
+3. The app finds the channel by cell count. If both channels fit, it asks. Charging starts only after you confirm.
+
+If you own several identical batteries, enter how many in the battery's settings and write the number on each one. Every number gets its own history.
+
+The tag holds the battery's name and settings. The history stays in the phone, in the app's own storage, so save a backup file now and then. Ordinary NTAG213 tags are enough. Battery wraps contain aluminium, which blocks ordinary tags: use on-metal tags, or stick the tag on the strap or the lead.
+
 ## Good to know
 
 - The stop command in the charger's protocol does not name a channel. ChargeDeck checks both channels after every stop and tells you if the other one stopped too.
@@ -74,7 +88,7 @@ LiPo batteries can catch fire. Check the type, cell count and current before eve
 - [PROTOCOL.md](PROTOCOL.md) describes the Bluetooth protocol
 - `app.html` is the interface and safety logic, `proto.js` the frames, `lang.js` the texts, `src/` the Android Bluetooth layer
 - `bash build.sh` builds the app on Ubuntu. The packages it needs are listed at the top of the file
-- Tests: `node test/t.js` for the protocol; `node test/ui.js`, `node test/link.js`, `node test/fit.js` and `node test/anim.js` run the interface against a simulated charger (they need Playwright)
+- Tests: `node test/t.js` for the protocol; `node test/ui.js`, `node test/link.js`, `node test/fit.js`, `node test/anim.js` and `node test/hist.js` run the interface against a simulated charger (they need Playwright)
 
 Translation fixes are welcome, they are all in `lang.js`.
 
