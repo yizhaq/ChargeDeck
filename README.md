@@ -2,7 +2,9 @@
 
 <p align="center">An unofficial Android app for the <b>Gens Ace iMars D300 Plus</b> charger: both channels on one screen, and it remembers your batteries.</p>
 
-<p align="center"><a href="ChargeDeck.apk?raw=true"><b>⬇️ Download for Android (beta)</b></a></p>
+<p align="center"><a href="https://github.com/yizhaq/ChargeDeck/releases/latest/download/ChargeDeck.apk"><b>⬇️ Download for Android (beta)</b></a></p>
+
+<p align="center"><a href="https://github.com/yizhaq/ChargeDeck/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/yizhaq/ChargeDeck/total?label=downloads"></a></p>
 
 ![ChargeDeck](images/banner.png)
 
@@ -33,7 +35,7 @@ Taken from the app with demo data.
 
 ## Install
 
-1. Download `ChargeDeck.apk` on an Android phone (Android 7 or newer).
+1. Download [`ChargeDeck.apk`](https://github.com/yizhaq/ChargeDeck/releases/latest/download/ChargeDeck.apk) on an Android phone (Android 7 or newer).
 2. Open it and allow installing from this source when Android asks.
 3. Close the Gens Ace app completely. Only one app should be connected to the charger.
 4. Open ChargeDeck, tap **Connect** and choose your charger.
@@ -41,7 +43,7 @@ Taken from the app with demo data.
 
 Want to look around first? Tap the **ChargeDeck** title and choose **Demo without a charger**.
 
-**On a computer:** download `ChargeDeck.html` and open it in Chrome or Edge on a computer with Bluetooth. This version has had less testing.
+**On a computer:** download [`ChargeDeck.html`](https://github.com/yizhaq/ChargeDeck/releases/latest/download/ChargeDeck.html) and open it in Chrome or Edge on a computer with Bluetooth. This version has had less testing.
 
 ## Good to know
 
