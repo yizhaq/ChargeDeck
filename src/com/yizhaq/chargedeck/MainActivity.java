@@ -6,9 +6,13 @@ import android.bluetooth.le.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.Uri;
+import android.nfc.*;
+import android.nfc.tech.*;
 import android.os.*;
 import android.view.WindowManager;
 import android.webkit.*;
+import java.io.*;
 import java.util.*;
 import org.json.JSONObject;
 
@@ -28,6 +32,10 @@ public class MainActivity extends Activity {
     int gen, tries;
     String addr;
     Runnable pending;
+    static final String MIME = "application/vnd.chargedeck";
+    NfcAdapter nfc;
+    volatile String tagged = "", tagOut;
+    String fileOut;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -47,13 +55,88 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "Native");
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
+        nfc = NfcAdapter.getDefaultAdapter(this);
+        if (b == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) fromIntent(getIntent());
         web.loadUrl("file:///android_asset/index.html");
     }
 
     @Override protected void onDestroy() { service(false, "", ""); stopScan(); close(); web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { moveTaskToBack(true); }
 
-    @Override protected void onResume() { super.onResume(); emit("resume"); }
+    @Override protected void onResume() {
+        super.onResume(); emit("resume");
+        // while the app is open it reads and writes tags itself, so no other app pops up
+        if (nfc != null) try { nfc.enableReaderMode(this, new NfcAdapter.ReaderCallback() { public void onTagDiscovered(Tag t) { onTag(t); } },
+            NfcAdapter.FLAG_READER_NFC_A | NfcAdapter.FLAG_READER_NFC_B | NfcAdapter.FLAG_READER_NFC_F | NfcAdapter.FLAG_READER_NFC_V, null); } catch (Exception e) { emit("log", "m", "nfc " + e); }
+    }
+    @Override protected void onPause() {
+        if (nfc != null) try { nfc.disableReaderMode(this); } catch (Exception e) { }
+        super.onPause();
+    }
+
+    /* ---- battery tags: a tag holds one small record that names the battery; the history stays in the phone ---- */
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); fromIntent(i); }
+    void fromIntent(Intent i) {
+        if (i == null || !NfcAdapter.ACTION_NDEF_DISCOVERED.equals(i.getAction())) return;
+        Parcelable[] m = i.getParcelableArrayExtra(NfcAdapter.EXTRA_NDEF_MESSAGES);
+        if (m != null && m.length > 0) read((NdefMessage) m[0]);
+    }
+    boolean read(NdefMessage m) {
+        if (m == null) return false;
+        for (NdefRecord r : m.getRecords()) if (MIME.equals(r.toMimeType())) {
+            try { tagged = new String(r.getPayload(), "UTF-8"); } catch (UnsupportedEncodingException e) { return false; }
+            emit("nfc"); return true;
+        }
+        return false;
+    }
+    /** Binder thread. */
+    void onTag(Tag t) {
+        String out = tagOut;
+        Ndef n = Ndef.get(t);
+        if (out == null) { if (n != null) read(n.getCachedNdefMessage()); return; }
+        String res = "fail";
+        try {
+            NdefMessage m = new NdefMessage(NdefRecord.createMime(MIME, out.getBytes("UTF-8")));
+            if (n != null) {
+                n.connect();
+                try {
+                    if (!n.isWritable()) res = "ro";
+                    else if (n.getMaxSize() < m.toByteArray().length) res = "small";
+                    else {
+                        n.writeNdefMessage(m);
+                        NdefMessage back = n.getNdefMessage();
+                        res = back != null && Arrays.equals(back.toByteArray(), m.toByteArray()) ? "ok" : "fail";
+                    }
+                } finally { n.close(); }
+            } else {
+                NdefFormatable f = NdefFormatable.get(t);
+                if (f != null) { f.connect(); try { f.format(m); res = "ok"; } finally { f.close(); } }
+            }
+        } catch (Exception e) { emit("log", "m", "tag " + e); }
+        if (res.equals("ok") && out.equals(tagOut)) tagOut = null;
+        emit("nfcw", "r", res);
+    }
+
+    void openFile(int code, String type, String name) {
+        Intent i = new Intent(code == 4 ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type);
+        if (name != null) i.putExtra(Intent.EXTRA_TITLE, name);
+        try { startActivityForResult(i, code); } catch (Exception e) { emit("file", "r", "fail"); }
+    }
+    void onFile(int code, Uri u) {
+        try {
+            if (code == 4) {
+                OutputStream o = getContentResolver().openOutputStream(u, "wt");
+                try { o.write(fileOut.getBytes("UTF-8")); } finally { o.close(); }
+                emit("file", "r", "saved");
+            } else {
+                InputStream in = getContentResolver().openInputStream(u);
+                ByteArrayOutputStream b = new ByteArrayOutputStream();
+                try { byte[] x = new byte[65536]; int n; while ((n = in.read(x)) > 0) { b.write(x, 0, n); if (b.size() > 20000000) throw new IOException("too big"); } } finally { in.close(); }
+                emit("file", "r", "loaded", "d", b.toString("UTF-8"));
+            }
+        } catch (Exception e) { emit("log", "m", "file " + e); emit("file", "r", "fail"); }
+        fileOut = null;
+    }
 
     void service(boolean on, String text, String title) {
         Intent i = new Intent(this, KeepAlive.class).putExtra("text", text).putExtra("title", title);
@@ -105,7 +188,10 @@ public class MainActivity extends Activity {
         boolean ok = g.length > 0; for (int x : g) ok &= x == PackageManager.PERMISSION_GRANTED;
         resume(ok, "perm");
     }
-    @Override protected void onActivityResult(int c, int r, Intent i) { if (c == 2) resume(r == RESULT_OK, "bt_off"); }
+    @Override protected void onActivityResult(int c, int r, Intent i) {
+        if (c == 2) resume(r == RESULT_OK, "bt_off");
+        else if ((c == 4 || c == 5) && r == RESULT_OK && i != null && i.getData() != null) onFile(c, i.getData());
+    }
 
     final ScanCallback scan = new ScanCallback() {
         @Override public void onScanResult(int t, ScanResult r) {
@@ -240,6 +326,34 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void notify(final String text) {
             on(new Runnable() { public void run() { KeepAlive.alert(MainActivity.this, ++alerts, text); } });
         }
+        /** Batteries and history live in small files: browser storage reaches the disk late and can be lost when the app is killed. */
+        @JavascriptInterface public synchronized boolean put(String key, String text) {
+            if (!key.matches("[a-z]{1,12}")) return false;
+            File f = new File(getFilesDir(), key + ".json"), tmp = new File(getFilesDir(), key + ".tmp");
+            try {
+                FileOutputStream o = new FileOutputStream(tmp);
+                try { o.write(text.getBytes("UTF-8")); o.getFD().sync(); } finally { o.close(); }
+                return tmp.renameTo(f);
+            } catch (IOException e) { emit("log", "m", "put " + e); return false; }
+        }
+        @JavascriptInterface public synchronized String get(String key) {
+            if (!key.matches("[a-z]{1,12}")) return "";
+            File f = new File(getFilesDir(), key + ".json");
+            if (!f.exists()) return "";
+            try {
+                byte[] b = new byte[(int) f.length()];
+                DataInputStream in = new DataInputStream(new FileInputStream(f));
+                try { in.readFully(b); } finally { in.close(); }
+                return new String(b, "UTF-8");
+            } catch (IOException e) { emit("log", "m", "get " + e); return ""; }
+        }
+        /** The battery record of the last tag, once. */
+        @JavascriptInterface public String tagged() { String x = tagged; tagged = ""; return x; }
+        @JavascriptInterface public String nfc() { return nfc == null ? "no" : nfc.isEnabled() ? "on" : "off"; }
+        /** The next tag held to the phone gets this record; empty cancels. */
+        @JavascriptInterface public void tagWrite(String x) { tagOut = x.isEmpty() ? null : x; }
+        @JavascriptInterface public void save(final String name, final String type, final String text) { on(new Runnable() { public void run() { fileOut = text; openFile(4, type, name); } }); }
+        @JavascriptInterface public void load() { on(new Runnable() { public void run() { openFile(5, "*/*", null); } }); }
         @JavascriptInterface public void share(final String t) {
             on(new Runnable() { public void run() {
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "service: " + KeepAlive.state + ", android " + Build.VERSION.SDK_INT + "\n" + t), "Log"));
