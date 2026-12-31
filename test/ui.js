@@ -24,6 +24,11 @@ await run('refuse',{refuse:1},st);
 await run('stuck',{liar:1,stuck:1},async p=>{await st(p);await p.waitForTimeout(9000)});
 p=await run('wrongcells',{},async p=>{await p.evaluate(()=>{sel[0]='b'});await go(p,0)});A.equal(await p.evaluate(()=>tr.sent.filter(x=>x.slice(8,10)==='44').length),0);
 p=await run('full',{},async p=>{await p.evaluate(()=>{tr.ch[0].cells.fill(4190);tr.opt.rate=20;});await p.waitForTimeout(900);await st(p);await p.waitForTimeout(1500)});
+// finished channel: button says done, asks when the other channel is busy, then goes idle
+p=await run('finish',{},async p=>{await p.evaluate(()=>{Object.assign(tr.ch[0],{st:3,type:1,mv:4200});Object.assign(tr.ch[1],{st:1,type:1,mv:4200})});await p.waitForTimeout(1200);
+ A.equal(await ch(p,0).getByRole('button',{name:'עצור'}).count(),0);A.equal(await ch(p,1).getByRole('button',{name:'עצור'}).count(),1);
+ await ch(p,0).getByRole('button',{name:'סיום'}).click();A((await p.textContent('#dlg')).includes('ערוץ B'));A.equal(await p.evaluate(()=>tr.sent.filter(x=>x.slice(8,10)==='45').length),0);
+ await p.locator('#dlg').getByRole('button',{name:'סיום'}).click();await p.waitForTimeout(3000)});A.deepEqual(await p.evaluate(()=>S.ch.map(r=>r.status)),[0,1]);
 p=await run('stopAll',{stopAll:1},async p=>{await st(p);await go(p,1);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(3500);await ch(p,0).getByRole('button',{name:'עצור'}).click();await p.waitForTimeout(3000)});
 p=await run('dead',{dead:1},async p=>{await p.waitForTimeout(5000)});
 p=await mk({});await p.evaluate(()=>{sel[0]='h'});await go(p,0);A(await p.getByRole('button',{name:'התחל'}).isDisabled());
