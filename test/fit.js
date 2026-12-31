@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let bad=0;for(const LG of ['en','he','ru','ar','zh','fr','es'])
+for(const [w,h] of (LG==='en'?[[420,845],[360,740],[360,640],[412,780],[840,380]]:[[420,845],[360,640]])){const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1.5});if(LG)await p.addInitScript(l=>localStorage.setItem('seen','1'),0),await p.addInitScript(l=>localStorage.setItem('lang',JSON.stringify(l)),LG);await p.goto('file://'+require('path').resolve(__dirname,'../assets/index.html'));
+ await p.evaluate(()=>{packs=[{id:'a',name:'F-16 ראשית',type:1,cells:6,mah:5000,ma:5000},{id:'b',name:'4s 2200',type:1,cells:4,mah:2200,ma:2200}];sel={0:'a',1:'b'};demo()});await p.waitForTimeout(1200);
+ for(const st of ['idle','run']){if(st==='run'){await p.evaluate(()=>{tr.ch[0].st=1;tr.ch[0].type=1;tr.ch[0].mv=4200;tr.ch[0].sec=3700;tr.ch[0].mah=4210});await p.waitForTimeout(1500)}
+ const o=await p.evaluate(()=>{const o=[];if(document.documentElement.scrollHeight>innerHeight||document.body.scrollHeight>innerHeight+1)o.push('page '+document.body.scrollHeight);
+  document.querySelectorAll('.ch,.nums div,.act button,header button,h1,.cell,.cell div:not(.bt),.big,.state,.note,#st').forEach(e=>{const r=e.getBoundingClientRect();if(e.offsetParent&&(e.scrollWidth>e.clientWidth+1&&!e.matches('.bat')||e.scrollHeight>e.clientHeight+2||r.bottom>innerHeight||r.left<0||r.right>innerWidth))o.push(e.className+' '+e.textContent.slice(0,15)+' '+e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight)});return o});
+ if(o.length)console.log(LG,w,h,st,o.length?o:'fits');bad+=o.length;}}
+await b.close();console.log('problems',bad)})()

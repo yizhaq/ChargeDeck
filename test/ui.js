@@ -1,0 +1,26 @@
+const {chromium}=require('playwright');const A=require('assert');
+(async()=>{const b=await chromium.launch();
+const mk=async(opt,packs)=>{const p=await b.newPage({viewport:{width:390,height:900}});p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.addInitScript(()=>{localStorage.setItem('seen','1');localStorage.getItem('lang')||localStorage.setItem('lang','"he"')});await p.goto('file://'+require('path').resolve(__dirname,'../assets/index.html'));
+ await p.evaluate(([o,k])=>{packs=k||[{id:'a',name:'F-16 ראשית',type:1,cells:6,mah:5000,ma:5000},{id:'b',name:'קטנה',type:1,cells:4,mah:2200,ma:2200},{id:'h',name:'LiHV',type:0,cells:6,mah:5000,ma:5000}];sel={0:'a',1:'b'};demo(o)},[opt,packs]);await p.waitForTimeout(1800);return p};
+const m=p=>p.textContent('#msg span'),ch=(p,i)=>p.locator('.ch').nth(i);
+const go=async(p,i,mode='טען')=>{await ch(p,i).getByRole('button',{name:mode,exact:true}).click();await p.waitForTimeout(150)};
+let p=await mk({});
+await go(p,0);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(3500);
+console.log(1,await m(p));const s=await p.evaluate(()=>tr.sent.filter(x=>x.slice(8,10)==='44'));console.log(s);A.equal(s.length,1);
+await go(p,1);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(3500);
+A.deepEqual(await p.evaluate(()=>S.ch.map(r=>[r.status,r.type,r.tgtV,r.tgtA])),[[1,1,4200,5000],[1,1,4200,2200]]);
+const q=await p.evaluate(()=>[S.ch[0].res,[...document.querySelectorAll('.ch')].map(c=>[...c.querySelectorAll('.cell small b')].map(x=>x.textContent))]);console.log(JSON.stringify(q));A.deepEqual(q[1][0],q[0].map(v=>(v/10).toFixed(1)));A.equal(q[1][1].length,4);/*mΩ*/
+await ch(p,1).getByRole('button',{name:'עצור'}).click();await p.waitForTimeout(3000);console.log(2,await m(p));A.deepEqual(await p.evaluate(()=>S.ch.map(r=>r.status)),[1,0]);A.deepEqual(p.errs,[]);
+const run=async(n,opt,f)=>{const p=await mk(opt);await f(p);console.log(n,await m(p),p.errs);A.deepEqual(p.errs,[]);return p};
+const st=async p=>{await go(p,0);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(4500)};
+p=await run('liar',{liar:1},st);A.equal(await p.evaluate(()=>S.ch[0].status),0);
+await run('refuse',{refuse:1},st);
+await run('stuck',{liar:1,stuck:1},async p=>{await st(p);await p.waitForTimeout(9000)});
+p=await run('wrongcells',{},async p=>{await p.evaluate(()=>{sel[0]='b'});await go(p,0)});A.equal(await p.evaluate(()=>tr.sent.filter(x=>x.slice(8,10)==='44').length),0);
+p=await run('full',{},async p=>{await p.evaluate(()=>{tr.ch[0].cells.fill(4190);tr.opt.rate=20;});await p.waitForTimeout(900);await st(p);await p.waitForTimeout(1500)});
+p=await run('stopAll',{stopAll:1},async p=>{await st(p);await go(p,1);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(3500);await ch(p,0).getByRole('button',{name:'עצור'}).click();await p.waitForTimeout(3000)});
+p=await run('dead',{dead:1},async p=>{await p.waitForTimeout(5000)});
+p=await mk({});await p.evaluate(()=>{sel[0]='h'});await go(p,0);A(await p.getByRole('button',{name:'התחל'}).isDisabled());
+await p.getByRole('button',{name:'ביטול'}).click();await ch(p,0).locator('.bat').click();await p.getByRole('button',{name:'סוללה חדשה'}).click();await p.waitForTimeout(200);
+await p.locator('dialog input').first().fill('בדיקה');await p.getByRole('button',{name:'שמור'}).click();await p.reload();await p.waitForTimeout(300);A((await ch(p,0).textContent()).includes('בדיקה'));console.log('persist ok');
+await b.close()})().catch(e=>{console.error(e);process.exit(1)});
