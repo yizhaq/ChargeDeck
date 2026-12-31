@@ -1,0 +1,55 @@
+// history, battery tags, live graph, backup
+const {chromium}=require('playwright');const A=require('assert');const out=process.env.SHOTS;
+(async()=>{const b=await chromium.launch();
+const mk=async(o={})=>{const cx=await b.newContext({viewport:{width:(o.size||[390,845])[0],height:(o.size||[390,845])[1]},reducedMotion:o.motion?'no-preference':'reduce'});const p=await cx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
+ await p.addInitScript(o=>{const st=setTimeout.bind(window);window.calls=[];window.tag=o.tag||'';window.Native={timer(i,ms){st(()=>onNative({t:'timer',i}),ms)},service(){},notify(){},reconnect(){},connect(a){calls.push(['connect',a])},disconnect(){},scan(){},stopScan(){},write(){},tagged(){const x=tag;tag='';return x},nfc(){return o.nfc||'on'},tagWrite(x){calls.push(['tag',x])},save(n,t,x){calls.push(['save',n,x])},load(){calls.push(['load'])},/* window.name survives a reload, like a file */put(k,x){const f=JSON.parse(window.name||'{}');f[k]=x;window.name=JSON.stringify(f);return true},get(k){return JSON.parse(window.name||'{}')[k]||''}};
+  localStorage.setItem('seen','1');localStorage.setItem('lang',JSON.stringify(o.lang||'en'));if(o.addr)localStorage.setItem('addr','"AA:BB:CC:DD:EE:FF"');if(!localStorage.getItem('packs'))localStorage.setItem('packs',JSON.stringify([{id:'s3',name:'3S 2200',type:1,cells:3,mah:2200,ma:2200,da:1000,n:8},{id:'s6',name:'6S 7000',type:1,cells:6,mah:7000,ma:7000,da:1000}]))},o);
+ await p.goto('file://'+require('path').resolve(__dirname,'../assets/index.html'));return p};
+// a simulated charger that is treated as a real one, so data is saved
+const plugIn=async(p,n)=>{await p.evaluate(n=>{demo({rate:3});S.demo=false;tr.ch.forEach((h,i)=>{h.n=n[i];h.cells=Array.from({length:6},(_,k)=>k<n[i]?3790+k:0)})},n);await p.waitForTimeout(1600)};
+const close=async p=>{A.deepEqual(p.errs,[]);await p.context().close()};
+const shot=(p,n)=>out?p.screenshot({path:out+'/'+n+'.png'}):0;const T=(u,o={})=>JSON.stringify([1,o.id||'s3',u,o.name||'3S 2200',1,o.cells||3,2200,o.ma||2200,1000]);
+const scan=async(p,x)=>{await p.evaluate(x=>{lastTag='';tag=x;onNative({t:'nfc'})},x);await p.waitForTimeout(900)};
+const cmds=p=>p.evaluate(()=>tr.sent.filter(x=>x.slice(8,10)==='44').length);
+// cold start from a tag: connects by itself, then finds the channel by cell count
+let p=await mk({tag:T(4),addr:1});await p.waitForTimeout(300);A.deepEqual(await p.evaluate(()=>calls.filter(x=>x[0]==='connect').length),1);A.equal(await p.locator('.sx h2 bdi').textContent().then(x=>x.replace(/[\u2066\u2069]/g,'')),'3S 2200 #4');
+A(await p.locator('.sx button.go').isDisabled(),'no start before the channel is known');await plugIn(p,[6,3]);A.deepEqual(await p.evaluate(()=>[sel[1],un[1],sh.c,un[0]]),['s3',4,1,0]);await shot(p,'cold');
+await p.locator('.sx button.go').click();A((await p.locator('#dlg .sum b').first().textContent()).includes('#4'));await shot(p,'confirm');A.equal(await cmds(p),0,'a tag never starts by itself');
+await p.locator('#dlg .row button.go').click();await p.waitForTimeout(3000);A.equal(await cmds(p),1);A.deepEqual(await p.evaluate(()=>[cur[1].i,cur[1].u,cur[1].m,S.ch[1].status]),['s3',4,0,1]);
+// live graph while charging
+await p.locator('.ch').nth(1).locator('.bat').click();await p.waitForTimeout(500);if(await p.locator('.gr').count()!==2)console.log('DBG',await p.evaluate(()=>[$('#dlg').open,$('#dlg').className,$('#dlg').textContent.slice(0,200),S.busy,cur,sel,S.ch.map(r=>r.status)]));A.equal(await p.locator('.gr').count(),2);await p.evaluate(()=>{const h=tr.ch[1];h.sec=1500;h.mah=900;h.cells=h.cells.map(v=>v?v+180:0)});await p.waitForTimeout(1500);A(await p.evaluate(()=>cur[1].k.length>=2));await shot(p,'live');
+// finish: saved, survives a reload
+await p.evaluate(()=>{tr.ch[1].cells=tr.ch[1].cells.map(v=>v?4199:0);tr.opt.rate=5});await p.waitForTimeout(2600);const h=await p.evaluate(()=>store.get('hist'));A.equal(h.length,1);A.equal(h[0].e,1);A.equal(h[0].u,4);A(h[0].q>=900&&h[0].r.length===3&&h[0].k.length>=2);
+await p.evaluate(()=>closeD());await p.waitForTimeout(100);await p.locator('.ch').nth(1).locator('.act .fin').click();await p.waitForTimeout(2500);A.equal(await p.evaluate(()=>hist.length),1,'saved once');
+await p.evaluate(()=>{tr.ch[1].cells.fill(0)});await p.waitForTimeout(900);A.equal(await p.evaluate(()=>un[1]),0,'number is forgotten once the battery is unplugged');
+await p.reload();await p.waitForTimeout(300);A.equal(await p.evaluate(()=>hist.length),1);A.equal(await p.evaluate(()=>packs.length),2,'batteries of the older version are still there');await close(p);
+// two equal batteries: ask, never guess; buttons stay off until answered
+p=await mk({});await plugIn(p,[3,3]);await scan(p,T(2));A.equal(await p.evaluate(()=>sh.ask),true);A(await p.locator('.sx button.go').isDisabled());await shot(p,'ask');await p.locator('.sg button').nth(1).click();A.deepEqual(await p.evaluate(()=>[sel[0]||null,sel[1],un[1]]),[null,'s3',2]);
+await p.locator('.sg button').first().click();A.deepEqual(await p.evaluate(()=>[sel[0],un[0],sel[1]||null,un[1]]),['s3',2,null,0],'moving to A frees B');A(await p.locator('.sx button.go').isEnabled());
+// the one plugged in just now wins
+await p.evaluate(()=>{closeD();un=[0,0];sel={}});await p.evaluate(()=>{tr.ch[0].cells.fill(0)});await p.waitForTimeout(1000);await p.evaluate(()=>{tr.ch[0].cells=[3800,3801,3802,0,0,0]});await p.waitForTimeout(1000);await scan(p,T(5));A.deepEqual(await p.evaluate(()=>[sh.c,un[0]]),[0,5]);await close(p);
+// stopped, link lost and started on the charger itself
+p=await mk({});await plugIn(p,[3,6]);await p.evaluate(()=>{setBat(0,'s3',1);draw();Object.assign(tr.ch[0],{st:1,type:1,mv:4200,ma:2200,sec:600,mah:300})});await p.waitForTimeout(900);A.deepEqual(await p.evaluate(()=>[cur[0].i,cur[0].u]),['',0],'unknown battery is not guessed');
+A((await p.locator('.ch').first().locator('.bat').textContent()).includes('Choose'));await p.locator('.ch').first().locator('.bat').click();await p.locator('.li button').first().click();await p.waitForTimeout(200);A.equal(await p.evaluate(()=>cur[0].i),'s3');
+await p.locator('.ch').first().locator('.act .stop').click();await p.waitForTimeout(2500);A.deepEqual(await p.evaluate(()=>hist.map(k=>[k.i,k.e])),[['s3',2]]);await close(p);
+// history with a weak cell; a cold battery (all cells up) is not reported
+for(const [lang,size] of [['en',[390,845]],['he',[390,845]],['ru',[360,740]],['fr',[360,640]],['ar',[390,845]],['es',[360,640]],['zh',[390,845]],['en',[840,380]]]){p=await mk({lang,size});await plugIn(p,[3,6]);
+ await p.evaluate(()=>{setBat(0,'s3',0);S.demo=true;demoHist();S.demo=false;hist.forEach(k=>k.u=4);setBat(0,'s3',4);draw()});await p.locator('.ch').first().locator('.bat').click();await p.waitForTimeout(400);A.equal(await p.evaluate(()=>weakCell(recsOf('s3',4)).cell),2);A.equal(await p.locator('.sx .hw').count(),1);
+ const bad=await p.evaluate(()=>[...document.querySelectorAll('.sx *')].filter(e=>e.getClientRects().length&&!e.closest('.ns')&&!e.closest('svg')&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth||e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1)).map(e=>e.className+' '+e.textContent.slice(0,30)));A.deepEqual(bad,[],lang);if(size[1]>=740)A(await p.evaluate(()=>$('#dlg').scrollHeight<=$('#dlg').clientHeight+1),'no scrolling '+lang);
+ await shot(p,'hist-'+lang+size[0]);await p.locator('.br').nth(11).click();await p.waitForTimeout(200);A.equal(await p.evaluate(()=>sh.rec===recsOf('s3',4)[11]),true);await shot(p,'rec-'+lang+size[0]);
+ await p.evaluate(()=>{hist.forEach((k,j)=>k.r=k.r.map(()=>30+j*4))});A.equal(await p.evaluate(()=>weakCell(recsOf('s3',4))),null);await close(p)}
+// writing a tag
+p=await mk({});await plugIn(p,[3,6]);await p.evaluate(()=>{setBat(0,'s3',0);draw()});await p.locator('.ch').first().locator('.bat').click();A(await p.locator('.lo button').nth(1).isDisabled(),'needs a number first');await p.locator('.ns button').nth(2).click();await p.locator('.lo button').nth(1).click();
+const w=await p.evaluate(()=>calls.filter(x=>x[0]==='tag').pop()[1]);A.equal(w,T(3));A(Buffer.byteLength(w)+31<137,'fits an NTAG213');await shot(p,'tag');await p.evaluate(()=>onNative({t:'nfcw',r:'small'}));A((await p.textContent('#tagm')).includes('small'));await p.evaluate(()=>onNative({t:'nfcw',r:'ok'}));A((await p.textContent('#tagm')).includes('ready'));
+await p.locator('#dlg .row button').click();A.equal(await p.evaluate(()=>calls.filter(x=>x[0]==='tag').pop()[1]),'','write mode is off after closing');await p.evaluate(()=>closeD());
+// strange tags change nothing; a friend's battery is added with its own settings
+const n0=await p.evaluate(()=>JSON.stringify(packs));for(const x of ['{','[1]','[1,"zz",0,"x",1,3,2200,99000,1000]','[1,"zz",0,"x",9,3,2200,2200,1000]','[1,"zz",0,"x",1,3,2200,9000,1000]','[1,"<b>",0,"x",1,3,2200,2200,1000]']){await scan(p,x);A.equal(await p.evaluate(()=>JSON.stringify(packs)),n0,x);A.equal(await p.locator('#msg').isVisible(),true)}
+await scan(p,T(0,{id:'new1',name:'<img src=x onerror=boom()>'}));A.equal(await p.evaluate(()=>packs.length),3);A.equal(await p.locator('.sx img').count(),0);await scan(p,T(1,{ma:4400}));A.equal(await p.evaluate(()=>packs[0].ma),2200,'saved settings win over the tag');
+// backup and restore
+await p.evaluate(()=>{demoHist();store.set('hist',hist);backupDlg()});for(const i of [0,2])await p.locator('.li button').nth(i).click();const f=await p.evaluate(()=>calls.filter(x=>x[0]==='save'));A(f[0][1].endsWith('.json')&&f[1][1].endsWith('.csv'));A.equal(f[1][2].trim().split('\r\n').length,(await p.evaluate(()=>hist.length))+1);await close(p);
+p=await mk({});await p.evaluate(()=>{packs=[];hist=[];backupDlg()});await p.evaluate(d=>onNative({t:'file',r:'loaded',d}),f[0][2]);A.deepEqual(await p.evaluate(()=>[packs.length,hist.length]),[3,JSON.parse(f[0][2]).hist.length]);const c1=await p.evaluate(()=>hist.length);A(c1>0);await p.evaluate(d=>onNative({t:'file',r:'loaded',d}),f[0][2]);A.equal(await p.evaluate(()=>hist.length),c1,'no duplicates');await p.evaluate(()=>onNative({t:'file',r:'loaded',d:'{"app":"ChargeDeck","packs":[{}],"hist":[{}]}'}));A.equal(await p.evaluate(()=>hist.length),c1);await close(p);
+// demo leaves saved history alone
+p=await mk({});await p.evaluate(()=>{store.set('hist',[{i:'s3',u:0,c:0,m:0,y:1,t:1,d:9,q:9,v0:[],v1:[],r:[],T:1,e:1,k:[]}]);hist=store.get('hist',[]);sel[0]='s3';demo();demoHist()});await p.waitForTimeout(800);A.equal(await p.evaluate(()=>hist.length),12);await p.evaluate(()=>disconnect());A.equal(await p.evaluate(()=>hist.length),1);await close(p);
+// with motion on
+p=await mk({motion:1});await plugIn(p,[3,6]);await scan(p,T(4));await p.waitForTimeout(1500);A.equal(await p.locator('.nfb').count(),0);A.equal(await p.locator('.sx').count(),1);await p.locator('.hx').click();await p.waitForTimeout(600);A.equal(await p.evaluate(()=>$('#dlg').open),false);await close(p);
+console.log('HIST OK');await b.close()})().catch(e=>{console.error(e);process.exit(1)});

@@ -31,6 +31,6 @@ p=await run('finish',{},async p=>{await p.evaluate(()=>{Object.assign(tr.ch[0],{
 p=await run('stopAll',{stopAll:1},async p=>{await st(p);await go(p,1);await p.getByRole('button',{name:'התחל'}).click();await p.waitForTimeout(3500);await ch(p,0).getByRole('button',{name:'עצור'}).click();await p.waitForTimeout(3000)});
 p=await run('dead',{dead:1},async p=>{await p.waitForTimeout(5000)});
 p=await mk({});await p.evaluate(()=>{sel[0]='h'});await go(p,0);A(await p.getByRole('button',{name:'התחל'}).isDisabled());
-await p.getByRole('button',{name:'ביטול'}).click();await ch(p,0).locator('.bat').click();await p.getByRole('button',{name:'סוללה חדשה'}).click();await p.waitForTimeout(200);
+await p.getByRole('button',{name:'ביטול'}).click();await ch(p,0).locator('.bat').click();await p.getByRole('button',{name:'החלפת סוללה'}).click();await p.getByRole('button',{name:'סוללה חדשה'}).click();await p.waitForTimeout(200);
 await p.locator('dialog input').first().fill('בדיקה');await p.getByRole('button',{name:'שמור'}).click();await p.reload();await p.waitForTimeout(300);A((await ch(p,0).textContent()).includes('בדיקה'));console.log('persist ok');
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});
