@@ -34,7 +34,8 @@ The official app does not store the battery you picked. Every time its charge sc
 - **Five displays** to choose from: small batteries, big numbers, one battery, a table, or a layout like the charger's own screen
 - **Buttons that show what is happening:** Charge becomes Stop only after the charger confirms it started. The motion turns off if your phone is set to remove animations
 - **7 languages:** English, Hebrew, Russian, Arabic, Chinese, French and Spanish
-- **No account and no internet access.** The app does not ask for the internet permission
+- **No account, and your data stays on the phone.** The internet is used for one thing: looking for a new version on this GitHub page and downloading it. Nothing about you or your batteries is sent, and the daily check can be switched off
+- **Updates inside the app:** when a new version is released here, a line appears at the top. Tap **Update**. It is never offered while a battery is charging
 
 ## Screenshots
 

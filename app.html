@@ -25,6 +25,7 @@ pre{direction:ltr;text-align:left;font:12px/1.5 ui-monospace,monospace;white-spa
 /* one-screen layout: header + two equal cards fill the viewport */
 html,body{height:100%;touch-action:pan-y;overscroll-behavior:none}body{height:100vh;height:100dvh;padding:8px 10px 10px;display:flex;flex-direction:column;position:relative}
 header{flex:none;flex-wrap:nowrap;gap:8px;margin-bottom:8px}header button{min-height:44px;padding:4px 12px;font-size:15px;white-space:nowrap}h1{font-size:17px;white-space:nowrap}#st{min-width:0;font-size:13px;line-height:1.25}
+#up{flex:none;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:5px 6px 5px 5px;border-radius:99px;background:var(--card);border:1px solid #2f5c43}#up[hidden]{display:none}#up button{min-height:38px;border-radius:99px;padding:3px 16px;font-size:14.5px;position:relative}#up .ut{flex:1;min-width:0;background:none;border:0;text-align:start;line-height:1.2;padding:3px 12px}#up .ut b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#up .ut small{color:var(--dim);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#up .ux{width:38px;padding:0;border:0;background:none;color:var(--dim)}#up::before{content:'';position:absolute;inset:0;width:var(--p,0%);background:#3ecf7333;transition:width .25s}[dir=rtl] #up{padding:5px 5px 5px 6px}.nt{max-height:46vh;overflow-y:auto;line-height:1.45;font-size:15px}.nt h3{font-size:15px;margin:12px 0 4px}.nt p{margin:0 0 6px}#dlg .row button{min-width:0;overflow-wrap:anywhere}@media(max-width:380px){#dlg .row button{padding-left:8px;padding-right:8px}}.uc{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin:0 0 12px}.uc label{min-width:0;flex:1 1 170px;display:flex;gap:9px;align-items:center;font-size:14.5px}.uc input{width:20px;height:20px;accent-color:#3ecf73}.uc button{flex:0 0 auto;max-width:100%;min-height:40px;padding:4px 14px;font-size:14px;border-radius:99px;min-width:0}@media(max-height:890px){.uh .ch .v3{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-content:space-evenly}.uh .ch .v3 .rw{grid-template-columns:9px minmax(14px,1fr) auto 47px!important;gap:6px!important}.uh .ch .v3 .cv{font-size:15px!important}.uh .ch .v3 .rw .om{font-size:13px!important}.uh .ch .v3 .rw .om small{font-size:10px!important}}
 #msg{position:absolute;z-index:5;top:6px;left:8px;right:8px;margin:0;padding:5px 12px;background:var(--card);border-width:2px;min-height:50px}#msg button{min-height:40px}
 #chs{flex:1;min-height:0;gap:8px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(236px,1fr)}
 .ch{padding:10px 14px 12px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
@@ -101,6 +102,7 @@ dialog{border-radius:24px}dialog[open]::backdrop{animation:bk .25s ease-out}dial
 .q{color:var(--dim);font-size:14px;margin:12px 0 7px}.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pg button{min-height:46px;min-width:0;padding:4px 2px;border-radius:99px;font-size:16px;font-variant-numeric:tabular-nums}.pg .on{background:#3ecf7326;border-color:#3ecf73;font-weight:700}.pg+input{margin-top:8px}.rs{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;padding:9px 4px;border:solid var(--line);border-width:1px 0}.rs b{font-size:26px;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}.rs b small{font-size:15px;font-weight:400;color:var(--dim)}.rs>span{color:var(--dim);font-size:15px;text-align:end;line-height:1.35}.rs.hot b{color:#ffb938}.st{display:flex;align-items:center;gap:8px}.st button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:22px}dialog .hw{margin:10px 0}dialog .act{display:flex;gap:7px}dialog .act .ib{min-height:50px;border-radius:99px;flex:1 1 auto}@media(max-width:380px){dialog .act{gap:5px}dialog .act .ib{font-size:13px;gap:3px;padding:4px 2px}}
 </style></head><body>
 <header><div class="hd"><h1><button id="blog">ChargeDeck</button></h1><div id="st" role="status"></div></div><button id="bmy"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M10 2.5h4M9.5 13h5M9.5 17h5"/></svg></button><button id="bview"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h9M18 6h2M18 12h2M18 18h2"/></svg></button><button id="blang"></button><button id="bcon" class="go"></button></header>
+<div id="up" hidden><button class="ut"><b></b><small></small></button><button class="go"></button><button class="ux">✕</button></div>
 <div id="msg" role="alert" hidden><span></span><button></button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="atop"/></filter></svg><main id="chs"></main><dialog id="dlg"></dialog>
 <script>/*PROTO*/</script>
@@ -158,7 +160,7 @@ const devs=new Map();
 window.onNative=e=>{
   if(e.t==='dev'){devs.set(e.addr,e);devRender()}
   else if(e.t==='timer'){const f=tm.get(e.i);tm.delete(e.i);f&&f()}
-  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped(e.why)}else if(e.t==='rssi'){sig.push([+e.v,Date.now()]);if(sig.length>6)sig.shift()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();else if(e.t==='nfc')nfcIn();else if(e.t==='nfcnew')newTag(e.x==='1');else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
+  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped(e.why)}else if(e.t==='rssi'){sig.push([+e.v,Date.now()]);if(sig.length>6)sig.shift()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume'){resumed();updBack()}else if(e.t==='upd')updIn(e);else if(e.t==='updr')updRes(e);else if(e.t==='nfc')nfcIn();else if(e.t==='nfcnew')newTag(e.x==='1');else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
   else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log')log('..',e.m)};
 function devDialog(){devs.clear();dlg(el('h2',{},t('pick_dev')),el('div',{id:'devs'}),el('p',{class:'note'},t('pick_hint')),el('button',{onclick(){Native.stopScan();closeD()}},t('cancel')));devRender()}
 function devRender(){const b=$('#devs');if(!b)return;b.replaceChildren(...[...devs.values()].filter(d=>/^D300/i.test(d.name)).map(d=>el('div',{class:'li'},el('button',{onclick(){closeD();status('connecting');store.set('addr',d.addr);Native.connect(d.addr)}},d.name,el('small',{},d.addr)))))}
@@ -456,9 +458,9 @@ function editPack(p,c){const n=!p;const seen=S.ch[c]?live(S.ch[c]).length:0;p=p|
      if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');
      const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;store.set('packs',packs);if(n){setSel(c,q.id);tg[c]='';due[c]=false}closeD();draw()}},t('save')),
     n?null:el('button',{class:'dl',onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
-$('#blog').onclick=()=>dlg(el('h2',{},'ChargeDeck @VER@'),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist();/* show what a tag does */later(()=>{if(S.demo&&tags.demo&&!$('#dlg').open)gotTag('demo')},2200)}},t('demo_go'))),el('pre',{},[...diary.slice(-25).reverse(),'',...logs.slice(-120)].join('\n').trim()||t('empty')),
+$('#blog').onclick=()=>dlg(el('h2',{},'ChargeDeck @VER@'),updBox(),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist();/* show what a tag does */later(()=>{if(S.demo&&tags.demo&&!$('#dlg').open)gotTag('demo')},2200)}},t('demo_go'))),el('pre',{},[...diary.slice(-25).reverse(),'',...logs.slice(-120)].join('\n').trim()||t('empty')),
   el('div',{class:'row'},el('button',{onclick:backupDlg},t('backup')),el('button',{onclick(){const x=[...diary,'',...logs].join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
-function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#bview').setAttribute('aria-label',t('view'));$('#bmy').setAttribute('aria-label',t('mybat'));$('#msg button').textContent=t('close');status(...stk)}
+function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#bview').setAttribute('aria-label',t('view'));$('#bmy').setAttribute('aria-label',t('mybat'));$('#msg button').textContent=t('close');status(...stk);updDraw()}
 $('#blang').onclick=()=>{origin=$('#blang');dlg(el('h2',{},t('language')),...LANGS.map(x=>el('div',{class:'li'},el('button',{lang:x[0],class:x[0]===lang?'on':'',onclick(){store.set('lang',x[0]);closeD();msg('');setLang(x[0]);svc=null;draw();keep()}},x[1]))))};
 $('#bcon').onclick=()=>{if(S.conn||S.want){disconnect()}else{msg('');tr.pick()}};
 
@@ -481,6 +483,34 @@ function cellView(d,w,om){if(!d.length)return [];const R=d.map(x=>+x.r||0),mx=Ma
   else return d.map(x=>el('div',{class:'k rw'+x.c},el('span',{class:'no'},x.n),bar(x),val(x),el('span',{class:'om'+(md&&+x.r>md*1.5?' hi':'')},x.r,+x.r?el('small',{},' mΩ'):'')));/* the table has room for both, so there is nothing to turn over */
   if(om&&!md)k=[el('div',{class:'empty'},t('om_wait'))];
   return [...k,el('div',{class:'dots'},el('i',{class:om?'':'on'}),el('i',{class:om?'on':''}))]}
+/* ---------- updates from GitHub: the page only decides and shows, Updater.java downloads and installs ---------- */
+const VER='@VER@',canUpd=()=>!!(window.Native&&Native.update);
+/* 0.8.3-test1 comes before 0.8.3 */
+const verN=v=>{const m=/^v?(\d{1,4})\.(\d{1,4})(?:\.(\d{1,4}))?(-[\w.]+)?$/.exec(v||'');return m?[+m[1],+m[2],+(m[3]||0),m[4]?0:1]:null};
+const newer=(a,b)=>{a=verN(a);b=verN(b);if(!a||!b)return false;const i=a.findIndex((x,j)=>x!==b[j]);return i>=0&&a[i]>b[i]};
+/* at = last check, v + notes = newest release seen, no = version the user closed, go = when the user pressed Update */
+let upd={auto:true,at:0,v:'',notes:'',no:'',go:0,...store.get('upd',{})},upSt='',upP=0,upSay=null;const saveUpd=()=>store.set('upd',upd);
+const running=()=>S.busy[0]||S.busy[1]||S.ch.some(r=>r&&r.status&&!DONE.includes(r.status));
+function updCheck(by){if(!canUpd()||!by&&(!upd.auto||Math.abs(Date.now()-upd.at)<864e5))return;if(by)upSay=by;Native.updateCheck()}
+function updIn(e){const say=upSay;upSay=null;if(e.err||!verN(e.v)){log('!!','update '+(e.err||e.v));if(say)say(t('up_net'));return}
+  upd.at=Date.now();upd.v=e.v.replace(/^v/,'');upd.notes=String(e.notes||'').slice(0,6000);const n=newer(upd.v,VER);if(say){upd.no='';say(n?'':t('up_ok'))}saveUpd();updDraw();if(say&&n)updDlg()}
+/* never while a battery is being charged: installing closes the app */
+function updDraw(){const u=$('#up'),work=upSt==='get'||upSt==='inst',on=canUpd()&&newer(upd.v,VER)&&(work||upd.no!==upd.v&&!running());u.hidden=!on;document.body.classList.toggle('uh',on);if(!on)return;const [T,G,X]=u.children,v=iso(upd.v);
+  T.firstChild.textContent=upSt==='get'?t('up_get',iso(upP+'%')):upSt==='inst'?t('up_inst'):upSt==='fail'?t('up_fail'):t('up_new',v);T.lastChild.textContent=work?t('up_shut'):t('up_what');
+  G.hidden=X.hidden=work;G.textContent=t(upSt==='fail'?'up_again':'up_go');X.setAttribute('aria-label',t('close'));u.style.setProperty('--p',upSt==='get'?upP+'%':upSt==='inst'?'100%':'0%')}
+function updGo(){if(!canUpd()||upSt==='get'||upSt==='inst')return;if(running())return msg(t('up_wait'));if($('#dlg').open)closeD();upd.go=Date.now();saveUpd();upSt='get';upP=0;updDraw();Native.update(t('up_done',upd.v))}
+function updRes(e){if(e.r==='get'){upSt='get';upP=+e.p||0}else if(e.r==='inst')upSt='inst';
+  else if(e.r==='allow'){upSt='';dlg(el('h2',{id:'upask'},t('up_ask')),el('p',{style:'margin:8px 0 18px;line-height:1.5'},t('up_ask2')),el('div',{class:'row'},el('button',{class:'go',onclick(){upd.go=Date.now();saveUpd();closeD();Native.updateAllow()}},t('up_set')),el('button',{onclick(){upd.go=0;saveUpd();closeD()}},t('cancel'))))}
+  else{upd.go=0;saveUpd();upSt=e.r==='fail'?'fail':'';if(e.r==='fail')log('!!','update '+e.m);if(e.r==='charging')msg(t('up_wait'))}updDraw()}
+/* back from the permission screen. Android may restart the app there, so the wish is remembered for three minutes */
+function updBack(){if(!canUpd()||upSt||!upd.go)return;const ago=Date.now()-upd.go;if(ago<0||ago>18e4||!newer(upd.v,VER)){upd.go=0;saveUpd();return}if(Native.updateAllowed()&&!$('#dlg').open&&!running()){upd.go=0;saveUpd();updGo()}}
+function updDlg(){const L=upd.notes.split(/\r?\n/).map(x=>x.replace(/\*\*|`/g,'').trim()).filter(Boolean).slice(0,60);
+  dlg(el('h2',{},t('up_new',iso(upd.v))),el('p',{class:'note'},t('up_have',iso(VER))),el('div',{class:'nt',dir:'ltr'},...L.map(x=>/^#/.test(x)?el('h3',{},x.replace(/^#+\s*/,'')):el('p',{},x.replace(/^[-*]\s+/,'• ')))),
+   el('div',{class:'row',style:'margin-top:14px'},el('button',{class:'go',onclick:updGo},t('up_go')),el('button',{onclick:closeD},t('cancel'))))}
+function updBox(){if(!canUpd())return null;const b=el('button',{onclick(){b.disabled=true;b.textContent='…';updCheck(x=>{b.disabled=false;b.textContent=x||t('up_chk')})}},t('up_chk'));
+  return el('div',{class:'uc'},el('label',{},el('input',{type:'checkbox',checked:upd.auto,onchange(){upd.auto=this.checked;saveUpd()}}),el('span',{},t('up_auto'))),b)}
+{const [T,G,X]=$('#up').children;T.append();T.onclick=()=>{if(upSt!=='get'&&upSt!=='inst'){origin=T;updDlg()}};G.onclick=updGo;X.onclick=()=>{upd.no=upd.v;upSt='';saveUpd();updDraw()}}
+
 /* the phone's Back: one step back inside a window, or close it. false = nothing is open, the app itself goes to the background */
 window.onBack=()=>{const d=$('#dlg');if(!d.open)return false;if(shut)return true;if(!store.get('seen',0))return false;
   if(shOn()&&sh.rec&&sh.tag){sh.rec=null;shDraw();return true}if(shOn()&&sh.back){myBats();return true}
@@ -506,7 +536,7 @@ function flip(c){const o=cards[c],go=()=>{OM[c]=!OM[c];draw()};if(view===3)retur
    o.cells.animate(keys(q=>({clipPath:q>.97?'inset(-9px)':crop(q,4),opacity:io(cl((q-.46)/.3)),transform:'scale('+mix(.94,1,io(cl((q-m)/(1-m))))+')'}),40),T));
   const fin=()=>{if(o.fl!==fin)return;o.fl=null;an.forEach(x=>x.cancel());box.remove();o.cells.style.zIndex=''};o.fl=fin;an[0].onfinish=fin;setTimeout(fin,900)}
 cards.forEach((o,c)=>{let x=null,sw=false;o.cells.onpointerdown=e=>{x=e.clientX;sw=false};o.cells.onpointerup=e=>{if(x!==null&&Math.abs(e.clientX-x)>36){sw=true;if(S.ch[c])flip(c)}x=null};o.cells.onclick=()=>{if(!sw&&S.ch[c]&&live(S.ch[c]).length)flip(c);sw=false};o.cells.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(c)}}});
-function draw(){ports();const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
+function draw(){ports();updDraw();const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
  cards.forEach((o,c)=>{const r=S.ch[c],p=stale[c]&&!r?null:bat(c),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch lw'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
   const kind=S.busy[c]?'busy':run?(fin?'fin':'run'):'idle',mv=o.kind&&o.kind!==kind&&!still(),A=mv?snap(o):null;if(kind==='busy'&&o.kind!=='busy'){o.ww=o.kind==='run'||o.kind==='fin';o.wait.classList.toggle('rd',o.kind==='run')}const wide=kind==='busy'?!!o.ww:run;
   o.h.textContent=chn(c);o.go.lb.textContent=t('charge');o.sto.lb.textContent=t('storage');o.dis.lb.textContent=t('discharge');o.stop.textContent=t(fin?'done':'stop');o.stop.className=fin?'fin':'stop';
@@ -542,5 +572,5 @@ setLang(store.get('lang','en'));draw();
 if(!store.get('seen',0))dlg(el('h2',{},'ChargeDeck'),el('p',{style:'margin-bottom:16px'},t('notice')),el('div',{class:'row'},el('button',{class:'go',onclick(){store.set('seen',1);closeD()}},'OK')));
 man=man.map((m,c)=>cur[c]?m:null);cur.forEach((k,c)=>{if(k&&k.i&&tags[k.i])tg[c]=k.i});draw();
 if(window.Native){const a=store.get('addr','');if(a){status('connecting');Native.connect(a)}}
-nfcIn();
+nfcIn();updBack();later(()=>updCheck(),4000);
 </script></body></html>
