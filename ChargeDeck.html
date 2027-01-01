@@ -94,7 +94,7 @@ dialog{border-radius:24px}dialog[open]::backdrop{animation:bk .25s ease-out}dial
 .cells.om .cv{color:#8fc7f5}.cells.om .cv small{font-size:12px;font-weight:400;color:var(--dim)}.cells.om .ln i,.cells.om .pk i{background:#3b7fb8!important}.cells.om .low .cv{color:#ffb938}.cells.om .low .ln i,.cells.om .low>i{background:#b98325!important}.cn{width:24px;height:24px;border:1.6px solid var(--dim);border-radius:7px;display:grid;place-items:center;font-size:13px;color:var(--dim);flex:none}.cells.om .pk .cv{display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#fff}.cells.om .pk .low .cv,.cells.om .pk .cv small{color:#fff}
 @media(max-height:800px){.v3 .rw .ln{display:block!important}.v3 .rw{grid-template-columns:9px minmax(14px,1fr) auto 47px!important;gap:6px!important}.v3 .rw .om{font-size:13px!important}.v3 .rw .om small{font-size:10px!important}}.v3 .cv{font-weight:700}.v3{cursor:default}.v3 .rw .om{color:#8fc7f5;font-weight:600;font-size:17px;line-height:1.25;white-space:nowrap}.vw .v3 .rw{grid-template-columns:14px 70px 1fr 1fr!important}.v3 .rw .om small{font-size:12px;line-height:0;font-weight:400;color:var(--dim)}.v3 .rw .om.hi{color:#ffb938}
 .tgn{font-size:14px;color:var(--dim);text-align:center;margin:12px 0}.qa.no small{color:#ffb938}
-.ml{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;overflow-y:auto;padding-top:4px}.mr{display:flex;align-items:center;gap:12px;text-align:start;min-height:66px;padding:9px 16px;border-radius:20px;flex:none;width:100%}.mr>span:first-child{flex:1;min-width:0}.mr b{display:block;font-size:18px;overflow-wrap:anywhere}.mr small{display:block;color:var(--dim);font-size:13px;margin-top:2px}.mr .wk{color:#ffb938}.mr i{font-style:normal;color:var(--dim);font-size:20px}.sx .hh>div{flex:1;min-width:0}.dz{color:#ff8a8a;border-color:#7d3a3a}
+.ml{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;overflow-y:auto;padding-top:4px}.mr{display:flex;align-items:center;gap:12px;text-align:start;min-height:66px;padding:9px 16px;border-radius:20px;flex:none;width:100%}.mr>span:first-child{flex:1;min-width:0}.mr b{display:block;font-size:18px;overflow-wrap:anywhere}.mr small{display:block;color:var(--dim);font-size:13px;margin-top:2px}.mr .wk{color:#ffb938}.mr i{font-style:normal;color:var(--dim);font-size:20px}.sx .hh>div{flex:1;min-width:0}.nm{display:flex;align-items:center;gap:10px;max-width:100%;min-height:40px;padding:0;border:0;background:none;text-align:start;color:inherit}.nm h2{min-width:0}.nm svg{flex:none;width:22px;height:22px;fill:none;stroke:#3ecf73;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ren{flex:1;min-width:0;display:flex;gap:8px}.ren input{flex:1;min-width:0;width:auto;min-height:48px;margin:0;padding:0 14px;font-size:20px;font-weight:600;color:var(--tx);background:#12171b;border:2px solid #3ecf73;border-radius:16px;outline:none}.ren input:focus-visible{outline:none}.ren input::placeholder{color:var(--dim);font-weight:400}.ren button{flex:none;min-height:48px;padding:0 18px}.dz{color:#ff8a8a;border-color:#7d3a3a}
 @media(max-width:405px){header{gap:5px}header button{padding:4px 9px;font-size:13.5px}#bview,#bmy{padding:4px 8px}h1,h1 button{font-size:15px!important}}#dlg .row .qa{flex:1 1 0;min-width:0}
 .cells .empty{white-space:normal;text-align:center;font-size:15px;padding:0 8px;overflow-wrap:anywhere}
 @media(max-height:720px){.pbx svg{display:none}.pbx p{font-size:14.5px;line-height:1.25}.pbx button{min-height:34px;padding:3px 16px}.dv .pbx{margin:2px 0 4px;padding:3px 10px;gap:3px}.dv .pbx button{min-height:32px}}
@@ -317,6 +317,8 @@ time:['Time','זמן','Время','الوقت','时间','Durée','Tiempo'],
 temp:['Temp','חום','Темп.','الحرارة','温度','Temp.','Temp.'],
 spread:['There is a {0} difference between cells. Check the battery.','הפרש של {0} בין התאים. בדוק את הסוללה.','Разница между банками {0}. Проверьте батарею.','الفرق بين الخلايا {0}. افحص البطارية.','电芯压差为 {0}，请检查电池。','Écart de {0} entre éléments. Vérifiez la batterie.','Hay {0} de diferencia entre celdas. Revisa la batería.'],
 hv:['This battery is labelled LiHV. Charging a regular LiPo this way is dangerous.','הסוללה מסומנת LiHV. טעינת ליפו רגילה כך מסוכנת.','На батарее указано LiHV. Обычный LiPo так заряжать опасно.','البطارية مكتوب عليها LiHV. شحن LiPo عادية بهذا الوضع خطير.','此电池标有 LiHV。用此模式给普通 LiPo 充电很危险。','Cette batterie est marquée LiHV. Charger une LiPo ordinaire ainsi est dangereux.','La batería dice LiHV. Cargar así una LiPo común es peligroso.'],
+s_nostart:['The charger did not start. Try once more.','המטען לא התחיל לעבוד. נסה שוב.','Зарядное не запустилось. Попробуйте ещё раз.','لم يبدأ الشاحن. حاول مرة أخرى.','充电器未启动，请再试一次。','Le chargeur n’a pas démarré. Réessayez.','El cargador no arrancó. Inténtelo otra vez.'],
+rename:['Battery name','שם הסוללה','Название батареи','اسم البطارية','电池名称','Nom de la batterie','Nombre de la batería'],
 s_nolink:['Could not reach the charger. No start command was sent.','לא הצלחתי להתחבר למטען. לא נשלחה פקודת התחלה.','Нет связи с зарядным. Команда запуска не отправлена.','تعذر الوصول إلى الشاحن. لم يُرسل أمر البدء.','无法连接充电器，未发送启动命令。','Chargeur injoignable. Aucune commande de démarrage envoyée.','No se pudo contactar el cargador. No se envió la orden de inicio.'],
 refused:['The charger refused to start: {0}','המטען סירב להתחיל: {0}','Зарядное отказалось запускаться: {0}','رفض الشاحن البدء: {0}','充电器拒绝启动：{0}','Le chargeur a refusé de démarrer : {0}','El cargador se negó a iniciar: {0}'],
 no_ack:['no confirmation that it started','לא קיבלתי אישור שהטעינה התחילה','нет подтверждения запуска','لا تأكيد على بدء العمل','未收到启动确认','aucune confirmation du démarrage','no hubo confirmación de inicio'],
@@ -426,7 +428,7 @@ const logs=[];const log=(d,m)=>{logs.push(new Date().toTimeString().slice(0,8)+'
 /* diary of the connection: every loss with its reason and the signal before it. The log above holds about a minute, this is kept in a file */
 let diary=store.get('link',[]),since=0,lostAt=0;const sig=[];
 const WHY={8:'signal lost, too far or charger off',19:'charger closed the link',22:'phone closed the link',62:'could not establish',133:'phone Bluetooth error'};
-function note(m){if(S.demo)return;const d=new Date();log('..',m);diary.push(d.getDate()+'/'+(d.getMonth()+1)+' '+d.toTimeString().slice(0,8)+' '+m);diary=diary.slice(-80);store.set('link',diary)}
+function note(m){if(S.demo)return;const d=new Date();log('..',m);diary.push(d.getDate()+'/'+(d.getMonth()+1)+' '+d.toTimeString().slice(0,8)+' '+m);diary=diary.slice(-160);store.set('link',diary)}
 function noteLoss(why){if(!since)return;const n=/^status (\d+)/.exec(why||''),ago=x=>Math.round((Date.now()-x)/1000);lostAt=Date.now();
   note('LOST '+(why||'?')+(n&&WHY[n[1]]?' ('+WHY[n[1]]+')':'')+' | signal '+(sig.length?sig.map(x=>x[0]).join(' ')+' dBm, '+ago(sig[sig.length-1][0]?sig[sig.length-1][1]:Date.now())+'s ago':'?')+' | last data '+(Math.max(...S.at)?ago(Math.max(...S.at))+'s ago':'never')+' | status '+S.ch.map(r=>r?r.status:'-').join('/')+' | '+(document.hidden?'background':'screen on')+' | was up '+ago(since)+'s');since=0}
 /* a problem of one channel is shown inside that channel, in place of the cells. {m: mode} = cannot start, checked again on every draw and gone once it is fixed; {x: text} = something went wrong, stays until closed */
@@ -454,7 +456,7 @@ window.onNative=e=>{
   if(e.t==='dev'){devs.set(e.addr,e);devRender()}
   else if(e.t==='timer'){const f=tm.get(e.i);tm.delete(e.i);f&&f()}
   else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped(e.why)}else if(e.t==='rssi'){sig.push([+e.v,Date.now()]);if(sig.length>6)sig.shift()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume'){resumed();updBack()}else if(e.t==='upd')updIn(e);else if(e.t==='updr')updRes(e);else if(e.t==='nfc')nfcIn();else if(e.t==='nfcnew')newTag(e.x==='1');else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
-  else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log')log('..',e.m)};
+  else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log'){log('..',e.m);if(att&&/^write/.test(e.m))att.push(e.m)}};
 function devDialog(){devs.clear();dlg(el('h2',{},t('pick_dev')),el('div',{id:'devs'}),el('p',{class:'note'},t('pick_hint')),el('button',{onclick(){Native.stopScan();closeD()}},t('cancel')));devRender()}
 function devRender(){const b=$('#devs');if(!b)return;b.replaceChildren(...[...devs.values()].filter(d=>/^D300/i.test(d.name)).map(d=>el('div',{class:'li'},el('button',{onclick(){closeD();status('connecting');store.set('addr',d.addr);Native.connect(d.addr)}},d.name,el('small',{},d.addr)))))}
 
@@ -497,10 +499,12 @@ function keep(){const on=S.ch.some(x=>x&&x.status&&!DONE.includes(x.status));con
 function alarm(x){beep();try{window.Native&&Native.notify(x)}catch(e){}}
 
 /* A battery is never assumed to be the previous one. stale = nobody was watching this channel (app just opened, link lost), so its preset holds only if the same charge is still running */
-const stale=[true,true];
-function forget(c){stale[c]=false;tg[c]='';due[c]=false;man[c]=null;saveMan();delete sel[c];store.set('sel',sel);LR[c]=lastR[c]=null;if(prob[c])prob[c]=null}
+const stale=[true,true],gone=[0,0];
+function forget(c){stale[c]=false;gone[c]=0;tg[c]='';due[c]=false;man[c]=null;saveMan();delete sel[c];store.set('sel',sel);LR[c]=lastR[c]=null;if(prob[c])prob[c]=null}
 function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c],had=S.ch[c]&&live(S.ch[c]).length,has=live(r).length;
-  const idle=!r.status||DONE.includes(r.status);if(due[c]){const p=bat(c);if(p&&has===p.cells)due[c]=false}else if(idle&&had&&!has)forget(c);/* unplugged: the next battery may be another one */
+  const idle=!r.status||DONE.includes(r.status);if(due[c]){const p=bat(c);if(p&&has===p.cells)due[c]=false}else if(!idle)gone[c]=0;
+  /* unplugged: the next battery may be another one. One empty reading is only the charger switching over, so it has to last */
+  else if(!has){if(had)gone[c]=gone[c]||Date.now();else if(gone[c]&&Date.now()-gone[c]>(S.busy[c]?3000:800))forget(c)}else if(gone[c]){if(Date.now()-gone[c]>(S.busy[c]?3000:800))forget(c);gone[c]=0}
   if(stale[c]&&S.ready&&!S.busy[c]){/* S.ready: a late answer from before the link was lost proves nothing */if(!idle){stale[c]=false;if(cur[c]&&(r.h>99?0:r.h*3600+r.m*60+r.s)+5<cur[c].d)forget(c)}else if(!r.status)forget(c)}S.ch[c]=r;if(r.res.some(x=>x>0))LR[c]=r.res.slice();record(c,r);S.at[c]=Date.now();
   if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was)alarm(h+stat(r.status));
    else if(!r.status&&was&&!DONE.includes(was)&&!S.busy[c]&&!S.busy[1-c]&&!r.err){msg(h+t('halted'));alarm(h+t('halted'))}S.prev[c]=r.status}
@@ -540,21 +544,29 @@ async function startFlow(c,mode){const p=bat(c);if(!p)return pickPack(c);
    d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
    need?el('label',{class:'chk'},el('input',{type:'checkbox',onchange(){ok.disabled=!this.checked}}),t('hv')):null,
    el('div',{class:'row'},ok=el('button',{class:'go',disabled:!ack,onclick(){closeD();doStart(c,p,mode)}},t('start')),el('button',{onclick:closeD},t('cancel'))))}
+/* every start leaves one line in the diary: what the charger showed, what was sent, what came of it */
+let att=null;const seenOf=r=>r?live(r).length+'S '+(live(r).reduce((a,b)=>a+b,0)/1000).toFixed(2)+'V conn '+r.conn+' err '+r.err+' status '+r.status:'no data';
+function attEnd(c,m){if(att){note('CH'+'AB'[c]+' '+att.join(' | ')+' | '+m);att=null}}
+/* A battery that was plugged in a moment ago: the charger finds its cells one after the other. A misfit counts only when the reading stands still. The channel must be marked busy meanwhile */
+async function settle(c,p,mode){let k='',at=0;for(const end=Date.now()+7000;;){const r=S.ch[c],e=check(r,p,mode);if(!e)return '';const n=r?live(r).length:0;if(r&&(r.status||n>p.cells||n===p.cells&&!r.conn&&!r.err))return e;
+  const q=n+'/'+(r&&r.conn)+'/'+(r&&r.err);if(q!==k){k=q;at=Date.now()}if(Date.now()>end||n&&Date.now()-at>2000||!S.want)return e;await sleep(250);if(S.ready)await poll(c)}}
 /* make sure the link is alive before a command; a dead link is reopened once */
 async function alive(c){if(S.conn&&S.ready&&(await poll(c)||await poll(c)))return true;if(!S.want)return false;
   log('..','link dead before command');if(S.conn){re.n=0;dropped()}else if(re.w==null){re.n=0;retry(50)}
   for(let i=0;i<50&&S.want;i++){S.busy[c]=true;if(S.ready&&await poll(c))return true;await sleep(400)}return false}
-async function doStart(c,p,mode){S.busy[c]=true;draw();try{
-  if(!await alive(c))return msg(t('s_nolink'));const my=session;S.busy[c]=true;stale[c]=false;
-  const e=check(S.ch[c],p,mode);if(e)return problem(c,{m:mode});
-  const q=plan(c,p,mode);q.conn=S.ch[c].conn;S.guard[c]=q;const f=await req(P.start(q),null,2500);
-  if(f&&f[5]!==0){S.guard[c]=null;return problem(c,{x:t('refused',errTxt(f[5]))})}
+async function doStart(c,p,mode){S.busy[c]=true;draw();att=att||['button'];att.push(mode+' '+p.cells+'S '+p.ma+'mA',seenOf(S.ch[c]));try{
+  if(!await alive(c)){attEnd(c,'no link');return problem(c,{x:t('s_nolink')})}const my=session;S.busy[c]=true;stale[c]=false;
+  const e=await settle(c,p,mode);if(e){attEnd(c,'not sent: '+e+' '+seenOf(S.ch[c]));return problem(c,{m:mode})}
+  const q=plan(c,p,mode);q.conn=S.ch[c].conn;S.guard[c]=q;const t0=Date.now();let f=null;
+  /* no answer, or refused while it is still looking at a new battery: see that the channel is still idle and fits, then ask again */
+  for(let i=0;i<3&&my===session;i++){await sleep(i?600:120);if(i&&(!await poll(c)||check(S.ch[c],p,mode)))break;f=await req(P.start(q),null,2000);att.push(f?f[5]?'refused '+f[5]:'accepted':'no answer');if(f&&!f[5])break}
+  if(my===session&&f&&f[5]&&await poll(c)&&!S.ch[c].status){S.guard[c]=null;attEnd(c,'gave up');return problem(c,{x:t('refused',errTxt(f[5]))})}
   // even with no reply it may have started, so keep watching what the charger reports
-  let mis=0,bad=t('no_ack');for(const end=Date.now()+8000;my===session&&Date.now()<end;){await sleep(mis?500:200);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){bad=wrong(r,q);if(!bad||++mis>=3)break}}
-  if(my!==session)return;
-  if(bad){S.busy[c]=false;await stop(c,t('i_stopped',bad));return}
-  S.guard[c]=q;log('..','started '+'AB'[c]+' '+TN[q.type]+' '+q.mv)
- }finally{S.busy[c]=false;draw()}}
+  let mis=0,bad=t('no_ack'),ran=false;for(const end=Date.now()+8000;my===session&&Date.now()<end;){await sleep(mis?500:200);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){ran=true;bad=wrong(r,q);if(!bad||++mis>=3)break}}
+  if(my!==session)return attEnd(c,'link lost');
+  if(bad){attEnd(c,'failed: '+bad+' '+seenOf(S.ch[c]));S.busy[c]=false;await stop(c,ran?t('i_stopped',bad):S.ch[c].err?bad:t('s_nostart'));return}
+  S.guard[c]=q;attEnd(c,'running after '+((Date.now()-t0)/1000).toFixed(1)+'s');log('..','started '+'AB'[c]+' '+TN[q.type]+' '+q.mv)
+ }finally{S.busy[c]=false;attEnd(c,'ended');draw()}}
 /* STOP carries no channel in the vendor protocol. Their app only polls the channel on screen, so we poll it right before. */
 /* a finished channel stays in its "complete" state until it is released; the charger uses the same command as stop */
 const active=c=>{const r=S.ch[c];return !!r&&!!r.status&&!DONE.includes(r.status)};
@@ -653,10 +665,10 @@ const liveRec=c=>c==null?null:cur[c]||(S.ch[c]&&DONE.includes(S.ch[c].status)?la
 /* two uses: {c} = graphs of the charge on that channel; {tag} = trend and list of charges of a tagged battery */
 function shDraw(){if(!shOn())return;const box=$('#dlg .sx');if(!box)return;
   const c=sh.c,tag=sh.tag,p=tag?packOf(tag):bat(c),r=tag?null:S.ch[c],lr=tag?null:liveRec(c),L=tag?recsOf(tag):[],rec=sh.rec||lr,w=rec?null:weakCell(L);if(!p||!tag&&!lr)return closeD();
-  const sig=[r&&r.status,c!=null&&tg[c],L.length,rec&&rec.t,JSON.stringify(p),lang,tag&&busyTag(tag)].join('|');
-  if(sig!==sh.sig){sh.sig=sig;const k=(rec?rec.t:'all')+'/'+L.length;if(k!==sh.gk){sh.gk=k;sh.t0=performance.now()}
+  const sig=[r&&r.status,c!=null&&tg[c],L.length,rec&&rec.t,JSON.stringify(p),lang,tag&&busyTag(tag),sh.ed,own(tag||tg[c])].join('|');
+  if(sig!==sh.sig&&!(sh.ed&&box.querySelector('.ren'))){sh.sig=sig;const k=(rec?rec.t:'all')+'/'+L.length;if(k!==sh.gk){sh.gk=k;sh.t0=performance.now()}
     const top=box.querySelector('.ls'),keep=top?top.scrollTop:0;
-    box.replaceChildren(...[el('div',{class:'hh'},sh.back?el('button',{class:'hx','aria-label':t('mybat'),onclick:myBats},'‹'):null,el('div',{},el('h2',{},el('bdi',{},p.name)),el('small',{},p.gone?'':sub(p))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
+    box.replaceChildren(...[el('div',{class:'hh'},sh.back?el('button',{class:'hx','aria-label':t('mybat'),onclick:myBats},'‹'):null,sh.ed?renBox(tag,p):el('div',{},tag?el('button',{class:'nm','aria-label':t('rename')+': '+(own(tag)||p.name),onclick(){sh.ed=true;shDraw();const i=$('.ren input');i.focus();i.select()}},el('h2',{},el('bdi',{},own(tag)||p.name)),ico(PEN)):el('h2',{},el('bdi',{},nameAt(c,p))),el('small',{},p.gone?'':(tag&&own(tag)?fsi(p.name)+' · ':'')+sub(p))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
      el('div',{class:'gt'},el('b',{}),sh.rec?el('button',{class:'bk',onclick(){sh.rec=null;shDraw()}},t('back_all')):el('span',{})),
      el('div',{class:'gg',dir:'ltr'}),
      w?el('p',{class:'hw'},el('b',{},t('weak',w.cell)),' ',t('weak2',w.up,w.n)):null,
@@ -675,6 +687,9 @@ function shDraw(){if(!shOn())return;const box=$('#dlg .sx');if(!box)return;
     x=`<i>#</i><i></i><i>${t('now')}</i><i>${t('change')}</i>`+V.map((v,i)=>{const e=valAt(v,pr),bad=w&&w.cell===i+1,d=bad?w.up:v.length>1?Math.round((e/v[0]-1)*100):NaN;return row(i+1,xs,v,lo-pad,hi,bad?'#ffb938':CC[i],v.length?f(e,1):'–',Number.isFinite(d)?(d>0?'+':'')+d+'%':'–',bad)}).join('')}
   if(g.innerHTML!==x)g.innerHTML=x;
   cancelAnimationFrame(sh.af);if(pr<1)sh.af=requestAnimationFrame(shDraw)}
+/* the name is saved with every letter, so touching the next battery right away loses nothing */
+const PEN='M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5';
+function renBox(tag,p){const end=()=>{sh.ed=false;shDraw();draw()};return el('form',{class:'ren',onsubmit(e){e.preventDefault();end()}},el('input',{type:'text',maxLength:24,value:own(tag),placeholder:p.name,autocomplete:'off',enterKeyHint:'done','aria-label':t('rename'),oninput(){const x=this.value.trim();if(!tags[tag])return;if(x)tags[tag].n=x;else delete tags[tag].n;saveTags()}}),el('button',{class:'go',type:'submit'},t('save')))}
 /* ---------- battery tags ---------- */
 const okPack=q=>q&&typeof q.id==='string'&&/^[\w-]{1,24}$/.test(q.id)&&typeof q.name==='string'&&q.name.length<=30&&CH[q.type]&&[1,2,3,4,5,6].includes(q.cells)&&q.mah>=50&&q.mah<=50000&&q.ma>=100&&q.ma<=16000&&q.ma<=q.mah*2&&q.da>=100&&q.da<=3000&&[q.type,q.mah,q.ma,q.da].every(Number.isInteger);
 let lastTid='',lastAt=0;
@@ -685,6 +700,8 @@ function nfcIn(){const x=window.Native&&Native.tagged?Native.tagged():'';if(!x)r
   tagGo(tid)}
 /* while the list or one of its batteries is open, a tag only shows its battery: no channel, no charge */
 function tagGo(tid){if($('#dlg').open&&!shut){if($('#kill'))return;if($('#mybat')||shOn()&&sh.back)return openSheet({tag:tid,back:1})}msg('');const ad=store.get('addr','');if(!S.conn&&!S.want&&ad&&window.Native&&stk[0]!=='connecting'){status('connecting');Native.connect(ad)}gotTag(tid)}
+/* the user's own name for one battery, such as the number written on it. Kept with its tag */
+const own=tid=>tags[tid]&&tags[tid].n||'',nameAt=(c,p)=>tg[c]&&!man[c]&&own(tg[c])||p.name;
 const okId=x=>typeof x==='string'&&/^[\w-]{1,24}$/.test(x)&&!(x in {}),saveTags=()=>{if(!S.demo)store.set('tags',tags)};
 /* a tag names the battery, not the channel, so every reading asks where it goes. Only a charge already saved under this tag needs no question */
 /* go = choosing the channel also starts the charge, so wait for the charger's data before the channel can be chosen */
@@ -693,13 +710,17 @@ let port=null;
 function gotTag(tid){const p=packs.find(x=>x.id===tags[tid].p);if(!p)return;const on=[0,1].find(c=>{const l=S.ch[c]&&S.ch[c].status&&liveRec(c);return l&&l.i===tid});if(on!=null){closeD();port=null;return place(tid,on)}
   port={tid,p,go:true,b:[0,1].map(c=>el('button',{class:'qa'+(tg[c]===tid?' on':''),onclick(){const go=port&&port.go;port=null;closeD();place(tid,c);if(go)tagStart(c)}},'CH'+'AB'[c],el('small')))};
   const nt=el('p',{class:'tgn'}),nb=el('button',{onclick(){port.go=!port.go;say()}}),say=()=>{nt.textContent=port.go?t('tag_go',iso((p.ma/1000).toFixed(1)+' A')):t('tag_only');nb.textContent=t(port.go?'no_chg':'with_chg');ports()};
-  dlg(el('h2',{id:'port'},el('bdi',{},p.name)),el('p',{style:'margin-bottom:12px'},t('which')),el('div',{class:'row',dir:'ltr'},...port.b),nt,el('div',{class:'row'},nb,el('button',{onclick:closeD},t('cancel'))));say()}
+  dlg(el('h2',{id:'port'},el('bdi',{},own(tid)||p.name)),el('p',{style:'margin-bottom:12px'},t('which')),el('div',{class:'row',dir:'ltr'},...port.b),nt,el('div',{class:'row'},nb,el('button',{onclick:closeD},t('cancel'))));say()}
 /* the user has just said which channel the battery is on: that is the go-ahead. Everything that asks for a closer look still asks */
-async function tagStart(c){const p=bat(c);let r=S.ch[c];if(!p||!r||S.busy[0]||S.busy[1])return;if(DONE.includes(r.status)&&!lastR[c]){/* the finished battery is gone: free the channel for this one */await stop(c);r=S.ch[c];if(!r||bat(c)!==p)return}if(r.status||S.busy[1-c])return;const e=check(r,p,'charge'),v=live(r);
-  if(e){problem(c,{m:'charge'});try{navigator.vibrate&&navigator.vibrate([90,70,90])}catch(x){}return}
-  cards[c].src=0;if(p.type===0||Math.max(...v)-Math.min(...v)>100)return startFlow(c,'charge');prob[c]=null;msg('');doStart(c,p,'charge')}
+async function tagStart(c){const p=bat(c);let r=S.ch[c];if(!p)return;const no=e=>{attEnd(c,'not sent: '+e+' '+seenOf(S.ch[c]));try{navigator.vibrate&&navigator.vibrate([90,70,90])}catch(x){}};att=['tag '+(tg[c]||'')];
+  if(!r||!S.want){no('no link');return problem(c,{x:t('s_nolink')})}if(S.busy[0]||S.busy[1]){no('busy');return problem(c,{x:t('s_nostart')})}
+  if(DONE.includes(r.status)&&!lastR[c]){/* the finished battery is gone: free the channel for this one */att.push('released');await stop(c);r=S.ch[c];if(!r||r.status||bat(c)!==p){no('not released');if(!prob[c])problem(c,{x:t('s_nostart')});return}}
+  if(r.status){att=null;return}/* this battery is already charging or has just finished here */
+  S.busy[c]=true;prob[c]=null;draw();let e;const w0=Date.now();try{e=await settle(c,p,'charge')}finally{S.busy[c]=false}if(Date.now()-w0>400)att.push('waited '+((Date.now()-w0)/1000).toFixed(1)+'s for the cells');
+  if(bat(c)!==p){no('battery changed');return problem(c,{x:t('s_nostart')})}if(e){no(e);return problem(c,{m:'charge'})}
+  const v=live(S.ch[c]);cards[c].src=0;if(p.type===0||Math.max(...v)-Math.min(...v)>100){att=null;draw();return startFlow(c,'charge')}prob[c]=null;msg('');doStart(c,p,'charge')}
 function ports(){if(!port||!$('#port'))return;port.b.forEach((b,c)=>{const i=portInfo(c,port.p,port.go);b.lastChild.textContent=i.x;b.classList.toggle('no',i.bad);b.disabled=i.off})}
-function place(tid,c){const k=cur[c],l=lastR[c],r=S.ch[c],p=packs.find(x=>x.id===tags[tid].p);if(tg[1-c]===tid)tg[1-c]='';tg[c]=tid;due[c]=!(r&&p&&live(r).length===p.cells);setSel(c,tags[tid].p);if(k&&!k.i){k.i=tid;saveCur()}else if(!k&&l&&!l.i&&r&&r.status){l.i=tid;keepRec(l)}
+function place(tid,c){const k=cur[c],l=lastR[c],r=S.ch[c],p=packs.find(x=>x.id===tags[tid].p);if(tg[1-c]===tid)tg[1-c]='';tg[c]=tid;gone[c]=0;due[c]=!(r&&p&&live(r).length===p.cells);setSel(c,tags[tid].p);if(k&&!k.i){k.i=tid;saveCur()}else if(!k&&l&&!l.i&&r&&r.status){l.i=tid;keepRec(l)}
   const o=cards[c];if(o.bd)o.bd();o.hs.hidden=true;o.tap=true;draw()}
 
 /* ---- a new tag: choose the preset, then hold the tag once more to write it ---- */
@@ -716,10 +737,10 @@ const busyTag=tid=>cur.some(k=>k&&k.i===tid);
 function packOf(tid){if(!tags[tid])return;const p=packs.find(x=>x.id===tags[tid].p);if(p)return p;const k=recsOf(tid).pop();return {id:'',gone:true,name:k&&k.n||'—',type:k?k.y:1,cells:k?k.v1.length:1,mah:0,ma:0}}
 function myBats(){const A=Object.keys(tags).map(id=>{const L=recsOf(id);return {id,p:packOf(id),L,w:weakCell(L),t:L.length?L[L.length-1].t:0}}).sort((a,b)=>b.t-a.t),now=day(Date.now());sh=null;big=true;
   dlg(el('div',{class:'sx',id:'mybat'},el('div',{class:'hh'},el('div',{},el('h2',{},t('mybat'))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
-   el('div',{class:'ml'},...A.map(a=>el('button',{class:'mr',onclick(){openSheet({tag:a.id,back:1})}},el('span',{},el('b',{},el('bdi',{},a.p.name)),el('small',{},t('n_chg',a.L.length)),a.w?el('small',{class:'wk'},t('weak',a.w.cell)):null),el('small',{},a.t?Date.now()-a.t<864e5&&day(a.t)===now?t('today'):iso(day(a.t)):''),el('i',{'aria-hidden':'true'},'›')))),
+   el('div',{class:'ml'},...A.map(a=>el('button',{class:'mr',onclick(){openSheet({tag:a.id,back:1})}},el('span',{},el('b',{},el('bdi',{},own(a.id)||a.p.name)),el('small',{},(own(a.id)?'\u2068'+a.p.name+'\u2069 · ':'')+t('n_chg',a.L.length)),a.w?el('small',{class:'wk'},t('weak',a.w.cell)):null),el('small',{},a.t?Date.now()-a.t<864e5&&day(a.t)===now?t('today'):iso(day(a.t)):''),el('i',{'aria-hidden':'true'},'›')))),
    el('p',{class:'tgn'},t(A.length?'my_find':'my_none'))));big=false;$('#dlg').classList.remove('lv')}
 function killBat(tid,back){const p=packOf(tid),n=recsOf(tid).length,go=()=>back?myBats():closeD();if(!p||busyTag(tid))return;
-  dlg(el('h2',{id:'kill'},t('del_q',fsi(p.name))),el('p',{style:'margin:10px 0 18px;line-height:1.5'},t(n?'del_h':'del_0',n)),
+  dlg(el('h2',{id:'kill'},t('del_q',fsi(own(tid)||p.name))),el('p',{style:'margin:10px 0 18px;line-height:1.5'},t(n?'del_h':'del_0',n)),
    el('div',{class:'row'},el('button',{class:'dz',onclick(){if(busyTag(tid))return closeD();delete tags[tid];saveTags();hist=hist.filter(k=>k.i!==tid);if(!S.demo)store.set('hist',hist);for(const c of [0,1]){if(tg[c]===tid){tg[c]='';due[c]=false}if(lastR[c]&&lastR[c].i===tid)lastR[c]=null}lastTid='';go();draw()}},t('del')),el('button',{onclick(){openSheet({tag:tid,back})}},t('cancel'))))}
 function relink(tid,back){dlg(el('h2',{},t('relink')),el('p',{style:'margin-bottom:12px'},t('relink_t')),...presets(p=>{const c=tg.indexOf(tid),k=c>=0&&cur[c];tags[tid]={p:p.id,f:k?k.t:Date.now()};saveTags();if(c>=0)setSel(c,p.id);closeD();draw()}),el('div',{class:'row'},el('button',{onclick(){openSheet({tag:tid,back})}},t('cancel'))))}
 
@@ -728,7 +749,7 @@ function outFile(name,type,text){if(window.Native)return Native.save(name,type,t
 const okRec=k=>k&&typeof k.i==='string'&&[k.c,k.m,k.t,k.d,k.q,k.e,k.T].every(Number.isFinite)&&[k.v0,k.v1,k.r].every(a=>Array.isArray(a)&&a.length<=6&&a.every(Number.isFinite))&&Array.isArray(k.k)&&k.k.length<=100&&k.k.every(a=>Array.isArray(a)&&a.length>=2&&a.length<=8&&a.every(Number.isFinite));
 function restore(x){let d;try{d=JSON.parse(x)}catch(e){}if(!d||d.app!=='ChargeDeck'||!Array.isArray(d.packs)||!Array.isArray(d.hist))return t('b_bad');let a=0,b=0;
   for(const p of d.packs){const q={id:p.id,name:p.name,type:p.type,cells:p.cells,mah:p.mah,ma:p.ma,da:p.da||1000};if(okPack(q)&&!packs.some(y=>y.id===q.id)){packs.push(q);a++}}
-  const key=k=>k.t+'/'+k.c,h=new Set(hist.map(key));for(const k of d.hist)if(okRec(k)&&!h.has(key(k))){h.add(key(k));hist.push(k);b++}hist.sort((x,y)=>x.t-y.t);for(const [k,v] of Object.entries(d.tags||{}))if(okId(k)&&!tags[k]&&v&&okId(v.p))tags[k]={p:v.p,f:Number.isFinite(v.f)?v.f:0};saveTags();store.set('packs',packs);if(!S.demo)store.set('hist',hist);draw();return t('b_ok',a,b)}
+  const key=k=>k.t+'/'+k.c,h=new Set(hist.map(key));for(const k of d.hist)if(okRec(k)&&!h.has(key(k))){h.add(key(k));hist.push(k);b++}hist.sort((x,y)=>x.t-y.t);for(const [k,v] of Object.entries(d.tags||{}))if(okId(k)&&!tags[k]&&v&&okId(v.p))tags[k]={p:v.p,f:Number.isFinite(v.f)?v.f:0,...(typeof v.n==='string'&&v.n.trim()?{n:v.n.trim().slice(0,24)}:{})};saveTags();store.set('packs',packs);if(!S.demo)store.set('hist',hist);draw();return t('b_ok',a,b)}
 function csv(){const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',two=x=>String(x).padStart(2,'0');return '\ufeff'+[['Date','Battery','Tag','Mode','Channel','Minutes','mAh','Max temp C','End','Start V (cells)','End V (cells)','Resistance mOhm (cells)'],...hist.map(k=>{const d=new Date(k.t),p=packs.find(x=>x.id===(tags[k.i]||{}).p),v=a=>a.map(x=>(x/1000).toFixed(3)).join(' / ');
   return [d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes()),k.n||(p?p.name:'?'),k.i,['charge','discharge','storage'][k.m],'AB'[k.c],(k.d/60).toFixed(1),k.q,k.T,['incomplete','completed','stopped','error'][k.e],v(k.v0),v(k.v1),k.r.map(x=>(x/10).toFixed(1)).join(' / ')]})].map(a=>a.map(q).join(',')).join('\r\n')}
 function backupDlg(){const d=new Date().toISOString().slice(0,10);dlg(el('h2',{},t('backup')),el('p',{style:'margin-bottom:12px'},t('b_text')),el('p',{id:'bkm',role:'status'}),...[['b_save',()=>outFile('ChargeDeck-'+d+'.json','application/json',JSON.stringify({app:'ChargeDeck',v:2,packs,tags,hist}))],['b_load',()=>{if(window.Native)return Native.load();const i=el('input',{type:'file',onchange(){this.files[0].text().then(x=>$('#bkm').textContent=restore(x))}});i.click()}],['b_xls',()=>outFile('ChargeDeck-'+d+'.csv','text/csv',csv())]].map(([k,f])=>el('div',{class:'li'},el('button',{onclick:f},t(k)))),el('div',{class:'row'},el('button',{onclick:closeD},t('close'))))}
@@ -751,7 +772,7 @@ function editPack(p,c){const n=!p;const seen=S.ch[c]?live(S.ch[c]).length:0;p=p|
      if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');
      const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;store.set('packs',packs);if(n){setSel(c,q.id);tg[c]='';due[c]=false}closeD();draw()}},t('save')),
     n?null:el('button',{class:'dl',onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
-$('#blog').onclick=()=>dlg(el('h2',{},'ChargeDeck 0.8.3'),updBox(),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist();/* show what a tag does */later(()=>{if(S.demo&&tags.demo&&!$('#dlg').open)gotTag('demo')},2200)}},t('demo_go'))),el('pre',{},[...diary.slice(-25).reverse(),'',...logs.slice(-120)].join('\n').trim()||t('empty')),
+$('#blog').onclick=()=>dlg(el('h2',{},'ChargeDeck 0.8.4'),updBox(),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist();/* show what a tag does */later(()=>{if(S.demo&&tags.demo&&!$('#dlg').open)gotTag('demo')},2200)}},t('demo_go'))),el('pre',{},[...diary.slice(-25).reverse(),'',...logs.slice(-120)].join('\n').trim()||t('empty')),
   el('div',{class:'row'},el('button',{onclick:backupDlg},t('backup')),el('button',{onclick(){const x=[...diary,'',...logs].join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
 function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#bview').setAttribute('aria-label',t('view'));$('#bmy').setAttribute('aria-label',t('mybat'));$('#msg button').textContent=t('close');status(...stk);updDraw()}
 $('#blang').onclick=()=>{origin=$('#blang');dlg(el('h2',{},t('language')),...LANGS.map(x=>el('div',{class:'li'},el('button',{lang:x[0],class:x[0]===lang?'on':'',onclick(){store.set('lang',x[0]);closeD();msg('');setLang(x[0]);svc=null;draw();keep()}},x[1]))))};
@@ -777,7 +798,7 @@ function cellView(d,w,om){if(!d.length)return [];const R=d.map(x=>+x.r||0),mx=Ma
   if(om&&!md)k=[el('div',{class:'empty'},t('om_wait'))];
   return [...k,el('div',{class:'dots'},el('i',{class:om?'':'on'}),el('i',{class:om?'on':''}))]}
 /* ---------- updates from GitHub: the page only decides and shows, Updater.java downloads and installs ---------- */
-const VER='0.8.3',canUpd=()=>!!(window.Native&&Native.update);
+const VER='0.8.4',canUpd=()=>!!(window.Native&&Native.update);
 /* 0.8.3-test1 comes before 0.8.3 */
 const verN=v=>{const m=/^v?(\d{1,4})\.(\d{1,4})(?:\.(\d{1,4}))?(-[\w.]+)?$/.exec(v||'');return m?[+m[1],+m[2],+(m[3]||0),m[4]?0:1]:null};
 const newer=(a,b)=>{a=verN(a);b=verN(b);if(!a||!b)return false;const i=a.findIndex((x,j)=>x!==b[j]);return i>=0&&a[i]>b[i]};
@@ -806,7 +827,7 @@ function updBox(){if(!canUpd())return null;const b=el('button',{onclick(){b.disa
 
 /* the phone's Back: one step back inside a window, or close it. false = nothing is open, the app itself goes to the background */
 window.onBack=()=>{const d=$('#dlg');if(!d.open)return false;if(shut)return true;if(!store.get('seen',0))return false;
-  if(shOn()&&sh.rec&&sh.tag){sh.rec=null;shDraw();return true}if(shOn()&&sh.back){myBats();return true}
+  if(shOn()&&sh.ed){sh.ed=false;shDraw();draw();return true}if(shOn()&&sh.rec&&sh.tag){sh.rec=null;shDraw();return true}if(shOn()&&sh.back){myBats();return true}
   const c=[...d.querySelectorAll('button')].reverse().find(b=>b.textContent===t('cancel'));if(c)c.click();else closeD();return true};
 $('#bmy').onclick=()=>{origin=$('#bmy');myBats()};
 $('#bview').onclick=()=>{origin=$('#bview');const d=[[3943,'3.3'],[3946,'3.6'],[3941,'3.1'],[3948,'3.8']].map(([v,q],i)=>({n:i+1,v:(v/1000).toFixed(3),p:soc(v,1)+'%',w:soc(v,1),r:q,c:''}));
@@ -845,7 +866,7 @@ function draw(){ports();updDraw();const on=S.conn||S.want;$('#bcon').textContent
    o.root.classList.toggle('pb',!!x);o.px.classList.toggle('rd',!!(q&&q.x));if(!!x===o.px.hidden){o.px.hidden=!x;if(x)popIn(o.px)}if(x){const tagged=!!tg[c],cells=!q.x&&!tagged&&v.length!==p.cells;if(!q.x&&tagged&&v.length&&v.length!==p.cells)x=t('c_tag',v.length,p.cells,iso((sum/1000).toFixed(2)+' V'));o.pt.textContent=x;o.pb.textContent=t(cells?'p_pick':'close');o.pb.onclick=()=>{if(cells){origin=o.pb;pickPack(c);origin=null}else{prob[c]=null;draw()}}}}
   if(!v.length)o.cells.append(el('div',{class:'empty'},t(S.ready?'nobat':S.conn?'connecting':'off')));
   if(v.length>1&&hi-lo>30)o.nums.append(el('div',{class:'dfw'},iso('Δ '+(hi-lo)+' mV')));
-  const pk=lang+JSON.stringify(p||0);if(o.pk!==pk){o.pk=pk;o.bat.replaceChildren(p?el('span',{},el('b',{},p.name),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
+  const nm=p?nameAt(c,p):'',pk=lang+nm+JSON.stringify(p||0);if(o.pk!==pk){o.pk=pk;o.bat.replaceChildren(p?el('span',{},el('b',{},nm),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
   o.bat.disabled=kind==='busy';/* the lower part is the same in every display and every state: preset row, then the actions */
   o.go.hidden=o.sto.hidden=o.dis.hidden=kind!=='idle';o.stop.hidden=kind!=='run'&&kind!=='fin';o.wait.hidden=kind!=='busy';const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off;o.kind=kind;const lv=run&&!!liveRec(c),ht=lv?'graph':tg[c]?'hist':'manual',first=!o.ht,nw=o.ht!==ht;if(nw){o.ht=ht;o.hs.dataset.k=ht;o.hi.replaceChildren(ico({graph:'M3 20h18M4 15l5-5 4 3 7-8',hist:'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.5l3 2',manual:'M4 7h9M19 7h1M4 17h1M11 17h9M13 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0'}[ht]))}
   o.hl.textContent=t(ht);o.hs.disabled=ht==='manual'&&(off||run||!v.length);if(first)o.hs.hidden=false;else if(o.tap){o.tap=false;budd(o,true,true)}else if(nw)turn(o);if(mv)morph(o,A,snap(o));if(o.stx!==o.sk){if(o.stx)popIn(o.state);o.stx=o.sk}});shDraw()}

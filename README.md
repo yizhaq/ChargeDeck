@@ -21,7 +21,7 @@ The official app does not store the battery you picked. Every time its charge sc
 - **Starts clean:** unplug a battery, reconnect or reopen the app, and the channel asks for a preset again, so a new battery is not charged with the previous one's settings. A charge that is still running keeps its name
 - **NFC tags:** stick a tag on a battery and hold the phone to it. Choose the channel, and the charge starts if the cell count and voltages fit. If they do not, it tells you and starts nothing
 - **History for batteries with a tag:** each charge is saved with its capacity, time and the resistance of every cell, so a cell that is getting weaker shows up early
-- **My batteries:** a list of every battery with a tag, with its history, a warning when a cell is getting weaker, and a way to delete it. Works without the charger
+- **My batteries:** a list of every battery with a tag, with its history, a warning when a cell is getting weaker, and a way to rename or delete it: touch a battery, tap the pencil and give it the number you wrote on it. Works without the charger
 - **Live graph** of cell voltages and current while charging: tap **Graph**
 - **Backup** to a file, and a table for Excel
 - **Both channels on one screen**, no scrolling
