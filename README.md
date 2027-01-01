@@ -1,6 +1,6 @@
 <h1 align="center">ChargeDeck</h1>
 
-<p align="center">An unofficial Android app for the <b>Gens Ace iMars D300 Plus</b> charger: both channels on one screen, and it remembers your batteries.</p>
+<p align="center">An unofficial Android app for the <b>Gens Ace iMars D300 Plus</b> charger: both channels on one screen. Stick a simple NFC tag on any battery, and it remembers that battery.</p>
 
 <p align="center"><a href="https://github.com/yizhaq/ChargeDeck/releases/latest/download/ChargeDeck.apk"><b>⬇️ Download for Android (beta)</b></a></p>
 
@@ -8,7 +8,7 @@
 
 ![ChargeDeck](images/banner.png)
 
-> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested. Charge history has been tried on the real charger. Battery tags, and the charge that starts after touching one, pass the simulated tests but have not been tried with real NFC tags yet.
+> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested. Battery tags, charge history and the charge that starts after touching a tag have been tried with a real tag, phone and charger.
 
 ## Why
 
@@ -21,6 +21,7 @@ The official app does not store the battery you picked. Every time its charge sc
 - **Starts clean:** unplug a battery, reconnect or reopen the app, and the channel asks for a preset again, so a new battery is not charged with the previous one's settings. A charge that is still running keeps its name
 - **NFC tags:** stick a tag on a battery and hold the phone to it. Choose the channel, and the charge starts if the cell count and voltages fit. If they do not, it tells you and starts nothing
 - **History for batteries with a tag:** each charge is saved with its capacity, time and the resistance of every cell, so a cell that is getting weaker shows up early
+- **My batteries:** a list of every battery with a tag, with its history, a warning when a cell is getting weaker, and a way to delete it. Works without the charger
 - **Live graph** of cell voltages and current while charging: tap **Graph**
 - **Backup** to a file, and a table for Excel
 - **Both channels on one screen**, no scrolling
@@ -68,6 +69,8 @@ It still asks for confirmation for LiHV, or when the cells differ by more than 1
 The app sees only the cell count and voltages, not the capacity. If you touch the tag of a 6S 7000 and connect a 6S 2200, it cannot tell, and will charge at the current for the 7000. Check the current.
 
 You can also touch the tag during or right after a charge; that charge is still saved to the battery. Moving a tag to another battery starts its history from zero.
+
+The battery button at the top lists all your tagged batteries. While the list is open, touching a tag only opens that battery's history; it never starts a charge. This is how you tell two identical batteries apart.
 
 The tag holds the battery's name and settings. The history stays in the phone, in the app's own storage, so save a backup file now and then. Ordinary NTAG213 tags are enough. Battery wraps contain aluminium, which blocks ordinary tags: use on-metal tags, or stick the tag on the strap or the lead.
 
