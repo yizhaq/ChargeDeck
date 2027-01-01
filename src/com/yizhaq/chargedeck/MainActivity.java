@@ -152,6 +152,7 @@ public class MainActivity extends Activity {
     }
 
     void service(boolean on, String text, String title) {
+        Updater.charging = on;
         Intent i = new Intent(this, KeepAlive.class).putExtra("text", text).putExtra("title", title);
         try {
             if (on) { lock.acquire(12 * 3600 * 1000L); startService(i); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
@@ -370,6 +371,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void tagWrite(String x) { tagOut = x.isEmpty() ? null : x; }
         @JavascriptInterface public void save(final String name, final String type, final String text) { on(new Runnable() { public void run() { fileOut = text; openFile(4, type, name); } }); }
         @JavascriptInterface public void load() { on(new Runnable() { public void run() { openFile(5, "*/*", null); } }); }
+        @JavascriptInterface public void updateCheck() { Updater.check(MainActivity.this); }
+        /** done = the text of the notification that brings the user back after the app was replaced. */
+        @JavascriptInterface public void update(String done) { Updater.install(MainActivity.this, done); }
+        @JavascriptInterface public boolean updateAllowed() { return Updater.allowed(MainActivity.this); }
+        @JavascriptInterface public void updateAllow() { on(new Runnable() { public void run() { Updater.allow(MainActivity.this); } }); }
         @JavascriptInterface public void share(final String t) {
             on(new Runnable() { public void run() {
                 startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "service: " + KeepAlive.state + ", android " + Build.VERSION.SDK_INT + "\n" + t), "Log"));
