@@ -89,11 +89,21 @@ public class MainActivity extends Activity {
         }
         return false;
     }
+    /** Never a Mifare Classic: that is what door and hotel cards are, and formatting one could ruin it. */
+    static NdefFormatable blank(Tag t) { return MifareClassic.get(t) != null ? null : NdefFormatable.get(t); }
     /** Binder thread. */
     void onTag(Tag t) {
         String out = tagOut;
         Ndef n = Ndef.get(t);
-        if (out == null) { if (n != null) read(n.getCachedNdefMessage()); return; }
+        if (out == null) {
+            NdefMessage m = n == null ? null : n.getCachedNdefMessage();
+            if (read(m)) return;
+            // not one of ours: offer to make it one, but only if it can be written
+            boolean other = false;
+            if (m != null) for (NdefRecord r : m.getRecords()) other |= r.getTnf() != NdefRecord.TNF_EMPTY;
+            if (n != null ? n.isWritable() : blank(t) != null) emit("nfcnew", "x", other ? "1" : "0");
+            return;
+        }
         String res = "fail";
         try {
             NdefMessage m = new NdefMessage(NdefRecord.createMime(MIME, out.getBytes("UTF-8")));
@@ -109,8 +119,8 @@ public class MainActivity extends Activity {
                     }
                 } finally { n.close(); }
             } else {
-                NdefFormatable f = NdefFormatable.get(t);
-                if (f != null) { f.connect(); try { f.format(m); res = "ok"; } finally { f.close(); } }
+                NdefFormatable f = blank(t);
+                if (f == null) res = "ro"; else { f.connect(); try { f.format(m); res = "ok"; } finally { f.close(); } }
             }
         } catch (Exception e) { emit("log", "m", "tag " + e); }
         if (res.equals("ok") && out.equals(tagOut)) tagOut = null;
