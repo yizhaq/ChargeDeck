@@ -229,8 +229,26 @@ public class MainActivity extends Activity {
         ui.postDelayed(new Runnable() { public void run() { stopScan(); } }, 30000);
     }
 
+    /** Android takes one write at a time and refuses the next until the charger has confirmed it. The answer can arrive before that
+     *  confirmation, so a command sent right after an answer used to get lost. Commands wait here for their turn, for a second at most. */
+    final LinkedList<byte[]> out = new LinkedList<byte[]>();
+    boolean writing; int writeNo, refused;
+    void pump(final int my) {
+        if (my != gen || writing || gatt == null || wr == null || out.isEmpty()) return;
+        wr.setValue(out.peek());
+        boolean ok = false; try { ok = gatt.writeCharacteristic(wr); } catch (Exception e) { }
+        if (ok) {
+            out.poll(); refused = 0; writing = true; final int no = ++writeNo;
+            ui.postDelayed(new Runnable() { public void run() { if (no == writeNo) wrote(my); } }, 600);
+        } else {
+            if (++refused > 20) { refused = 0; out.poll(); emit("log", "m", "write dropped"); }
+            else if (refused == 1) emit("log", "m", "write busy, waiting");
+            ui.postDelayed(new Runnable() { public void run() { pump(my); } }, 40);
+        }
+    }
+    void wrote(int my) { if (my != gen) return; writing = false; writeNo++; pump(my); }
     void close() {
-        gen++; up = false; wr = null;
+        gen++; up = false; wr = null; out.clear(); writing = false; writeNo++; refused = 0;
         if (gatt != null) { try { gatt.disconnect(); gatt.close(); } catch (Exception e) { } gatt = null; }
     }
     void open() {
@@ -291,6 +309,9 @@ public class MainActivity extends Activity {
         @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int st) {
             post(new Runnable() { public void run() { start(); } });
         }
+        @Override public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int st) {
+            post(new Runnable() { public void run() { wrote(my); } });
+        }
         void start() { if (!started) { started = true; up = true; tries = 0; emit("up"); if (!auto) askNotify(); rssi(); } }
         /** Signal strength, for the connection diary. Asks the phone's own radio, nothing is sent to the charger. */
         void rssi() { if (my != gen || !up || gatt == null) return; try { gatt.readRemoteRssi(); } catch (Exception e) { } ui.postDelayed(new Runnable() { public void run() { rssi(); } }, 5000); }
@@ -322,8 +343,7 @@ public class MainActivity extends Activity {
                 if (gatt == null || wr == null) return;
                 byte[] b = new byte[hex.length() / 2];
                 for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
-                wr.setValue(b);
-                if (!gatt.writeCharacteristic(wr)) emit("log", "m", "write busy");
+                out.add(b); pump(gen);
             } });
         }
         /** Quiet reconnect: never opens a dialog, reports "fail" so the page can retry. */
