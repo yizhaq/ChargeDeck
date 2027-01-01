@@ -8,7 +8,7 @@
 
 ![ChargeDeck](images/banner.png)
 
-> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested. Battery tags and history are new in 0.8.0: they pass the simulated tests but have not been tried on a real phone and charger yet.
+> **Beta.** Tested by hand on one D300 Plus with firmware 2.0.13. Other firmware versions are untested, and other chargers are not supported. Automatic reconnect and running with the screen off are new and still being tested. Charge history has been tried on the real charger. Battery tags, and the charge that starts after touching one, pass the simulated tests but have not been tried with real NFC tags yet.
 
 ## Why
 
@@ -16,14 +16,16 @@ The official app does not store the battery you picked. Every time its charge sc
 
 ## Features
 
-- **Saved batteries:** name, type, cell count, capacity, charge current and discharge current, remembered for each channel
-- **History for every battery:** each charge is saved with its capacity, time and the resistance of every cell, so a cell that is getting weaker shows up early
-- **Live graph** of cell voltages and current while charging: tap the battery
-- **NFC tags:** stick a tag on a battery and hold the phone to it. The app opens on that battery, with its settings and history
+- **Presets:** name, type, cell count, capacity, charge current and discharge current. Only the ones that fit the connected battery are offered
+- **No preset:** charge a battery once by choosing its type and capacity. Nothing is saved
+- **Starts clean:** unplug a battery, reconnect or reopen the app, and the channel asks for a preset again, so a new battery is not charged with the previous one's settings. A charge that is still running keeps its name
+- **NFC tags:** stick a tag on a battery and hold the phone to it. Choose the channel, and the charge starts if the cell count and voltages fit. If they do not, it tells you and starts nothing
+- **History for batteries with a tag:** each charge is saved with its capacity, time and the resistance of every cell, so a cell that is getting weaker shows up early
+- **Live graph** of cell voltages and current while charging: tap **Graph**
 - **Backup** to a file, and a table for Excel
 - **Both channels on one screen**, no scrolling
-- **Every cell:** voltage, estimated percentage and internal resistance
-- **Checks before starting:** it will not start if the cell count or cell voltages do not match the battery you chose
+- **Every cell:** voltage and internal resistance. Tap or swipe the cells to switch between them; the table shows both
+- **Checks before starting:** it will not start if the cell count or cell voltages do not match the preset you chose
 - **Checks after starting:** if the charger reports a different type, voltage or cell count, the app sends a stop command and warns you
 - **Reconnects by itself** when the Bluetooth link drops
 - **Runs with the screen off** while charging, with a notification when a channel finishes or reports an error
@@ -49,7 +51,7 @@ The five displays:
 2. Open it and allow installing from this source when Android asks.
 3. Close the Gens Ace app completely. Only one app should be connected to the charger.
 4. Open ChargeDeck, tap **Connect** and choose your charger.
-5. Tap **Choose battery** and add your battery.
+5. Tap **Choose preset** and add your battery.
 
 Want to look around first? Tap the **ChargeDeck** title and choose **Demo without a charger**.
 
@@ -57,11 +59,15 @@ Want to look around first? Tap the **ChargeDeck** title and choose **Demo withou
 
 ## Battery tags and history
 
-1. Tap the battery on a channel, then **Write NFC tag**, and hold a tag to the back of the phone. Do this once per battery.
-2. From then on: plug the battery in and hold the phone to its tag. The phone must be unlocked; the app does not have to be open.
-3. The app finds the channel by cell count. If both channels fit, it asks. Charging starts only after you confirm.
+1. Open the app and hold a new tag to the back of the phone. Choose the preset it belongs to, then hold the tag again to write it. Do this once per battery.
+2. From then on: plug the battery in, including the balance plug, and hold the phone to its tag. The phone must be unlocked; the app does not have to be open.
+3. Choose channel A or B. **The charge starts right away** at the preset's current, which is shown before you choose. Tap **Do not charge** first if you only want the history, storage or discharge.
 
-If you own several identical batteries, enter how many in the battery's settings and write the number on each one. Every number gets its own history.
+It still asks for confirmation for LiHV, or when the cells differ by more than 100 mV.
+
+The app sees only the cell count and voltages, not the capacity. If you touch the tag of a 6S 7000 and connect a 6S 2200, it cannot tell, and will charge at the current for the 7000. Check the current.
+
+You can also touch the tag during or right after a charge; that charge is still saved to the battery. Moving a tag to another battery starts its history from zero.
 
 The tag holds the battery's name and settings. The history stays in the phone, in the app's own storage, so save a backup file now and then. Ordinary NTAG213 tags are enough. Battery wraps contain aluminium, which blocks ordinary tags: use on-metal tags, or stick the tag on the strap or the lead.
 
@@ -70,8 +76,7 @@ The tag holds the battery's name and settings. The history stays in the phone, i
 - The stop command in the charger's protocol does not name a channel. ChargeDeck checks both channels after every stop and tells you if the other one stopped too.
 - When a channel finishes, tap **Done** to release it. The readings stay on screen until you do.
 - Discharge stops at 3.60 V per cell for LiPo. The charger can only discharge 15 W per channel, so a 6S pack discharges at about 0.6 A and takes hours. The charger gets hot while discharging: keep its vents clear.
-- The cell percentage is estimated from voltage, so it reads high while charging.
-- Resistance appears only after the charger has measured it.
+- Resistance appears only after the charger has measured it. A full battery may finish before that.
 - There is no firmware update in this app, on purpose.
 - If the phone disconnects, the charger is expected to keep going with the settings it already received.
 

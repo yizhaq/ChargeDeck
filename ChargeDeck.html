@@ -56,21 +56,47 @@ header{flex:none;flex-wrap:nowrap;gap:8px;margin-bottom:8px}header button{min-he
 .dc .cv,.dc .low .cv{font-size:clamp(15px,2.45vh,21px);font-weight:600;color:var(--tx)}.dc .low .cv{color:var(--go)}.dc .om{margin-inline-start:auto;font-size:12.5px}.ds{display:flex;justify-content:space-between;font-size:14px;line-height:1.3;white-space:nowrap}.de{text-align:center}.old .dev{opacity:.5}
 .mid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.mid .state{min-width:0;overflow-wrap:anywhere}
 [dir=rtl] .big{text-align:right}#blog{border:0;padding:4px 0;font-size:17px;font-weight:700}.li .on{border-color:var(--go)}.empty{margin:auto;color:var(--dim);text-align:center}
-.act{display:flex;gap:8px;flex:none}.act{flex-wrap:wrap}.act .bat{flex:1;min-width:0;min-height:50px;margin:0;padding:4px 12px;text-align:start}.act.idle .bat{flex-basis:100%}.act button{flex:1;padding:4px 6px;white-space:nowrap;min-width:0}.top .bat{width:auto;max-width:72%;min-width:0;margin:0;min-height:44px;padding:2px 12px;text-align:start}
+.act{display:flex;gap:8px;flex:none}.act{flex-wrap:wrap}.act .pr{flex:1;min-width:0;display:flex;gap:8px}.act.idle .pr{flex-basis:100%}.top .pr{display:flex;gap:6px;min-width:0;max-width:78%}.act .bat{flex:1;min-width:0;min-height:50px;margin:0;padding:4px 12px;text-align:start}.act button{flex:1;padding:4px 6px;white-space:nowrap;min-width:0}.top .bat{width:auto;min-width:0;margin:0;min-height:44px;padding:2px 12px;text-align:start}
 .bat span{min-width:0;width:100%}.bat b,.bat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}.bat small{font-size:12px}.bat:disabled{opacity:.75}
 @media(orientation:landscape) and (min-width:600px){#chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .act button,.row button,header button{border-radius:99px}.act .bat,.top .bat{border-radius:16px}.go,.stop,.goo>div,.pl>div{background-image:linear-gradient(#fff3,#fff0 55%)}
 button{transition:transform .3s cubic-bezier(.25,2.1,.45,1),filter .2s;-webkit-tap-highlight-color:transparent;user-select:none}button:not(:disabled):active{transform:scale(1.055);filter:brightness(1.16);transition:transform .1s ease-out,filter .1s}.li button:not(:disabled):active,.vw:not(:disabled):active,.bat:not(:disabled):active{transform:scale(.975)}
 dialog{border-radius:24px}dialog[open]::backdrop{animation:bk .25s ease-out}dialog.bye{pointer-events:none}dialog.bye::backdrop{opacity:0;transition:opacity .2s}@keyframes bk{from{opacity:0}}
 .ch{position:relative}.mo{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2;overflow:hidden;border-radius:14px}.mo>*{position:absolute}.goo,.pl{top:0;right:0;bottom:0;left:0}.goo{filter:url(#goo)}.goo>div,.pl>div{position:absolute}.lb{display:grid;place-items:center;white-space:nowrap}.rg{border:1px solid #3ecf73}.mo .cc{background:var(--card);margin:0;min-height:0;min-width:0;max-width:none;overflow:hidden;transition:none}
-.wt{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#3ecf73;color:#04210f;margin:0 auto}.wt.rd{background:#d32f2f;color:#fff}.act.wb .bat{flex:0 0 calc(50% - 4px)}.sp{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;opacity:.85;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.wt{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#3ecf73;color:#04210f;margin:0 auto}.wt.rd{background:#d32f2f;color:#fff}.act.wb .pr{flex:0 0 calc(50% - 4px)}.sp{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;opacity:.85;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
 @media(max-height:720px){.wt{height:42px;width:42px}}
 @media(prefers-reduced-motion:reduce){button,button:not(:disabled):active{transition:none;transform:none!important}dialog[open]::backdrop{animation:none}.sp{animation-duration:2.4s}}
-.sh{width:min(560px,calc(100vw - 14px));max-width:none;height:calc(100vh - 20px);max-height:none;padding:14px 16px}.sx{display:flex;flex-direction:column;gap:9px;min-height:100%}.hh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hh h2{margin:0;font-size:21px;line-height:1.25;overflow-wrap:anywhere}.un{color:#3ecf73}.nx{min-height:36px;width:36px;padding:0;border-radius:50%;margin-inline-start:8px;font-size:15px;vertical-align:middle}dialog:focus{outline:none}.hh small,.ht,.hq span,.ns small{color:var(--dim)}.hh small{font-size:13px}.hx{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
-.sg{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sg>div{display:flex;gap:4px;align-items:center}.sg button{min-height:40px;padding:4px 15px;border-radius:99px}.sg .on,.ns .on{border-color:#3ecf73;background:#3ecf7326;font-weight:700}.ct{font-weight:700}.hq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:solid var(--line);border-width:1px 0;padding:7px 0}.hq b{display:block;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}.hq span{font-size:12px;line-height:1.2;display:block}
-.hg{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:5px}.ht{font-size:13px}.gr{display:block;width:100%;max-width:520px;margin:0 auto;direction:ltr;overflow:visible}.gr text{font-size:12px;fill:var(--dim);font-variant-numeric:tabular-nums}.br{cursor:pointer}.hw{border:1px solid #ffb938;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;background:#ffb93814}.hw b{color:#ffb938}.sh .row{gap:8px}.sh .row button{padding:4px 6px;min-width:0}.lo button{min-height:42px;font-size:14px;color:var(--dim)}
-.nr{margin:2px 0 8px}.sh .nr{margin:0}.ns{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.ns button{flex:none;min-width:54px;min-height:48px;padding:3px 8px;border-radius:14px;line-height:1.15}.ns b,.ns small{display:block}.ns small{font-size:11px;font-weight:400}.tn{font-size:20px;font-weight:700;margin-bottom:8px}#tagm{font-size:16px;margin-bottom:8px;min-height:3em}.okk{color:#6fe39a;font-weight:700}#bkm{min-height:1.5em;color:#6fe39a}
-.nfb{position:fixed;z-index:20;left:calc(50% - 32px);top:calc(50% - 32px);width:64px;height:64px;border-radius:50%;background:#3ecf73;color:#04210f;display:grid;place-items:center;pointer-events:none;animation:nb .4s cubic-bezier(.3,1.9,.5,1)}.nfb svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.nfb i{position:absolute;inset:0;border-radius:50%;border:2px solid #3ecf73;animation:nr .55s ease-out both}@keyframes nb{from{transform:scale(0)}}@keyframes nr{to{transform:scale(4.2);opacity:0}}
+.sh{width:min(560px,calc(100vw - 14px));max-width:none;height:calc(100vh - 20px);max-height:none;padding:14px 16px}.sx{display:flex;flex-direction:column;gap:9px;height:100%;min-height:max-content}.hh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.hh h2{margin:0;font-size:21px;line-height:1.25;overflow-wrap:anywhere}.un{color:#3ecf73}.nx{min-height:36px;width:36px;padding:0;border-radius:50%;margin-inline-start:8px;font-size:15px;vertical-align:middle}dialog:focus{outline:none}.hh small,.ht,.hq span,.ns small{color:var(--dim)}.hh small{font-size:13px}.hx{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}
+.pr .hs{flex:none;width:126px;min-width:0;padding:0;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;overflow:hidden;font-size:14px}.pr .hs span{white-space:nowrap}.pr.sm .hs{width:50px}.pr.sm .hs span{display:none}.top .pr.sm .hs{width:46px;min-height:44px}.pr .hi{display:grid}.pr .hs svg{color:#3ecf73;flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bu{position:absolute;z-index:4;border-radius:99px;pointer-events:none;color:#04210f;background:#3ecf73 linear-gradient(#fff3,#fff0 55%);display:grid;place-items:center;overflow:hidden}.bu svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.ri{position:absolute;z-index:3;border-radius:50%;border:2px solid #3ecf73;pointer-events:none}.sh.lv{height:auto}.dl{color:#ff9a8e}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;border-top:1px solid var(--line);padding-top:7px}.gt b{font-size:15px}.bk{min-height:36px;padding:3px 14px;border-radius:99px;font-size:14px;flex:none}
+.gg{display:grid;grid-template-columns:24px 1fr 66px 62px;align-items:center;column-gap:10px;row-gap:3px;flex:none}.gg i{font-style:normal;font-size:12px;color:var(--dim)}.gg b{font-size:18px;font-variant-numeric:tabular-nums}.gn{font-weight:700}.gd{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}.bd{color:#ffb938!important}.gr{display:block;overflow:visible}.ht{font-size:14px;color:var(--dim)}
+.lh,.lr{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;align-items:center;text-align:start;padding:0 10px}.lh{font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}.ls{flex:1 1 0;min-height:132px;overflow-y:auto;overscroll-behavior:contain}.ls>p{padding:10px}.lr{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);border-radius:0;font-size:15px;font-variant-numeric:tabular-nums}.lr.on{background:#3ecf7326;border-radius:12px}.lr:not(:disabled):active{transform:none}.lr small{display:block;font-size:11.5px;color:var(--dim)}.qa{min-height:92px!important;border-radius:22px!important;font-weight:700;font-size:22px}.qa.on{border-color:#3ecf73}.qa small{font-size:13px;margin-top:3px}.qa small{display:block;font-weight:400;color:var(--dim)}
+.hw{border:1px solid #ffb938;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;background:#ffb93814}.hw b{color:#ffb938}.sh .row{gap:8px}.sh .row button{padding:4px 6px;min-width:0}
+.tn{font-size:20px;font-weight:700;margin-bottom:8px}#tagm{font-size:16px;margin-bottom:8px;min-height:3em}.okk{color:#6fe39a;font-weight:700}#bkm{min-height:1.5em;color:#6fe39a}
+.ib{display:flex;align-items:center;justify-content:center;gap:7px}.ib[hidden]{display:none}.ib svg{width:19px;height:19px;flex:none;fill:none;stroke:#3ecf73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act .go,.act .ib{background:#313a40;border-color:#313a40;color:var(--tx);font-weight:600}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex:1;min-width:0}.ch:not(.lw) .tt{flex-direction:column;align-items:flex-start;gap:0;flex:1 1 34%}.ch:not(.lw) .tt .state{font-size:13px;text-align:start}.ch:not(.lw) .top .pr{flex:0 1 auto;max-width:64%}
+.mid{width:100%}.big{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:start}.big span{display:inline-block}
+.act .ib{gap:5px;font-size:15px;padding:4px}.act .ib svg{width:18px;height:18px}
+@media(max-width:380px){.act .ib{gap:4px;font-size:13.5px;padding:4px 3px}.act .ib svg{width:16px;height:16px}}
+.dv .tt .state{display:none}
+.top h2 small{font-size:13px;font-weight:400;color:var(--dim);margin-inline-start:8px}
+@media(max-height:770px){.act .bat{min-height:34px;padding-top:2px;padding-bottom:2px}.act .bat small{display:none}.pr .hs{min-height:36px}.act.idle{gap:6px}}
+.nums{display:flex;gap:26px;min-height:26px;font-size:18px}.nums div{font-size:18px!important;color:#cfd8dd}.dfw{color:#ffb938!important}.idl .big div:last-child{opacity:.3}
+.v0 .cell{display:flex;align-items:center;gap:9px}.v0 .cell .bt{width:30px!important;min-width:30px;height:17px!important}.v0 .cv{font-size:21px}.v1 .cv{font-size:25px}.v3 .cv{font-size:17px;line-height:1.25}.cells{margin-bottom:10px!important}.pb .cells{margin-top:6px}.v3 .rw{grid-template-columns:14px 84px 1fr 1fr!important;gap:14px}.v2 .pk{height:84px}
+.pbx{flex:1;min-height:0;overflow-y:auto;margin:6px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;border:1.5px solid #ffb938;border-radius:18px;background:#ffb93812;padding:10px 16px}.pbx[hidden]{display:none}.pbx svg{width:28px;height:28px;flex:none;fill:none;stroke:#ffb938;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pbx p{font-size:17px;line-height:1.32;font-weight:600}.pbx button{min-height:40px;padding:5px 20px;border-radius:99px;border-color:#ffb938;color:#ffb938}.pbx.rd{border-color:#ff7a6b;background:#ff7a6b14}.pbx.rd svg{stroke:#ff7a6b}.pbx.rd button{border-color:#ff7a6b;color:#ffb3a9}
+.pb .nums,.pb .cells,.dv.pb .d4{display:none!important}.dv.pb .dev{flex:none}.pb .bat{border-color:#ffb938}.pbx.rd+.act .bat{border-color:var(--line)}
+.cells{cursor:pointer;touch-action:pan-y}.cells>*{pointer-events:none}.cells:focus{outline:none}.vw .dots{display:none}.vw .v0 .cell .bt{width:26px!important;min-width:26px}
+@media(max-height:800px){.pbx{gap:5px;padding:6px 12px}.pbx svg{width:22px;height:22px}.pbx p{font-size:15px}.pbx button{min-height:36px}.nums{min-height:20px!important}.nums div{font-size:15px!important}.v0 .cv{font-size:18px!important}.v1 .cv{font-size:20px!important}.v3 .cv{font-size:15px!important}.v2 .pk{height:64px!important}}
+.cells{position:relative;padding-bottom:12px}.dots{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#ffffff30;display:block}.dots i.on{background:#eef3f5}
+.cells.om .cv{color:#8fc7f5}.cells.om .cv small{font-size:12px;font-weight:400;color:var(--dim)}.cells.om .ln i,.cells.om .pk i{background:#3b7fb8!important}.cells.om .low .cv{color:#ffb938}.cells.om .low .ln i,.cells.om .low>i{background:#b98325!important}.cn{width:24px;height:24px;border:1.6px solid var(--dim);border-radius:7px;display:grid;place-items:center;font-size:13px;color:var(--dim);flex:none}.cells.om .pk .cv{display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#fff}.cells.om .pk .low .cv,.cells.om .pk .cv small{color:#fff}
+@media(max-height:800px){.v3 .rw .ln{display:block!important}.v3 .rw{grid-template-columns:9px minmax(14px,1fr) auto 47px!important;gap:6px!important}.v3 .rw .om{font-size:13px!important}.v3 .rw .om small{font-size:10px!important}}.v3 .cv{font-weight:700}.v3{cursor:default}.v3 .rw .om{color:#8fc7f5;font-weight:600;font-size:17px;line-height:1.25;white-space:nowrap}.vw .v3 .rw{grid-template-columns:14px 70px 1fr 1fr!important}.v3 .rw .om small{font-size:12px;line-height:0;font-weight:400;color:var(--dim)}.v3 .rw .om.hi{color:#ffb938}
+.tgn{font-size:14px;color:var(--dim);text-align:center;margin:12px 0}.qa.no small{color:#ffb938}#dlg .row .qa{flex:1 1 0;min-width:0}
+.cells .empty{white-space:normal;text-align:center;font-size:15px;padding:0 8px;overflow-wrap:anywhere}
+@media(max-height:720px){.pbx svg{display:none}.pbx p{font-size:14.5px;line-height:1.25}.pbx button{min-height:34px;padding:3px 16px}.dv .pbx{margin:2px 0 4px;padding:3px 10px;gap:3px}.dv .pbx button{min-height:32px}}
+
+.q{color:var(--dim);font-size:14px;margin:12px 0 7px}.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pg button{min-height:46px;min-width:0;padding:4px 2px;border-radius:99px;font-size:16px;font-variant-numeric:tabular-nums}.pg .on{background:#3ecf7326;border-color:#3ecf73;font-weight:700}.pg+input{margin-top:8px}.rs{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;padding:9px 4px;border:solid var(--line);border-width:1px 0}.rs b{font-size:26px;min-width:84px;text-align:center;font-variant-numeric:tabular-nums}.rs b small{font-size:15px;font-weight:400;color:var(--dim)}.rs>span{color:var(--dim);font-size:15px;text-align:end;line-height:1.35}.rs.hot b{color:#ffb938}.st{display:flex;align-items:center;gap:8px}.st button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:22px}dialog .hw{margin:10px 0}dialog .act{display:flex;gap:7px}dialog .act .ib{min-height:50px;border-radius:99px;flex:1 1 auto}@media(max-width:380px){dialog .act{gap:5px}dialog .act .ib{font-size:13px;gap:3px;padding:4px 2px}}
 </style></head><body>
 <header><div class="hd"><h1><button id="blog">ChargeDeck</button></h1><div id="st" role="status"></div></div><button id="bview"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h9M18 6h2M18 12h2M18 18h2"/></svg></button><button id="blang"></button><button id="bcon" class="go"></button></header>
 <div id="msg" role="alert" hidden><span></span><button></button></div>
@@ -146,29 +172,38 @@ if(typeof module!=='undefined')module.exports=P;
 <script>/* columns: en he ru ar zh fr es */
 const LANGS=[['en','English','EN'],['he','עברית','עב'],['ru','Русский','RU'],['ar','العربية','ع'],['zh','中文','中文'],['fr','Français','FR'],['es','Español (Latinoamérica)','ES']];
 const TX={
+manual:['No preset','בלי פריסט','Без профиля','بدون إعداد','无预设','Sans profil','Sin perfil'],
+m_type:['Type written on the battery','הסוג שכתוב על הסוללה','Тип, указанный на батарее','النوع المكتوب على البطارية','电池上标注的类型','Type indiqué sur la batterie','Tipo escrito en la batería'],
+m_life:['About 3.3 V per cell: this may be a LiFe battery. Check what is written on it.','כ־3.3 וולט לתא: אולי זו סוללת LiFe. בדקו מה כתוב עליה.','Около 3,3 В на ячейку: возможно, это LiFe. Проверьте надпись на батарее.','حوالي 3.3 فولت لكل خلية: قد تكون بطارية LiFe. تحقق مما كُتب عليها.','每片约 3.3 V，可能是 LiFe 电池，请查看电池标注。','Environ 3,3 V par élément : c’est peut-être une LiFe. Vérifiez l’étiquette.','Unos 3.3 V por celda: puede ser una LiFe. Revisa la etiqueta.'],
+m_hot:['More than 1C. Only if the battery allows it.','יותר מ־1C. רק אם הסוללה מתאימה לכך.','Больше 1C. Только если батарея это допускает.','أكثر من 1C. فقط إذا كانت البطارية تسمح بذلك.','超过 1C，仅在电池允许时使用。','Plus de 1C. Seulement si la batterie le permet.','Más de 1C. Solo si la batería lo permite.'],
+other:['Other','אחר','Другая','أخرى','其他','Autre','Otra'],
+no_fit:['No saved {0} presets.','אין פריסטים ל־{0}.','Нет профилей для {0}.','لا توجد إعدادات لـ {0}.','没有 {0} 的预设。','Aucun profil {0}.','No hay perfiles {0}.'],
+p_pick:['Choose another preset','בחירת פריסט אחר','Выбрать другой профиль','اختيار إعداد آخر','选择其他预设','Choisir un autre profil','Elegir otro perfil'],
+om_wait:['Resistance is measured while charging.','ההתנגדות נמדדת בזמן הטעינה.','Сопротивление измеряется во время зарядки.','تُقاس المقاومة أثناء الشحن.','内阻在充电时测量。','La résistance est mesurée pendant la charge.','La resistencia se mide durante la carga.'],
+graph:['Graph','גרף','График','الرسم','曲线','Courbe','Gráfico'],
+edit:['Edit','עריכה','Изменить','تعديل','编辑','Modifier','Editar'],
+new_tag:['New NFC tag','מדבקת NFC חדשה','Новая NFC-метка','ملصق NFC جديد','新 NFC 标签','Nouveau tag NFC','Etiqueta NFC nueva'],
+new_tag_q:['Which battery is it for?','לאיזו סוללה היא?','Для какой батареи?','لأي بطارية هو؟','用于哪个电池？','Pour quelle batterie ?','¿Para qué batería es?'],
+relink:['Move tag to another battery','העברת המדבקה לסוללה אחרת','Перенести метку на другую батарею','نقل الملصق إلى بطارية أخرى','将标签用于另一电池','Tag vers une autre batterie','Pasar la etiqueta a otra batería'],
+relink_t:['Choose the type of the new battery. Its history starts from zero.','בחרו את סוג הסוללה החדשה. ההיסטוריה שלה תתחיל מאפס.','Выберите тип новой батареи. История начнётся с нуля.','اختر نوع البطارية الجديدة. سيبدأ سجلها من الصفر.','请选择新电池的类型，历史记录将从零开始。','Choisissez le type de la nouvelle batterie. Son historique repart de zéro.','Elige el tipo de la batería nueva. Su historial empieza de cero.'],
 hist:['History','היסטוריה','История','السجل','历史','Historique','Historial'],
-now:['Now','עכשיו','Сейчас','الآن','当前','En cours','Ahora'],
-n_ch:['charges','טעינות','зарядок','مرات الشحن','充电次数','charges','cargas'],
-last_ch:['last charge','טעינה אחרונה','последняя','آخر شحن','上次充电','dernière charge','última carga'],
-avg:['average mAh','ממוצע mAh','в среднем мАч','متوسط mAh','平均 mAh','mAh en moyenne','mAh promedio'],
+back_all:['All charges','כל הטעינות','Все зарядки','كل عمليات الشحن','全部充电','Toutes les charges','Todas las cargas'],
+date:['Date','תאריך','Дата','التاريخ','日期','Date','Fecha'],
+change:['Change','שינוי','Рост','التغيّر','变化','Écart','Cambio'],
+now:['Now','עכשיו','Сейчас','الآن','当前','Actuel','Ahora'],
 g_res:['Resistance of each cell, mΩ','התנגדות כל תא, mΩ','Сопротивление ячеек, мОм','مقاومة كل خلية، mΩ','每片内阻 mΩ','Résistance de chaque élément, mΩ','Resistencia de cada celda, mΩ'],
-g_v:['Voltage of each cell, V','מתח כל תא, V','Напряжение ячеек, В','جهد كل خلية، V','每片电压 V','Tension de chaque élément, V','Voltaje de cada celda, V'],
-g_a:['Current, A','זרם, A','Ток, А','التيار، A','电流 A','Courant, A','Corriente, A'],
-g_q:['Charged, mAh. Tap a bar for details','נטען, mAh. געו בעמודה לפרטים','Заряжено, мАч. Нажмите столбец','الشحنة، mAh. اضغط عمودًا للتفاصيل','充入 mAh，点按柱形查看详情','Chargé, mAh. Touchez une barre','Cargado, mAh. Toca una barra'],
 h_none:['No charges saved yet. The next one will appear here.','עדיין אין טעינות שמורות. הבאה תופיע כאן.','Записей пока нет. Следующая зарядка появится здесь.','لا توجد عمليات شحن محفوظة. ستظهر التالية هنا.','还没有充电记录，下一次会显示在这里。','Aucune charge enregistrée. La prochaine apparaîtra ici.','Aún no hay cargas guardadas. La próxima aparecerá aquí.'],
 weak:['Cell {0} is getting weaker.','תא {0} נחלש.','Ячейка {0} слабеет.','الخلية {0} تضعف.','第 {0} 片正在变弱。','L’élément {0} faiblit.','La celda {0} se está debilitando.'],
 weak2:['Its resistance rose {0}% over {1} charges.','ההתנגדות שלו עלתה ב־{0}% ב־{1} טעינות.','Сопротивление выросло на {0}% за {1} зарядок.','ارتفعت مقاومتها {0}% خلال {1} عمليات شحن.','{1} 次充电中内阻上升了 {0}%。','Sa résistance a augmenté de {0} % en {1} charges.','Su resistencia subió {0}% en {1} cargas.'],
-which:['Which channel is it on?','לאיזה ערוץ היא מחוברת?','К какому каналу подключена?','على أي قناة هي موصولة؟','它接在哪个通道？','Sur quel canal est-elle ?','¿En qué canal está?'],
-num:['Number on the battery','המספר שעל הסוללה','Номер на батарее','الرقم على البطارية','电池上的编号','Numéro sur la batterie','Número en la batería'],
-qty:['How many identical ones','כמה סוללות זהות','Сколько одинаковых','عدد البطاريات المتطابقة','相同电池数量','Nombre de batteries identiques','Cuántas iguales'],
-e_qty:['Enter a number from 1 to 99.','כתבו מספר בין 1 ל־99.','Введите число от 1 до 99.','أدخل رقمًا من 1 إلى 99.','请输入 1 到 99。','Entrez un nombre de 1 à 99.','Escribe un número del 1 al 99.'],
-chg_bat:['Change battery','החלפת סוללה','Сменить батарею','تغيير البطارية','更换电池','Changer de batterie','Cambiar batería'],
-tag_w:['Write NFC tag','כתיבת מדבקת NFC','Записать NFC-метку','كتابة ملصق NFC','写入 NFC 标签','Écrire un tag NFC','Escribir etiqueta NFC'],
+tag_go:['Charging starts as soon as you choose ({0})','הטעינה תתחיל מיד כשתבחר ({0})','Зарядка начнётся сразу после выбора ({0})','يبدأ الشحن فور الاختيار ({0})','选择后立即开始充电（{0}）','La charge démarre dès votre choix ({0})','La carga empieza en cuanto elijas ({0})'],
+tag_only:['Nothing will start, only the battery is chosen','רק בוחר את הסוללה, בלי להתחיל','Только выбор батареи, без запуска','اختيار البطارية فقط دون بدء','只选择电池，不启动','Choisit la batterie sans rien démarrer','Solo elige la batería, sin empezar'],
+no_chg:['Do not charge','בלי לטעון','Не заряжать','بدون شحن','不充电','Ne pas charger','No cargar'],
+with_chg:['Charge','לטעון','Заряжать','شحن','充电','Charger','Cargar'],
+c_tag:['No match: the tag is a {1}S battery, but {0}S is connected here ({2}).','אין התאמה: נגעת בסוללת {1}S, אבל כאן מחוברת {0}S ({2}).','Не совпадает: метка от {1}S, а подключена {0}S ({2}).','غير مطابق: الملصق لبطارية {1}S والموصول هنا {0}S ({2}).','不匹配：标签是 {1}S，此处连接的是 {0}S（{2}）。','Pas de correspondance : étiquette {1}S, batterie {0}S ({2}).','No coincide: la etiqueta es {1}S y aquí hay {0}S ({2}).'],
+which:['Which channel is the battery on?','לאיזה ערוץ מחוברת הסוללה?','К какому каналу подключить батарею?','على أي قناة البطارية؟','电池接哪个通道？','Sur quel canal va la batterie ?','¿En qué canal va la batería?'],
 tag_hold:['Hold an NFC tag to the back of the phone.','הצמידו מדבקת NFC לגב הטלפון.','Приложите NFC-метку к задней стороне телефона.','ضع ملصق NFC على ظهر الهاتف.','请将 NFC 标签贴近手机背面。','Approchez un tag NFC du dos du téléphone.','Acerca una etiqueta NFC a la parte trasera del teléfono.'],
 tag_over:['Anything already on the tag is replaced.','מה שכבר כתוב על המדבקה יוחלף.','Прежние данные на метке будут заменены.','سيُستبدل أي محتوى سابق على الملصق.','标签上原有的内容会被替换。','Le contenu actuel du tag sera remplacé.','Se reemplaza lo que ya tenga la etiqueta.'],
 tag_ok:['The tag is ready. Stick it on the battery.','המדבקה מוכנה. הדביקו אותה על הסוללה.','Метка готова. Наклейте её на батарею.','الملصق جاهز. ألصقه على البطارية.','标签已写好，请贴到电池上。','Le tag est prêt. Collez-le sur la batterie.','La etiqueta está lista. Pégala en la batería.'],
-tag_off:['NFC is off. Turn it on in the phone settings.','ה־NFC כבוי. הפעילו אותו בהגדרות הטלפון.','NFC выключен. Включите его в настройках телефона.','NFC متوقف. فعّله من إعدادات الهاتف.','NFC 已关闭，请在手机设置中打开。','Le NFC est désactivé. Activez-le dans les réglages.','El NFC está apagado. Actívalo en los ajustes.'],
-tag_no:['This phone has no NFC.','אין NFC בטלפון הזה.','В этом телефоне нет NFC.','لا يدعم هذا الهاتف NFC.','此手机没有 NFC。','Ce téléphone n’a pas de NFC.','Este teléfono no tiene NFC.'],
 tag_ro:['This tag is locked. Try another one.','המדבקה הזו נעולה. נסו אחרת.','Метка защищена от записи. Возьмите другую.','هذا الملصق مقفل. جرّب غيره.','此标签已锁定，请换一个。','Ce tag est verrouillé. Essayez-en un autre.','Esta etiqueta está bloqueada. Prueba otra.'],
 tag_small:['The tag is too small for this name. Shorten the battery name or use a bigger tag.','המדבקה קטנה מדי לשם הזה. קצרו את שם הסוללה או קחו מדבקה גדולה יותר.','Не хватает памяти метки. Сократите название или возьмите метку больше.','سعة الملصق لا تكفي لهذا الاسم. اختصر الاسم أو استخدم ملصقًا أكبر.','标签容量不够，请缩短电池名称或换大容量标签。','Tag trop petit pour ce nom. Raccourcissez-le ou prenez un tag plus grand.','La etiqueta es muy pequeña para este nombre. Acórtalo o usa otra más grande.'],
 tag_fail:['Writing did not work. Hold the tag still and try again.','הכתיבה לא הצליחה. החזיקו את המדבקה יציב ונסו שוב.','Не удалось записать. Держите метку неподвижно и повторите.','لم تنجح الكتابة. ثبّت الملصق وحاول مرة أخرى.','写入失败，请保持标签不动后重试。','Échec de l’écriture. Gardez le tag immobile et réessayez.','No se pudo escribir. Mantén la etiqueta quieta e intenta de nuevo.'],
@@ -259,11 +294,10 @@ x_nolink:['No link to the charger. Stop it on the charger itself now!','אין �
 x_fail:['Could not confirm the stop. Stop it on the charger now or unplug the battery!','לא הצלחתי לוודא עצירה. עצור עכשיו במטען עצמו או נתק את הסוללה!','Остановка не подтверждена. Остановите на зарядном или отключите батарею!','تعذر تأكيد الإيقاف. أوقفه من الشاحن الآن أو افصل البطارية!','无法确认已停止。请立即在充电器上停止或拔下电池！','Arrêt non confirmé. Arrêtez sur le chargeur ou débranchez la batterie !','No se confirmó la detención. ¡Detenlo en el cargador o desconecta la batería!'],
 stopped:['Channel {0} stopped.','ערוץ {0} נעצר.','Канал {0} остановлен.','توقفت القناة {0}.','通道 {0} 已停止。','Canal {0} arrêté.','Canal {0} detenido.'],
 also:['Note: channel {0} stopped too.','שים לב: גם ערוץ {0} נעצר.','Внимание: канал {0} тоже остановлен.','تنبيه: توقفت القناة {0} أيضًا.','注意：通道 {0} 也已停止。','Attention : le canal {0} s’est aussi arrêté.','Atención: el canal {0} también se detuvo.'],
-bat_for:['Battery for channel {0}','סוללה לערוץ {0}','Батарея для канала {0}','بطارية القناة {0}','通道 {0} 的电池','Batterie du canal {0}','Batería del canal {0}'],
-edit:['Edit','ערוך','Изменить','تعديل','编辑','Modifier','Editar'],
-bat_new:['New battery','סוללה חדשה','Новая батарея','بطارية جديدة','新电池','Nouvelle batterie','Batería nueva'],
-bat_edit:['Edit battery','עריכת סוללה','Изменить батарею','تعديل البطارية','编辑电池','Modifier la batterie','Editar batería'],
-bat_pick:['Choose battery','בחר סוללה','Выбрать батарею','اختر البطارية','选择电池','Choisir batterie','Elegir batería'],
+bat_for:['Preset for channel {0}','פריסט לערוץ {0}','Профиль для канала {0}','إعداد القناة {0}','通道 {0} 的预设','Profil du canal {0}','Perfil del canal {0}'],
+bat_new:['New preset','פריסט חדש','Новый профиль','إعداد جديد','新建预设','Nouveau profil','Perfil nuevo'],
+bat_edit:['Edit preset','עריכת פריסט','Изменить профиль','تعديل الإعداد','编辑预设','Modifier le profil','Editar perfil'],
+bat_pick:['Choose preset','בחר פריסט','Выбрать профиль','اختر إعدادًا','选择预设','Choisir un profil','Elegir perfil'],
 name:['Name','שם','Название','الاسم','名称','Nom','Nombre'],
 cap:['Capacity (mAh)','קיבולת (mAh)','Ёмкость (mAh)','السعة (mAh)','容量 (mAh)','Capacité (mAh)','Capacidad (mAh)'],
 amps:['Charge current (A)','זרם טעינה (A)','Ток заряда (A)','تيار الشحن (A)','充电电流 (A)','Courant de charge (A)','Corriente de carga (A)'],
@@ -280,8 +314,6 @@ copied:['Copied','הועתק','Скопировано','تم النسخ','已复
 wait:['One moment…','רגע…','Секунду…','لحظة…','请稍候…','Un instant…','Un momento…'],
 stale:['Not up to date','לא מעודכן','Нет свежих данных','غير محدّث','数据未更新','Pas à jour','Desactualizado'],
 nobat:['No battery on the balance port','לא מחוברת סוללה עם שקע איזון','Нет батареи на балансире','لا توجد بطارية على مقبس الموازنة','平衡口未接电池','Pas de batterie sur la prise d’équilibrage','Sin batería en el puerto de balance'],
-diff:['Difference: {0}','הפרש: {0}','Разница: {0}','الفرق: {0}','压差：{0}','Écart : {0}','Diferencia: {0}'],
-says:['Charger: {0}','המטען מדווח {0}','Зарядное: {0}','الشاحن: {0}','充电器：{0}','Chargeur : {0}','Cargador: {0}'],
 working:['Charger is working','המטען עובד','Зарядное работает','الشاحن يعمل','充电器工作中','Chargeur en marche','Cargador en uso'],
 s:['State {0}','מצב {0}','Состояние {0}','الحالة {0}','状态 {0}','État {0}','Estado {0}'],
 s0:['Idle','פנוי','Свободен','خامل','空闲','Libre','Libre'],
@@ -346,7 +378,7 @@ const later=(f,ms)=>{if(window.Native&&Native.timer){const i=++tid;tm.set(i,f);N
 const unlater=i=>{if(!tm.delete(i))clearTimeout(i)};
 const sleep=ms=>new Promise(r=>later(r,ms));
 /* in the app the valuable things go to files (written at once); browser storage is the fallback and holds data of older versions */
-const FILES=['packs','sel','hist','cur'],inFile=k=>window.Native&&Native.put&&FILES.includes(k);
+const FILES=['packs','sel','hist','cur','tags'],inFile=k=>window.Native&&Native.put&&FILES.includes(k);
 const store={get(k,d){if(inFile(k))try{const v=Native.get(k);if(v)return JSON.parse(v)}catch(e){}try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){const x=JSON.stringify(v);if(inFile(k)&&Native.put(k,x)){try{localStorage.removeItem(k)}catch(e){}return}try{localStorage.setItem(k,x)}catch(e){}}};
 /* mv = target per cell; lo/hi = sane cell range before charging */
 const CH={0:{charge:4350,storage:3850,discharge:3700,lo:3000,hi:4400},1:{charge:4200,storage:3800,discharge:3600,lo:3000,hi:4230},2:{charge:4100,storage:3700,discharge:3500,lo:2800,hi:4150},3:{charge:3650,storage:3300,discharge:3200,lo:2500,hi:3700}};
@@ -356,11 +388,14 @@ const DONE=[3,5,8,10];
 const errTxt=c=>TX['e'+c]?t('e'+c):t('e',c);
 const chn=c=>t('ch','AB'[c]),volt=v=>iso((v/1000).toFixed(2)+'V'),fsi=x=>'\u2068'+x+'\u2069';
 let packs=store.get('packs',[]),sel=store.get('sel',{});
-/* un = number written on the battery (0 = none), hist = finished runs, cur = runs in progress. Demo data is never saved. */
-let un=[0,0],hist=store.get('hist',[]),cur=store.get('cur',[null,null]);const lastR=[null,null],plug=[0,0];
+/* hist = finished runs of batteries that carry a tag, cur = runs in progress, tags = tag id -> {p: preset id, f: history counts from}, tg = tag of the battery on each channel, due = the tag was read before its battery was plugged in. Demo data is never saved. */
+let hist=store.get('hist',[]),cur=store.get('cur',[null,null]),tags=store.get('tags',{}),tg=['',''],due=[false,false];/* last resistance the charger measured on each channel, and which channels show it */const LR=[null,null],OM=[false,false];const lastR=[null,null];
 const S={conn:false,ready:false,ver:'',ch:[null,null],at:[0,0],busy:[false,false],prev:[0,0],guard:[null,null],demo:false};
 const logs=[];const log=(d,m)=>{logs.push(new Date().toTimeString().slice(0,8)+' '+d+' '+m);if(logs.length>500)logs.shift()};
-/* warnings and errors only: good news is already visible on the card */
+/* a problem of one channel is shown inside that channel, in place of the cells. {m: mode} = cannot start, checked again on every draw and gone once it is fixed; {x: text} = something went wrong, stays until closed */
+const prob=[null,null];
+function problem(c,p){prob[c]=p;draw()}
+/* the bar on top is only for what belongs to no channel, such as the connection */
 function msg(x){const m=$('#msg');m.hidden=!x;$('span',m).textContent=x||''}$('#msg button').onclick=()=>msg('');
 function beep(){try{const a=new(window.AudioContext||webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=1400;g.gain.value=.25;o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
 
@@ -381,7 +416,7 @@ const devs=new Map();
 window.onNative=e=>{
   if(e.t==='dev'){devs.set(e.addr,e);devRender()}
   else if(e.t==='timer'){const f=tm.get(e.i);tm.delete(e.i);f&&f()}
-  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();else if(e.t==='nfc')nfcIn();else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
+  else if(e.t==='up')up();else if(e.t==='down'){log('..','down '+e.why);dropped()}else if(e.t==='fail'){log('..','fail '+e.why);failed()}else if(e.t==='resume')resumed();else if(e.t==='nfc')nfcIn();else if(e.t==='nfcnew')newTag(e.x==='1');else if(e.t==='nfcw')nfcDone(e.r);else if(e.t==='file')fileIn(e);
   else if(e.t==='rx')rx(P.unhex(e.d));else if(e.t==='err'){log('!!',e.m);msg(t(e.m));status('off')}else if(e.t==='log')log('..',e.m)};
 function devDialog(){devs.clear();dlg(el('h2',{},t('pick_dev')),el('div',{id:'devs'}),el('p',{class:'note'},t('pick_hint')),el('button',{onclick(){Native.stopScan();closeD()}},t('cancel')));devRender()}
 function devRender(){const b=$('#devs');if(!b)return;b.replaceChildren(...[...devs.values()].filter(d=>/^D300/i.test(d.name)).map(d=>el('div',{class:'li'},el('button',{onclick(){closeD();status('connecting');store.set('addr',d.addr);Native.connect(d.addr)}},d.name,el('small',{},d.addr)))))}
@@ -410,22 +445,26 @@ async function loop(my){while(my===session&&S.conn){for(const c of[0,1]){if(my!=
    await sleep(200)}draw()}}
 /* unexpected loss: keep the last readings (marked stale) and reconnect until it works or the user disconnects */
 const re={n:0,t:null,w:null};function clearRe(){for(const k of['t','w'])if(re[k]!=null){unlater(re[k]);re[k]=null}}
-function dropped(){if(!S.want){down('x');return}session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];status('again');draw();retry(re.n?null:300)}
+function dropped(){if(!S.want){down('x');return}stale.fill(true);session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];status('again');draw();retry(re.n?null:300)}
 function failed(){if(S.want&&!S.conn)retry()}
 function retry(ms){clearRe();re.n++;re.t=later(()=>{re.t=null;if(!S.want||S.conn)return;re.w=later(()=>{re.w=null;failed()},60000);tr.reopen()},ms==null?Math.min(15000,1000*2**Math.min(re.n,4)):ms)}
 function resumed(){if(!S.want)return;if(!S.conn){if(re.w==null){re.n=0;retry(50)}}else if(S.ready&&Date.now()-Math.max(...S.at)>4000&&!S.busy[0]&&!S.busy[1])dropped()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.Native)resumed()});
-function down(why){clearRe();S.want=false;const active=S.ch.some(r=>r&&r.status&&!DONE.includes(r.status));session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];S.ch=[null,null];S.guard=[null,null];S.prev=[0,0];svc=null;keep();status('off');
+function down(why){clearRe();stale.fill(true);prob.fill(null);LR.fill(null);S.want=false;const active=S.ch.some(r=>r&&r.status&&!DONE.includes(r.status));session++;S.conn=S.ready=false;wait=null;S.busy=[false,false];S.ch=[null,null];S.guard=[null,null];S.prev=[0,0];svc=null;keep();status('off');
   if(active)msg(t('left_on'));draw()}
-function disconnect(){const s=tr;down('user');s.close();if(S.demo){S.demo=false;hist=store.get('hist',[]);cur=store.get('cur',[null,null]);lastR.fill(null);tr=window.Native?T.native:T.web}}
+function disconnect(){const s=tr;down('user');s.close();if(S.demo){S.demo=false;hist=store.get('hist',[]);cur=store.get('cur',[null,null]);tags=store.get('tags',{});tg=['',''];man=[null,null];lastR.fill(null);tr=window.Native?T.native:T.web}}
 let svc='';
 /* background service + wake lock run only while a channel is working */
 function keep(){const on=S.ch.some(x=>x&&x.status&&!DONE.includes(x.status));const x0=on?S.ch.map((x,c)=>x&&x.status?'AB'[c]+': '+stat(x.status)+(DONE.includes(x.status)?'':' '+Math.min(x.pct,100)+'%'):'').filter(Boolean).join('  ·  '):'';
   if(x0===svc)return;svc=x0;try{window.Native&&Native.service(on,x0,t('working'))}catch(e){}}
 function alarm(x){beep();try{window.Native&&Native.notify(x)}catch(e){}}
 
+/* A battery is never assumed to be the previous one. stale = nobody was watching this channel (app just opened, link lost), so its preset holds only if the same charge is still running */
+const stale=[true,true];
+function forget(c){stale[c]=false;tg[c]='';due[c]=false;man[c]=null;saveMan();delete sel[c];store.set('sel',sel);LR[c]=lastR[c]=null;if(prob[c])prob[c]=null}
 function handle(f){if(f[4]!==P.CMD.RUN)return;const r=P.run(f);if(!r||r.ch>1)return;const c=r.ch,was=S.prev[c],had=S.ch[c]&&live(S.ch[c]).length,has=live(r).length;
-  if(!r.status&&S.ch[c]&&!had&&has)plug[c]=Date.now();if(!r.status&&had&&!has&&un[c]){un[c]=0}/* unplugged: the next battery may be another one */S.ch[c]=r;record(c,r);S.at[c]=Date.now();
+  const idle=!r.status||DONE.includes(r.status);if(due[c]){const p=bat(c);if(p&&has===p.cells)due[c]=false}else if(idle&&had&&!has)forget(c);/* unplugged: the next battery may be another one */
+  if(stale[c]&&S.ready&&!S.busy[c]){/* S.ready: a late answer from before the link was lost proves nothing */if(!idle){stale[c]=false;if(cur[c]&&(r.h>99?0:r.h*3600+r.m*60+r.s)+5<cur[c].d)forget(c)}else if(!r.status)forget(c)}S.ch[c]=r;if(r.res.some(x=>x>0))LR[c]=r.res.slice();record(c,r);S.at[c]=Date.now();
   if(was!==r.status){const h=chn(c)+': ';if(DONE.includes(r.status)&&was)alarm(h+stat(r.status));
    else if(!r.status&&was&&!DONE.includes(was)&&!S.busy[c]&&!S.busy[1-c]&&!r.err){msg(h+t('halted'));alarm(h+t('halted'))}S.prev[c]=r.status}
   if(r.err&&S['e'+c]!==r.err){const h=chn(c)+': '+errTxt(r.err);msg(h);alarm(h)}S['e'+c]=r.err;
@@ -449,12 +488,19 @@ function check(r,p,mode){if(!r)return t('no_data');if(r.status!==0)return t('e3'
   if(v.length!==p.cells||(r.cellsN&&r.cellsN!==p.cells))return t('c_cells',v.length,fsi(p.name),p.cells);
   const lo=Math.min(...v),hi=Math.max(...v);if(lo<L.lo)return t('c_low',volt(lo));
   if(hi>L.hi)return t('c_high',volt(hi),TN[p.type]);if(mode==='discharge'&&lo<=L.discharge)return t('d_low',volt(lo),volt(L.discharge));return ''}
-async function startFlow(c,mode){const p=packs.find(x=>x.id===sel[c]);if(!p)return pickPack(c);
-  const e=check(S.ch[c],p,mode);if(e)return msg(chn(c)+': '+e);msg('');
+function manual(c){const r=S.ch[c];if(!r||r.status||!live(r).length)return;const n=live(r).length,v=live(r),body=el('div'),m={type:1,mah:0,ma:0,own:false},hint=Math.min(...v)>3150&&Math.max(...v)<3420;let er='';
+  const pill=(x,on,f)=>el('button',{class:on?'on':'','aria-pressed':String(on),onclick:f},x),amp=d=>{m.ma=Math.min(Math.max(100,m.ma+d),Math.min(16000,m.mah*2));er='';show()},cap=x=>{m.mah=x;m.ma=Math.max(100,Math.min(16000,Math.round(x/100)*100));er=''};
+  const go=mode=>{const q={id:'_m',name:iso(m.mah+' mAh'),type:m.type,cells:n,mah:m.mah,ma:m.ma,da:Math.min(3000,m.ma)},e=check(S.ch[c],q,mode);if(e){er=e;return show()}man[c]=q;stale[c]=false;saveMan();prob[c]=null;tg[c]='';due[c]=false;msg('');cards[c].src={charge:0,storage:1,discharge:2}[mode];closeD();draw();doStart(c,q,mode)},act=(mode,d)=>{const b=el('button',{disabled:!(m.mah>=50&&m.mah<=50000),onclick(){go(mode)}});face(b,d);b.lb.textContent=t(mode);return b};
+  const res=el('div',{class:'rs'}),acts=el('div',{class:'act'}),low=()=>{res.replaceChildren(el('div',{class:'st'},el('button',{'aria-label':'-','disabled':!m.mah,onclick(){amp(-100)}},'−'),el('b',{dir:'ltr'},m.mah?(m.ma/1000).toFixed(1):'–',el('small',{},' A')),el('button',{'aria-label':'+',disabled:!m.mah,onclick(){amp(100)}},'+')),el('span',{dir:'ltr'},m.mah?(m.ma/m.mah).toFixed(1).replace('.0','')+'C':'',el('br'),'≤ '+(CH[m.type].charge/1000).toFixed(2)+' V'));res.classList.toggle('hot',m.ma>m.mah*1.05+50);acts.replaceChildren(act('charge',ICO.go),act('storage',ICO.sto),act('discharge',ICO.dis))};
+  const show=()=>{low();const inp=m.own?el('input',{type:'number',inputMode:'numeric',placeholder:'mAh',value:m.mah||'',oninput(){const x=Math.round(+this.value);if(x>=50&&x<=50000)cap(x);else m.mah=m.ma=0;low()}}):null;
+   body.replaceChildren(...[el('div',{class:'q'},t('m_type')),el('div',{class:'pg'},...[1,0,2,3].map(i=>pill(TN[i],m.type===i,()=>{m.type=i;er='';show()}))),hint&&m.type!==3?el('p',{class:'hw'},t('m_life')):null,el('div',{class:'q'},t('cap')),el('div',{class:'pg'},...[1300,2200,3300,4000,5000,6000,7000].map(x=>pill(String(x),!m.own&&m.mah===x,()=>{m.own=false;cap(x);show()})),pill(t('other'),m.own,()=>{m.own=true;m.mah=m.ma=0;show()})),inp,res,m.ma>m.mah*1.05+50?el('p',{class:'hw'},t('m_hot')):null,er?el('p',{class:'warn',role:'alert'},er):null,acts].filter(Boolean));if(inp&&!m.mah)inp.focus()};
+  show();dlg(el('div',{class:'hh'},el('div',{},el('h2',{},chn(c)+' · '+iso(n+'S')),el('small',{},t('manual'))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),body)}
+async function startFlow(c,mode){const p=bat(c);if(!p)return pickPack(c);
+  prob[c]=null;const e=check(S.ch[c],p,mode);if(e)return problem(c,{m:mode});msg('');
   const q=plan(c,p,mode),r=S.ch[c],v=live(r),d=Math.max(...v)-Math.min(...v),line=(a,b)=>el('div',{},el('span',{},a),el('b',{},/^[0-9.]+ /.test(b)?iso(b):b));
-  const nums=()=>numRow(p,un[c],u=>{setBat(c,p.id,u);draw();$('#dlg .nr').replaceWith(nums());$('#dlg .sum b').textContent=fsi(nameOf(p,un[c]))});let ack=true,ok;const need=p.type===0;if(need)ack=false;
-  dlg(el('h2',{},chn(c)+' · '+t(mode)),el('div',{class:'sum'},line(t('battery'),fsi(nameOf(p,un[c]))),line(t('type'),TN[p.type]),line(t('cells'),p.cells+'S'),line(t('target'),(q.mv/1000).toFixed(2)+' V'),line(t('current'),(q.ma/1000).toFixed(1)+' A')),
-   p.n>1?nums():null,d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
+  let ack=true,ok;const need=p.type===0;if(need)ack=false;
+  dlg(el('h2',{},chn(c)+' · '+t(mode)),el('div',{class:'sum'},line(t('battery'),fsi(p.name)),line(t('type'),TN[p.type]),line(t('cells'),p.cells+'S'),line(t('target'),(q.mv/1000).toFixed(2)+' V'),line(t('current'),(q.ma/1000).toFixed(1)+' A')),
+   d>100?el('p',{class:'warn'},t('spread',iso(d+' mV'))):null,
    need?el('label',{class:'chk'},el('input',{type:'checkbox',onchange(){ok.disabled=!this.checked}}),t('hv')):null,
    el('div',{class:'row'},ok=el('button',{class:'go',disabled:!ack,onclick(){closeD();doStart(c,p,mode)}},t('start')),el('button',{onclick:closeD},t('cancel'))))}
 /* make sure the link is alive before a command; a dead link is reopened once */
@@ -462,10 +508,10 @@ async function alive(c){if(S.conn&&S.ready&&(await poll(c)||await poll(c)))retur
   log('..','link dead before command');if(S.conn){re.n=0;dropped()}else if(re.w==null){re.n=0;retry(50)}
   for(let i=0;i<50&&S.want;i++){S.busy[c]=true;if(S.ready&&await poll(c))return true;await sleep(400)}return false}
 async function doStart(c,p,mode){S.busy[c]=true;draw();try{
-  if(!await alive(c))return msg(t('s_nolink'));const my=session;S.busy[c]=true;
-  const e=check(S.ch[c],p,mode);if(e)return msg(e);
+  if(!await alive(c))return msg(t('s_nolink'));const my=session;S.busy[c]=true;stale[c]=false;
+  const e=check(S.ch[c],p,mode);if(e)return problem(c,{m:mode});
   const q=plan(c,p,mode);q.conn=S.ch[c].conn;S.guard[c]=q;const f=await req(P.start(q),null,2500);
-  if(f&&f[5]!==0){S.guard[c]=null;return msg(t('refused',errTxt(f[5])))}
+  if(f&&f[5]!==0){S.guard[c]=null;return problem(c,{x:t('refused',errTxt(f[5]))})}
   // even with no reply it may have started, so keep watching what the charger reports
   let mis=0,bad=t('no_ack');for(const end=Date.now()+8000;my===session&&Date.now()<end;){await sleep(mis?500:200);if(!await poll(c))continue;const r=S.ch[c];if(r.err){bad=errTxt(r.err);break}if(r.status){bad=wrong(r,q);if(!bad||++mis>=3)break}}
   if(my!==session)return;
@@ -476,12 +522,12 @@ async function doStart(c,p,mode){S.busy[c]=true;draw();try{
 /* a finished channel stays in its "complete" state until it is released; the charger uses the same command as stop */
 const active=c=>{const r=S.ch[c];return !!r&&!!r.status&&!DONE.includes(r.status)};
 async function stop(c,why){if(!S.want)return;S.busy[c]=true;draw();
-  if(!await alive(c)){S.busy[c]=false;msg((why?why+' ':'')+t('x_nolink'));alarm(t('x_nolink'));draw();return}
+  if(!await alive(c)){S.busy[c]=false;prob[c]={x:(why?why+' ':'')+t('x_nolink')};alarm(t('x_nolink'));draw();return}
   const o=1-c,was=active(c),before=S.ch[o]&&S.ch[o].status;S.busy[c]=true;draw();try{let done=false;
   for(let i=0;i<4&&!done;i++){await poll(c);if(S.ch[c]&&S.ch[c].status===0&&i){done=true;break}await req(P.build(P.CMD.STOP),null,1200);await sleep(500);if(await poll(c))done=S.ch[c].status===0}
   await poll(o);const also=before&&!DONE.includes(before)&&S.ch[o]&&S.ch[o].status===0;S.guard[c]=null;
-  if(!done){msg((why?why+' ':'')+t('x_fail'));alarm(t('x_fail'))}
-  else if(why||also)msg((why||t('stopped','AB'[c]))+(also?' '+t('also','AB'[o]):''));if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
+  if(!done){prob[c]={x:(why?why+' ':'')+t('x_fail')};alarm(t('x_fail'))}
+  else{if(why)prob[c]={x:why};if(also)prob[o]={x:t('also','AB'[o])}}if(why)alarm(why)}finally{S.busy[c]=false;draw()}}
 
 /* ---------- motion: a picture drawn over the card. The real buttons are already in place and clickable underneath ---------- */
 const PACE=1.45,RM=matchMedia('(prefers-reduced-motion: reduce)');const still=()=>RM.matches||document.hidden;
@@ -490,13 +536,13 @@ const spr=(t,w=14,z=.6)=>{if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-M
 const rgb=x=>{const m=(x.match(/[\d.]+/g)||[0,0,0,0]).map(Number);return m.length>3&&m[3]===0?null:m.slice(0,3)};
 const btns=o=>[o.go,o.sto,o.dis,o.stop,o.wait];
 function snap(o){const R=o.root.getBoundingClientRect(),X=R.left+o.root.clientLeft,Y=R.top+o.root.clientTop,q=e=>{const b=e.getBoundingClientRect();return [b.left-X,b.top-Y,b.width,b.height]},cs=getComputedStyle(o.bat);
-  return {chip:q(o.bat),pad:cs.padding,al:cs.textAlign,b:btns(o).filter(e=>e.offsetParent).map(e=>{const c=getComputedStyle(e);return {r:q(e),bg:rgb(c.backgroundColor)||[38,45,50],fg:c.color,font:c.font,line:e.className==='fin',txt:e===o.wait?'':e.textContent}})}}
+  return {chip:q(o.bat),pad:cs.padding,al:cs.textAlign,b:btns(o).filter(e=>e.offsetParent).map(e=>{const c=getComputedStyle(e);return {r:q(e),bg:rgb(c.backgroundColor)||[38,45,50],fg:c.color,font:c.font,line:e.className==='fin',txt:e===o.wait?null:[...e.childNodes].map(n=>n.cloneNode(true))}})}}
 function morph(o,A,B){const cur=o.an&&o.an.cur;if(o.an)o.an.end();if(!A.b.length||!B.b.length||!B.b[0].r[2])return;
   const many=A.b.length>1,split=B.b.length>1,src=many?Math.min(o.src||0,A.b.length-1):0,N=Math.max(A.b.length,B.b.length),bl=[],oy=Math.min(...[...A.b,...B.b].map(x=>x.r[1]))-16;
   const L=el('div',{class:'mo','aria-hidden':'true'}),goo=el('div',{class:many!==split?'goo':'pl',style:'top:'+oy+'px'}),ring=el('div',{class:'rg'});L.append(goo);
   for(let i=0;i<N;i++)bl.push({e:el('div'),main:i===src,a:many?A.b[i]:cur?{...A.b[0],r:cur}:A.b[0],b:split?B.b[i]:B.b[0]});
   bl.sort((x,y)=>x.main-y.main).forEach(x=>goo.append(x.e));const M=bl[N-1];L.append(ring);
-  const lab=(q,inn)=>{const e=el('div',{class:'lb'},q.txt||el('i',{class:'sp'}));e.style.color=q.fg;e.style.font=q.font;L.append(e);return {e,q,inn}},ls=[...A.b.map(q=>lab(q,false)),...B.b.map(q=>lab(q,true))];
+  const lab=(q,inn)=>{const e=el('div',{class:'lb ib'},...(q.txt||[el('i',{class:'sp'})]));e.style.color=q.fg;e.style.font=q.font;L.append(e);return {e,q,inn}},ls=[...A.b.map(q=>lab(q,false)),...B.b.map(q=>lab(q,true))];
   const hide=btns(o);let chip=null;if(A.chip[2]&&B.chip[2]&&A.chip.some((v,i)=>Math.abs(v-B.chip[i])>1)){chip=o.bat.cloneNode(true);chip.disabled=false;chip.tabIndex=-1;chip.className='bat cc';chip.style.padding=B.pad;chip.style.textAlign=B.al;L.append(chip);hide.push(o.bat)}
   hide.forEach(e=>e.style.opacity='0');o.root.append(L);
   const put=(e,[x,y,w,h],rr,dy=0)=>{const z=e.style;w=Math.max(0,w);h=Math.max(0,h);z.left=x+'px';z.top=y-dy+'px';z.width=w+'px';z.height=h+'px';z.borderRadius=(rr||h/2)+'px'},RR=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),col=(a,b,k)=>'rgb('+RR(a,b,cl(k)).map(Math.round)+')';
@@ -516,132 +562,148 @@ function morph(o,A,B){const cur=o.an&&o.an.cur;if(o.an)o.an.end();if(!A.b.length
 const keys=(f,n=18)=>Array.from({length:n+1},(_,i)=>f(i/n));
 function zoom(d,e,back){const a=e.getBoundingClientRect(),b=d.getBoundingClientRect();if(!a.width||!b.width)return null;const x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2,T=back?.24:.62;
   return d.animate(keys(i=>{const k=back?1-ez(i):spr(i*T,13,.72);return {transform:'translate('+x*(1-k)+'px,'+y*(1-k)+'px) scale('+mix(a.width/b.width,1,k)+','+mix(a.height/b.height,1,k)+')',opacity:back?cl(k*1.6):cl(.35+k*1.6)}}),{duration:T*1000/PACE,easing:'linear'})}
+/* a tag was read: a green bubble pops on the preset, slides to its end and becomes the History button while the preset makes room */
+function budd(o,show,tag){const h=o.hs;if(o.bd){o.bd();o.bd=null}if(still()){h.hidden=!show;return}
+  if(!show){if(h.hidden)return;const w=h.offsetWidth,a=h.animate([{width:w+'px',opacity:1,transform:'scale(1)'},{width:'0px',opacity:0,transform:'scale(.3)'}],{duration:220,easing:'ease-in',fill:'forwards'}),fin=()=>{o.bd=null;a.cancel();h.hidden=true};a.onfinish=()=>o.bd===fin&&fin();o.bd=fin;return}
+  const a=o.bat.getBoundingClientRect();h.hidden=false;if(!tag){const w=h.offsetWidth,g=h.animate(keys(i=>({width:w*Math.max(0,spr(i*.6,15,.75))+'px',opacity:cl(i*3)})),{duration:600/PACE,easing:'linear'}),fin=()=>{o.bd=null;g.cancel()};g.onfinish=()=>o.bd===fin&&fin();o.bd=fin;return}const b=h.getBoundingClientRect(),R=o.root.getBoundingClientRect(),D=1.25,z=Math.min(54,a.height+4),cx=a.left+a.width/2,cy=a.top+a.height/2;
+  if(!a.width||!b.width)return;const go=.42,kf=keys(i=>{const s=i*D,g=spr(s,17,.5),k=spr(s-go,13,.68),w=mix(z,b.width,k),x=mix(cx,b.left+b.width/2,k),y=mix(cy,b.top+b.height/2,k),hh=mix(z,b.height,k);return {left:x-w/2-R.left-o.root.clientLeft+'px',top:y-hh/2-R.top-o.root.clientTop+'px',width:w+'px',height:hh+'px',transform:'scale('+g+')'}},44);
+  const ov=el('div',{class:'bu','aria-hidden':'true'},ico('M7 9q3 3 0 6M11 6q5 6 0 12M15 3q7 9 0 18')),rs=[0,1,2].map(()=>el('i',{class:'ri',style:'left:'+(cx-R.left-z/2)+'px;top:'+(cy-R.top-z/2)+'px;width:'+z+'px;height:'+z+'px'}));o.root.append(...rs,ov);
+  const T={duration:D*1000/PACE*1.15,easing:'linear'},an=[ov.animate(kf,T),ov.firstChild.animate([{opacity:1,offset:0},{opacity:1,offset:go/D},{opacity:0,offset:go/D+.14},{opacity:0,offset:1}],T),h.animate(keys(i=>({width:b.width*Math.max(0,spr(i*D-go,13,.8))+'px'}),44),T),ov.animate([{opacity:1,offset:0},{opacity:1,offset:.52},{opacity:0,offset:.68},{opacity:0,offset:1}],T),h.animate([{opacity:0,offset:0},{opacity:0,offset:.5},{opacity:1,offset:.52},{opacity:1,offset:1}],T),...rs.map((e,i)=>e.animate([{transform:'scale(.5)',opacity:.9},{transform:'scale(3.4)',opacity:0}],{duration:620,delay:i*110,fill:'both',easing:'ease-out'}))];
+  const fin=()=>{o.bd=null;an.forEach(x=>x.cancel());ov.remove();rs.forEach(e=>e.remove())};an[0].onfinish=()=>o.bd===fin&&fin();o.bd=fin;setTimeout(()=>{if(o.bd===fin)fin()},2200)}
+/* the button changes its meaning: it closes into a bubble and opens again with the new one. Its place in the row does not move */
+function turn(o){const h=o.hs;if(o.bd)o.bd();if(still()||!h.offsetWidth)return;const w=h.offsetWidth,z=h.offsetHeight,T={duration:900/PACE,easing:'linear'},f=i=>i<.38?1-ez(i/.34):spr((i-.38)*.95,15,.66),an=[h.animate(keys(i=>{const x=mix(z,w,f(i)),k=cl(1-Math.abs(i-.36)/.3);return {width:x+'px',marginInlineStart:(w-x)/2+'px',marginInlineEnd:(w-x)/2+'px',backgroundColor:'rgba(62,207,115,'+k*.95+')'}},40),T),...[...h.children].map(e=>e.animate([{opacity:0,offset:0},{opacity:0,offset:.5},{opacity:1,offset:.75},{opacity:1,offset:1}],T))],fin=()=>{if(o.bd===fin)o.bd=null;an.forEach(x=>x.cancel())};an[0].onfinish=fin;o.bd=fin}
 const popIn=e=>{if(!still())e.animate(keys(i=>({transform:'scale('+mix(.7,1,spr(i*.6,16,.5))+')'})),{duration:600/PACE,easing:'linear'})};
 
 /* ---------- history: one record per run, built only from what the charger reports ---------- */
-/* i battery id, u number, m mode (0 charge 1 discharge 2 storage), t start, d seconds, q mAh, v0/v1 first and last cell mV, r cell resistance (0.1 mOhm), T max temp, e end (0 unknown 1 done 2 stopped 3 error), k curve [sec, mA, ...cell mV] */
+/* i tag id, n preset name, m mode (0 charge 1 discharge 2 storage), t start, d seconds, q mAh, v0/v1 first and last cell mV, r cell resistance (0.1 mOhm), T max temp, e end (0 unknown 1 done 2 stopped 3 error), k curve [sec, mA, ...cell mV] */
 const saveCur=()=>{if(!S.demo)store.set('cur',cur)};
 function record(c,r){let k=cur[c];const on=r.status&&!DONE.includes(r.status),sec=r.h>99?0:r.h*3600+r.m*60+r.s,n=r.cells.reduce((a,v,i)=>v>500?i+1:a,0),cells=r.cells.slice(0,n);
   if(k&&on&&sec+5<k.d){endRec(c,0);k=null}
-  if(on&&!k){const g=S.guard[c],p=g&&packs.find(x=>x.id===sel[c]);if(!n)return;lastR[c]=null;
-    k=cur[c]={i:p?p.id:'',u:p?un[c]:0,c,m:[4,5].includes(r.status)?1:[6,7].includes(r.status)?2:0,y:r.type,t:Date.now()-sec*1000,d:0,q:0,v0:cells,v1:cells,r:[],T:0,e:0,k:[],s:5,w:0};saveCur()}
-  if(!k)return;
+  if(on&&!k){const p=bat(c);if(!n)return;lastR[c]=null;
+    k=cur[c]={i:due[c]?'':tg[c],n:p?p.name:'',c,m:[4,5].includes(r.status)?1:[6,7].includes(r.status)?2:0,y:r.type,t:Date.now()-sec*1000,d:0,q:0,v0:cells,v1:cells,r:[],T:0,e:0,k:[],s:5,w:0};saveCur()}
+  if(!k){const l=lastR[c];/* the charger may report resistance only after it has finished */if(l&&!on&&n===l.v1.length&&!l.r.some(x=>x>0)&&r.res.some(x=>x>0&&x<5000)){l.r=r.res.slice(0,n).map(x=>x>0&&x<5000?x:0);if(l.i&&!S.demo)store.set('hist',hist)}return}
   if(r.status){k.d=Math.max(k.d,sec);k.q=Math.max(k.q,Math.abs(r.mah));k.T=Math.max(k.T,r.temp);if(n)k.v1=cells;r.res.forEach((x,i)=>{if(x>0&&x<5000&&i<n)k.r[i]=x});for(let i=0;i<k.r.length;i++)k.r[i]=k.r[i]||0}
   if(on&&n){const l=k.k[k.k.length-1];if(!l||sec-l[0]>=k.s){k.k.push([sec,Math.abs(r.amps),...cells]);if(k.k.length>90){k.k=k.k.filter((x,i)=>!(i%2));k.s*=2}saveCur()}}
   if(DONE.includes(r.status))endRec(c,1);else if(!r.status)endRec(c,r.err?3:Date.now()-k.w>30000?0:2);else k.w=Date.now()}
 function endRec(c,e){const k=cur[c];cur[c]=null;saveCur();if(!k)return;k.e=e;delete k.w;delete k.s;if(e!==1&&k.d<30&&k.q<20)return;
-  while(k.k.length>46)k.k=k.k.filter((x,i)=>!(i%2)||i===k.k.length-1);lastR[c]=k;hist.push(k);const old=hist[hist.length-151];if(old)old.k=[];if(hist.length>4000)hist.shift();if(!S.demo)store.set('hist',hist)}
-const recsOf=(id,u)=>hist.filter(k=>k.i===id&&k.u===u&&k.m===0).sort((a,b)=>a.t-b.t);
+  while(k.k.length>46)k.k=k.k.filter((x,i)=>!(i%2)||i===k.k.length-1);lastR[c]=k;if(k.i)keepRec(k)}
+function keepRec(k){hist.push(k);const old=hist[hist.length-151];if(old)old.k=[];if(hist.length>4000)hist.shift();if(!S.demo)store.set('hist',hist)}
+const recsOf=id=>hist.filter(k=>k.i===id&&k.m===0&&k.t>=((tags[id]||{}).f||0)).sort((a,b)=>a.t-b.t);
 /* a cell is reported only when the rise is steady and the other cells did not rise with it (a cold battery lifts them all) */
 function weakCell(L){L=L.filter(k=>k.r.length&&k.r.every(x=>x>0));if(L.length<6)return null;const n=L[L.length-1].r.length,avg=(a,i)=>a.reduce((s,k)=>s+(k.r[i]||0),0)/a.length,A=L.slice(0,3),B=L.slice(-3);
   const g=Array.from({length:n},(_,i)=>avg(B,i)/avg(A,i)),i=g.indexOf(Math.max(...g)),o=g.filter((_,j)=>j!==i).sort((a,b)=>a-b),mid=o.length?o[o.length>>1]:1;
   return g[i]>1.5&&g[i]/mid>1.3&&B.every(k=>k.r[i]>avg(A,i)*1.35)?{cell:i+1,up:Math.round((g[i]-1)*100),n:L.length}:null}
-function demoHist(){const p=packs.find(x=>x.id===sel[0]);if(!p)return;const R=(i,j)=>Math.round(29+((i*7+j*5)%4)+(i===1&&p.cells>1?38*(j/11)**2:0));
-  hist=Array.from({length:12},(_,j)=>({i:p.id,u:0,c:0,m:0,y:p.type,t:Date.now()-(12-j)*7.3*864e5,d:3300+j*17%400,q:Math.round(p.mah*(.92-j*.009+(j%3)*.012)),v0:Array(p.cells).fill(3780),v1:Array(p.cells).fill(4198),r:Array.from({length:p.cells},(_,i)=>R(i,j)),T:39,e:1,
+function demoHist(){const p=packs.find(x=>x.id===sel[0])||packs[0];if(!p)return;tags.demo={p:p.id};const R=(i,j)=>Math.round(29+((i*7+j*5)%4)+(i===1&&p.cells>1?38*(j/11)**2:0));
+  hist=Array.from({length:12},(_,j)=>({i:'demo',n:p.name,c:0,m:0,y:p.type,t:Date.now()-(12-j)*7.3*864e5,d:3300+j*17%400,q:Math.round(p.mah*(.92-j*.009+(j%3)*.012)),v0:Array(p.cells).fill(3780),v1:Array(p.cells).fill(4198),r:Array.from({length:p.cells},(_,i)=>R(i,j)),T:39,e:1,
    k:Array.from({length:40},(_,x)=>[x*85,x<28?p.ma:Math.round(p.ma*Math.exp(-(x-28)/5)),...Array.from({length:p.cells},(_,i)=>Math.min(4200,Math.round(3790+i*3+410*Math.min(1,x/28)**1.2)))])}))}
 
 /* ---------- drawings: the battery outline, one part per cell ---------- */
-const CC=['#3ecf73','#8fb7d9','#c79bf2','#5fd3c9','#e08fb0','#b9c46a'],GW=336;let gid=0;
+const CC=['#3ecf73','#8fb7d9','#c79bf2','#5fd3c9','#e08fb0','#b9c46a'];let gid=0;
 const valAt=(a,p)=>{const x=p*(a.length-1),i=Math.min(Math.max(0,a.length-2),Math.floor(x));return a.length<2?a[0]:a[i]+(a[i+1]-a[i])*(x-i)};
 /* xs 0..1, vals numbers, p = how much is already drawn */
 function areaG(xs,vals,w,h,p,col,lo,hi,lw=3){const y=v=>h-5-(v-lo)/(hi-lo||1)*(h-14),X=x=>4+x*(w-11),P=vals.map((v,i)=>[X(xs[i]).toFixed(1),y(v).toFixed(1)]),id='g'+gid++;if(!vals.length)return '';
   let e=0;while(e<xs.length-2&&xs[e+1]<p)e++;const f=xs.length<2?0:cl((p-xs[e])/(xs[e+1]-xs[e]||1)),v=xs.length<2?vals[0]:mix(vals[e],vals[e+1],f),x=X(xs.length<2?xs[0]:mix(xs[e],xs[e+1],f));
   return `<defs><linearGradient id="a${id}" x2="0" y2="1"><stop stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><clipPath id="${id}"><rect y="-10" width="${x}" height="${h+20}"/></clipPath></defs><g clip-path="url(#${id})"><polygon points="${P[0][0]},${h} ${P.join(' ')} ${P[P.length-1][0]},${h}" fill="url(#a${id})"/><polyline points="${P.join(' ')}" fill="none" stroke="${col}" stroke-width="${lw}" stroke-linejoin="round"/></g><circle cx="${x}" cy="${y(v)}" r="${lw+1.2}" fill="${col}"/>`}
-const svg=(h,x,k='')=>`<svg class="gr" viewBox="0 0 ${GW} ${h}" ${k}>${x}</svg>`;
-function packG(xs,cells,fmt,p,o={}){const n=cells.length,H=innerHeight>=820?230:innerHeight>=720?178:150,W=GW-15,w=(W-16)/n,all=cells.flat(),mn=Math.min(...all),mx=Math.max(...all),pad=Math.max(o.span||0,mx-mn)*.16,lo=mn-pad,hi=Math.max(mx,mn+(o.span||0))+pad*.4,fs=n>4?16:n>3?20:27;
-  return svg(H,`<rect x="1.5" y="1.5" width="${W}" height="${H-3}" rx="22" fill="none" stroke="#c9d4da" stroke-width="3"/><rect x="${W+5}" y="${H*.37}" width="9" height="${H*.26}" rx="4" fill="#c9d4da"/>`+cells.map((v,i)=>{const x=9.5+i*w,col=o.bad===i?'#ffb938':CC[i],id='p'+gid++,gh=H-18-68;
-   return `<clipPath id="${id}"><rect x="${x+1.5}" y="9" width="${w-3}" height="${H-18}" rx="${n>4?10:14}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="9" width="${w}" height="${H}" fill="${col}1f"/><g transform="translate(${x+1.5},${H-9-gh})">${v.length?areaG(xs,v,w-3,gh,p,col,lo,hi,n>4?2.2:3):''}</g></g><text x="${x+w/2}" y="46" text-anchor="middle" style="font-size:${fs}px;font-weight:700;fill:${o.bad===i?'#ffb938':'var(--tx)'}">${v.length?fmt(valAt(v,p)):'–'}</text><text x="${x+w/2}" y="65" text-anchor="middle">${i+1}</text>`}).join(''),'role="img"')}
 const hm=s=>s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const day=x=>{const d=new Date(x);return d.getDate()+'/'+(d.getMonth()+1)};
 /* ---------- battery screen: live charge and history ---------- */
 let sh=null;const shOn=()=>sh&&$('#dlg').open&&!shut&&$('#dlg').classList.contains('sh');
-const nameOf=(p,u)=>p.name+(u?' #'+u:'');
-function numRow(p,u,pick){const last=n=>{const L=recsOf(p.id,n);return L.length?day(L[L.length-1].t):'–'};return el('div',{class:'nr'},el('span',{class:'ht'},t('num')),el('div',{class:'ns',dir:'ltr'},...Array.from({length:p.n},(_,i)=>el('button',{class:i+1===u?'on':'','aria-pressed':String(i+1===u),onclick(){pick(i+1===u?0:i+1)}},el('b',{},'#'+(i+1)),el('small',{},last(i+1))))))}
-function setBat(c,id,u){sel[c]=id;un[c]=u||0;const k=cur[c];if(k){k.i=id;k.u=un[c];saveCur()}store.set('sel',sel)}
-function openSheet(o){sh={rec:null,t0:performance.now(),...o};big=true;dlg(el('div',{class:'sx'}));big=false;sh.sig='';shDraw()}
+/* man = battery described by hand for one use. It wins over the preset and is never added to the presets */
+let man=store.get('man',[null,null]);const saveMan=()=>{if(!S.demo)store.set('man',man)},bat=c=>man[c]||packs.find(x=>x.id===sel[c]);
+function setSel(c,id){stale[c]=false;man[c]=null;saveMan();sel[c]=id;store.set('sel',sel)}
+function openSheet(o){sh={rec:null,t0:performance.now(),...o};big=true;dlg(el('div',{class:'sx'}));big=false;$('#dlg').classList.toggle('lv',!o.tag);sh.sig='';shDraw()}
 const liveRec=c=>c==null?null:cur[c]||(S.ch[c]&&DONE.includes(S.ch[c].status)?lastR[c]:null);
+/* two uses: {c} = graphs of the charge on that channel; {tag} = trend and list of charges of a tagged battery */
 function shDraw(){if(!shOn())return;const box=$('#dlg .sx');if(!box)return;
-  if(sh.auto&&S.ready&&S.ch[0]&&S.ch[1]&&S.at.every(x=>x>sh.at))pickCh();
-  const c=sh.c,p=packs.find(x=>x.id===sh.id);if(!p)return closeD();const r=c==null?null:S.ch[c],lr=liveRec(c),mine=lr&&(lr.i===p.id&&lr.u===sh.u||!lr.i),run=!!(r&&r.status),fin=run&&DONE.includes(r.status),L=recsOf(p.id,sh.u),busy=c!=null&&S.busy[c];
-  if(!sh.tab)sh.tab=mine&&run?'now':'hist';if(sh.tab==='now'&&!mine&&!sh.rec)sh.tab='hist';
-  const rec=sh.tab==='now'?sh.rec||lr:null,free=c!=null&&!run&&!busy,sig=[sh.tab,c,sh.id,sh.u,run,fin,busy,S.ready,L.length,!!mine,sh.ask,sh.nums,rec&&rec.t,JSON.stringify(p),lang].join('|');
-  if(sig!==sh.sig){if(sh.gk!==sh.tab+(rec&&rec.t)+sh.u){sh.gk=sh.tab+(rec&&rec.t)+sh.u;sh.t0=performance.now()}sh.sig=sig;
-    const w=sh.tab==='hist'?weakCell(L):null,seg=(k,x,f)=>el('button',{class:k?'on':'','aria-pressed':String(!!k),onclick:f},x);sh.bad=w?w.cell-1:-1;
-    const off=!S.ready||S.busy[0]||S.busy[1],go=m=>el('button',{class:m==='charge'?'go':'',disabled:off||c==null,onclick(){setBat(c,p.id,sh.u);startFlow(c,m)}},t(m));
-    box.replaceChildren(...[el('div',{class:'hh'},el('div',{},el('h2',{},el('bdi',{},p.name,sh.u?el('span',{class:'un'},' #'+sh.u):null),p.n>1&&sh.u&&!sh.rec?el('button',{class:'nx','aria-label':t('num'),'aria-expanded':String(!!sh.nums),onclick(){sh.nums=!sh.nums;shDraw()}},'▾'):null),el('small',{},sub(p))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
-     el('div',{class:'sg'},el('div',{},...(run&&!sh.auto?[el('span',{class:'ct'},chn(c))]:[0,1].map(i=>seg(c===i,'AB'[i],()=>{sh.auto=sh.ask=false;useCh(i);shDraw();draw()})))),
-      mine||sh.rec?el('div',{},seg(sh.tab==='now',sh.rec?day(sh.rec.t):t('now'),()=>{sh.tab='now';shDraw()}),seg(sh.tab==='hist',t('hist'),()=>{sh.tab='hist';sh.rec=null;shDraw()})):null),
-     sh.ask?el('p',{class:'hw'},t('which')):null,
-     p.n>1&&!sh.rec&&(!sh.u||sh.nums)?numRow(p,sh.u,u=>{sh.u=u;sh.nums=false;if(c!=null&&(free||mine&&cur[c]))setBat(c,p.id,u);draw();shDraw()}):null,
-     el('div',{class:'hq'}),el('div',{class:'hg'}),
+  const c=sh.c,tag=sh.tag,p=tag?packs.find(x=>x.id===(tags[tag]||{}).p):bat(c),r=tag?null:S.ch[c],lr=tag?null:liveRec(c),L=tag?recsOf(tag):[],rec=sh.rec||lr,w=rec?null:weakCell(L);if(!p||!tag&&!lr)return closeD();
+  const sig=[r&&r.status,c!=null&&tg[c],L.length,rec&&rec.t,JSON.stringify(p),lang].join('|');
+  if(sig!==sh.sig){sh.sig=sig;const k=(rec?rec.t:'all')+'/'+L.length;if(k!==sh.gk){sh.gk=k;sh.t0=performance.now()}
+    const top=box.querySelector('.ls'),keep=top?top.scrollTop:0;
+    box.replaceChildren(...[el('div',{class:'hh'},el('div',{},el('h2',{},el('bdi',{},p.name)),el('small',{},sub(p))),el('button',{class:'hx','aria-label':t('close'),onclick:closeD},'✕')),
+     el('div',{class:'gt'},el('b',{}),sh.rec?el('button',{class:'bk',onclick(){sh.rec=null;shDraw()}},t('back_all')):el('span',{})),
+     el('div',{class:'gg',dir:'ltr'}),
      w?el('p',{class:'hw'},el('b',{},t('weak',w.cell)),' ',t('weak2',w.up,w.n)):null,
-     el('div',{class:'row'},...(busy?[el('div',{class:'wt'},el('i',{class:'sp'}))]:run?[el('button',{class:fin?'fin':'stop',disabled:off,onclick(){closeD();stop(c)}},t(fin?'done':'stop'))]:[go('charge'),go('storage'),go('discharge')])),
-     el('div',{class:'row lo'},el('button',{onclick(){pickPack(c==null?0:c)}},t('chg_bat')),window.Native&&Native.tagWrite?el('button',{disabled:p.n>1&&!sh.u,onclick(){tagDlg(p,sh.u,c)}},t('tag_w')):null)].filter(Boolean))}
-  /* only numbers and drawings change between polls, so a finger on a button is never interrupted */
-  const pr=still()?1:1-Math.pow(1-cl((performance.now()-sh.t0-120)/900),2.2),q=$('.hq',box),g=$('.hg',box),st=a=>q.replaceChildren(...a.map(([v,l])=>el('div',{},el('b',{},iso(v)),el('span',{},l))));
-  if(rec){const k=rec.k.length?rec.k:[[0,0,...rec.v1]],end=Math.max(1,k[k.length-1][0]),xs=k.map(x=>x[0]/end),n=k[k.length-1].length-2,am=k.map(x=>x[1]/1000);
-    const h=sh.rec?t('end'+rec.e):fin?stat(r.status):null;st([[hm(rec.d),h||t('time')],[rec.q+' mAh',t(rec.m===1?'used':'charged')],[sh.rec||fin?rec.T+'°':(Math.abs(r.amps)/1000).toFixed(1)+' A',t(sh.rec||fin?'temp':'current')]]);
-    g.innerHTML=`<div class="ht">${t('g_v')}</div>`+packG(xs,Array.from({length:n},(_,i)=>k.map(x=>x[i+2]||rec.v1[i]||0)),v=>(v/1000).toFixed(n>4?2:3),pr,{span:60})+`<div class="ht">${t('g_a')}</div>`+svg(104,`<g>${areaG(xs,am,GW,84,pr,'#3ecf73',0,Math.max(...am,.1)*1.1)}</g><text x="2" y="101">0:00</text><text x="${GW-2}" y="101" text-anchor="end">${hm(end)}</text>`)}
-  else{const full=L.filter(k=>k.e===1),B=L.slice(-14),R=L.filter(k=>k.r.some(x=>x>0)).slice(-30);
-    st([[String(L.length),t('n_ch')],[L.length?day(L[L.length-1].t):'–',t('last_ch')],[full.length?String(Math.round(full.reduce((a,k)=>a+k.q,0)/full.length)):'–',t('avg')]]);
-    if(!L.length)g.innerHTML=packG([0],Array(p.cells).fill([]),x=>x,1)+`<p class="ht" style="text-align:center">${t('h_none')}</p>`;
-    else{const mx=Math.max(...B.map(k=>k.q),1),bw=Math.min(40,(GW-(B.length-1)*7)/B.length);
-     if(!g.firstChild||sh.gs!==sig||pr<1||!sh.dn){sh.gs=sig;sh.dn=pr>=1;const n=p.cells;
-      g.innerHTML=`<div class="ht">${t('g_res')}</div>`+packG(R.length>1?R.map((_,i)=>i/(R.length-1)):[.5],Array.from({length:n},(_,i)=>{const v=R.map(k=>(k.r[i]||0)/10);return v.length&&v.every(x=>x>0)?v:v.filter(x=>x>0).length?v.map((x,j)=>x||v.slice(0,j).reverse().find(y=>y>0)||v.find(y=>y>0)):[]}),v=>v.toFixed(1),pr,{span:2,bad:sh.bad})+`<div class="ht">${t('g_q')}</div>`+
-      svg(98,B.map((k,i)=>{const hh=76*(k.q/mx)*(pr>=1?1:cl(spr(pr*1.5-i*.05,13,.75))),x=i*(bw+7);return `<g data-i="${i}" class="br"><rect x="${x-3}" y="0" width="${bw+6}" height="98" fill="transparent"/><rect x="${x}" y="${80-hh}" width="${bw}" height="${hh}" rx="5" fill="${i===B.length-1?'#3ecf73':'#3ecf7377'}"/></g>`}).join('')+`<text x="0" y="96">${day(B[0].t)}</text>${B.length>3?`<text x="${B.length*(bw+7)-7}" y="96" text-anchor="end">${day(B[B.length-1].t)}</text>`:''}`);
-      g.onclick=e=>{const b=e.target.closest('.br');if(b){sh.rec=B[+b.dataset.i];sh.tab='now';shDraw()}}}}}
-  if(rec)g.onclick=null;cancelAnimationFrame(sh.af);if(pr<1)sh.af=requestAnimationFrame(shDraw)}
-function useCh(i){const p=packs.find(x=>x.id===sh.id),o=sh.c,run=S.ch[i]&&S.ch[i].status;if(!p)return;if(sh.tagged&&o!=null&&o!==i&&sh.back)setBat(o,...sh.back);sh.c=i;sh.back=null;if(sh.tagged){if(!run){sh.back=[sel[i],un[i]];setBat(i,p.id,sh.u)}}else{sh.id=sel[i]||sh.id;sh.u=sel[i]?un[i]:sh.u}sh.tab='';sh.rec=null}
-/* a tag names the battery, not the channel. Take the free channel with the right cell count; if both fit, the one plugged in just now; otherwise ask */
-function pickCh(){const p=packs.find(x=>x.id===sh.id);sh.auto=false;if(!p)return;const on=[0,1].find(c=>cur[c]&&cur[c].i===sh.id&&cur[c].u===sh.u);if(on!=null)return useCh(on);
-  let f=[0,1].filter(c=>!S.ch[c].status&&live(S.ch[c]).length===p.cells);if(f.length===2){const n=f.filter(c=>Date.now()-plug[c]<60000);if(n.length===1)f=n}
-  if(f.length===1)useCh(f[0]);else sh.ask=true;draw()}
-
+     ...(tag?[el('div',{class:'lh'},el('span',{},t('date')),el('span',{},'mAh'),el('span',{},t('time'))),
+     el('div',{class:'ls'},...(L.length?L.slice().reverse().slice(0,300).map(k=>el('button',{class:'lr'+(sh.rec===k?' on':''),'aria-pressed':String(sh.rec===k),onclick(){sh.rec=sh.rec===k?null:k;shDraw()}},el('span',{},iso(day(k.t))),el('b',{},String(k.q)),el('span',{},iso(hm(k.d)),k.e===1?null:el('small',{},t('end'+k.e))))):[el('p',{class:'ht'},t('h_none'))])),
+     el('div',{class:'row'},el('button',{onclick(){relink(tag)}},t('relink')))]:tg[c]?[el('div',{class:'row'},el('button',{onclick(){openSheet({tag:tg[c]})}},t('hist')))]:[])].filter(Boolean));
+    const n=box.querySelector('.ls');if(n)n.scrollTop=keep}
+  /* only numbers and graphs change between polls, so a finger on a button is never interrupted */
+  const pr=still()?1:1-Math.pow(1-cl((performance.now()-sh.t0-120)/900),2.2),n=rec?Math.max(1,(rec.k[0]||rec.v1).length-(rec.k.length?2:0)):p.cells,W=Math.max(90,box.clientWidth-24-66-62-30),H=innerHeight<720?28:n>4?36:46,f=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–',g=$('.gg',box);
+  const row=(a,xs,v,lo,hi,col,b,d,bad)=>`<span class="gn">${a}</span><svg class="gr" width="${W}" height="${H}" aria-hidden="true">${areaG(xs,v,W,H,pr,col,lo,hi,2.4)}</svg><b${bad?' class="bd"':''}>${b}</b><span class="gd${bad?' bd':''}">${d}</span>`;let x='';
+  if(rec){const k=rec.k.length?rec.k:[[0,0,...rec.v1]],end=Math.max(1,k[k.length-1][0]),xs=k.map(q=>q[0]/end),V=Array.from({length:n},(_,i)=>k.map(q=>q[i+2]||rec.v1[i]||0)),all=V.flat(),hi=Math.max(...all),lo=Math.min(...all,hi-60),pad=(hi-lo)*.12,am=k.map(q=>q[1]/1000);
+    $('.gt b',box).textContent=sh.rec?day(rec.t)+' · '+t('end'+rec.e):stat(r.status)+' · '+iso(hm(rec.d))+' · '+iso(rec.q+' mAh');
+    x=`<i>#</i><i></i><i>V</i><i>mΩ</i>`+V.map((v,i)=>row(i+1,xs,v,lo-pad,hi,CC[i],f((sh.rec?rec.v1[i]:valAt(v,pr))/1000,3),rec.r[i]?f(rec.r[i]/10,1):'–')).join('')+row('A',xs,am,0,Math.max(...am,.1)*1.05,'#a9b5bc',f(sh.rec?Math.max(...am):Math.abs(r.amps)/1000,1),rec.T+'°')}
+  else{const R=L.filter(k=>k.r.some(q=>q>0)).slice(-30),xs=R.length>1?R.map((_,i)=>i/(R.length-1)):[.5],V=Array.from({length:n},(_,i)=>{const v=R.map(k=>(k.r[i]||0)/10);return v.some(q=>q>0)?v.map((q,j)=>q||v.slice(0,j).reverse().find(y=>y>0)||v.find(y=>y>0)):[]}),all=V.flat(),lo=all.length?Math.min(...all):0,hi=Math.max(lo+2,...all),pad=(hi-lo)*.15;
+    $('.gt b',box).textContent=t('g_res');
+    x=`<i>#</i><i></i><i>${t('now')}</i><i>${t('change')}</i>`+V.map((v,i)=>{const e=valAt(v,pr),bad=w&&w.cell===i+1,d=bad?w.up:v.length>1?Math.round((e/v[0]-1)*100):NaN;return row(i+1,xs,v,lo-pad,hi,bad?'#ffb938':CC[i],v.length?f(e,1):'–',Number.isFinite(d)?(d>0?'+':'')+d+'%':'–',bad)}).join('')}
+  if(g.innerHTML!==x)g.innerHTML=x;
+  cancelAnimationFrame(sh.af);if(pr<1)sh.af=requestAnimationFrame(shDraw)}
 /* ---------- battery tags ---------- */
-const okPack=q=>q&&typeof q.id==='string'&&/^[\w-]{1,24}$/.test(q.id)&&typeof q.name==='string'&&q.name.length<=30&&CH[q.type]&&[1,2,3,4,5,6].includes(q.cells)&&q.mah>=50&&q.mah<=50000&&q.ma>=100&&q.ma<=16000&&q.ma<=q.mah*2&&q.da>=100&&q.da<=3000&&q.n>=1&&q.n<=99&&[q.type,q.mah,q.ma,q.da,q.n].every(Number.isInteger);
-let lastTag='',lastAt=0;
-function nfcIn(){const x=window.Native&&Native.tagged?Native.tagged():'';if(!x)return;if(x===lastTag&&Date.now()-lastAt<4000){lastAt=Date.now();return}lastTag=x;lastAt=Date.now();
-  let a;try{a=JSON.parse(x)}catch(e){}if(!Array.isArray(a)||a[0]!==1)return msg(t('tag_bad'));const [,id,u,name,type,cells,mah,ma,da]=a,q={id,type,cells,mah,ma,da,n:Math.max(1,u),name};if(!Number.isInteger(u)||u<0||!okPack(q))return msg(t('tag_bad'));
-  let p=packs.find(y=>y.id===id);if(!p){packs.push(p=q);store.set('packs',packs)}else if(u>(p.n||1)){p.n=u;store.set('packs',packs)}
-  msg('');const ad=store.get('addr','');if(!S.conn&&!S.want&&ad&&window.Native&&stk[0]!=='connecting'){status('connecting');Native.connect(ad)}
-  const go=()=>openSheet({id,u,c:null,auto:true,tagged:true,at:Date.now()-(S.ready?3000:0)});if(still())return go();
-  const b=el('div',{class:'nfb'},...[0,1,2].map(i=>el('i',{style:'animation-delay:'+i*.1+'s'})),ico('M7 9q3 3 0 6M11 6q5 6 0 12M15 3q7 9 0 18'));($('#dlg').open?$('#dlg'):document.body).append(b);setTimeout(()=>{const old=$('#dlg').open;origin=old?null:b;go();origin=null;b.remove()},430)}
-const tagText=(p,u)=>JSON.stringify([1,p.id,u,p.name,p.type,p.cells,p.mah,p.ma,p.da||1000]);
+const okPack=q=>q&&typeof q.id==='string'&&/^[\w-]{1,24}$/.test(q.id)&&typeof q.name==='string'&&q.name.length<=30&&CH[q.type]&&[1,2,3,4,5,6].includes(q.cells)&&q.mah>=50&&q.mah<=50000&&q.ma>=100&&q.ma<=16000&&q.ma<=q.mah*2&&q.da>=100&&q.da<=3000&&[q.type,q.mah,q.ma,q.da].every(Number.isInteger);
+let lastTid='',lastAt=0;
+function nfcIn(){const x=window.Native&&Native.tagged?Native.tagged():'';if(!x)return;let z;try{z=JSON.parse(x)[1]}catch(e){}if(z&&z===lastTid&&Date.now()-lastAt<2500){lastAt=Math.max(lastAt,Date.now());return}lastTid=z;lastAt=Date.now();
+  let a;try{a=JSON.parse(x)}catch(e){}if(!Array.isArray(a)||a[0]!==1&&a[0]!==2)return msg(t('tag_bad'));
+  /* 1 = tags of version 0.8 */const [tid,id,name,type,cells,mah,ma,da]=a[0]===2?a.slice(1):[a[1]+'-'+a[2],a[1],...a.slice(3)],q={id,type,cells,mah,ma,da,name};if(!okId(tid)||!okPack(q))return msg(t('tag_bad'));
+  const T=tags[tid];if(!T||!packs.some(y=>y.id===T.p)){if(!packs.some(y=>y.id===id)){packs.push(q);store.set('packs',packs)}tags[tid]={...T,p:id};saveTags()}
+  tagGo(tid)}
+function tagGo(tid){msg('');const ad=store.get('addr','');if(!S.conn&&!S.want&&ad&&window.Native&&stk[0]!=='connecting'){status('connecting');Native.connect(ad)}gotTag(tid)}
+const okId=x=>typeof x==='string'&&/^[\w-]{1,24}$/.test(x)&&!(x in {}),saveTags=()=>{if(!S.demo)store.set('tags',tags)};
+/* a tag names the battery, not the channel, so every reading asks where it goes. Only a charge already saved under this tag needs no question */
+/* go = choosing the channel also starts the charge, so wait for the charger's data before the channel can be chosen */
+function portInfo(c,p,go){const r=S.ch[c],n=r?live(r).length:0,on=!!(r&&r.status),l=liveRec(c);const w=!r&&(S.want||S.conn||stk[0]==='connecting');return {bad:!!n&&n!==p.cells,x:!r?(w?t('connecting'):'—'):!n?t('nobat'):iso(n+'S · '+(live(r).reduce((a,b)=>a+b,0)/1000).toFixed(2)+' V')+(on?' · '+stat(r.status):''),off:S.busy[c]||go&&(w||S.busy[1-c])||on&&!(DONE.includes(r.status)&&!l)&&(n!==p.cells||!!(l&&l.i))}}
+let port=null;
+function gotTag(tid){const p=packs.find(x=>x.id===tags[tid].p);if(!p)return;const on=[0,1].find(c=>{const l=S.ch[c]&&S.ch[c].status&&liveRec(c);return l&&l.i===tid});if(on!=null){closeD();port=null;return place(tid,on)}
+  port={tid,p,go:true,b:[0,1].map(c=>el('button',{class:'qa'+(tg[c]===tid?' on':''),onclick(){const go=port&&port.go;port=null;closeD();place(tid,c);if(go)tagStart(c)}},'CH'+'AB'[c],el('small')))};
+  const nt=el('p',{class:'tgn'}),nb=el('button',{onclick(){port.go=!port.go;say()}}),say=()=>{nt.textContent=port.go?t('tag_go',iso((p.ma/1000).toFixed(1)+' A')):t('tag_only');nb.textContent=t(port.go?'no_chg':'with_chg');ports()};
+  dlg(el('h2',{id:'port'},el('bdi',{},p.name)),el('p',{style:'margin-bottom:12px'},t('which')),el('div',{class:'row',dir:'ltr'},...port.b),nt,el('div',{class:'row'},nb,el('button',{onclick:closeD},t('cancel'))));say()}
+/* the user has just said which channel the battery is on: that is the go-ahead. Everything that asks for a closer look still asks */
+async function tagStart(c){const p=bat(c);let r=S.ch[c];if(!p||!r||S.busy[0]||S.busy[1])return;if(DONE.includes(r.status)&&!lastR[c]){/* the finished battery is gone: free the channel for this one */await stop(c);r=S.ch[c];if(!r||bat(c)!==p)return}if(r.status||S.busy[1-c])return;const e=check(r,p,'charge'),v=live(r);
+  if(e){problem(c,{m:'charge'});try{navigator.vibrate&&navigator.vibrate([90,70,90])}catch(x){}return}
+  cards[c].src=0;if(p.type===0||Math.max(...v)-Math.min(...v)>100)return startFlow(c,'charge');prob[c]=null;msg('');doStart(c,p,'charge')}
+function ports(){if(!port||!$('#port'))return;port.b.forEach((b,c)=>{const i=portInfo(c,port.p,port.go);b.lastChild.textContent=i.x;b.classList.toggle('no',i.bad);b.disabled=i.off})}
+function place(tid,c){const k=cur[c],l=lastR[c],r=S.ch[c],p=packs.find(x=>x.id===tags[tid].p);if(tg[1-c]===tid)tg[1-c]='';tg[c]=tid;due[c]=!(r&&p&&live(r).length===p.cells);setSel(c,tags[tid].p);if(k&&!k.i){k.i=tid;saveCur()}else if(!k&&l&&!l.i&&r&&r.status){l.i=tid;keepRec(l)}
+  const o=cards[c];if(o.bd)o.bd();o.hs.hidden=true;o.tap=true;draw()}
+
+/* ---- a new tag: choose the preset, then hold the tag once more to write it ---- */
 let tagTo=null;
-function tagDlg(p,u,c){const s=Native.nfc();if(s==='on'){tagTo={p,u,c};Native.tagWrite(tagText(p,u))}
-  dlg(el('h2',{},t('tag_w')),el('p',{class:'tn'},nameOf(p,u)),el('p',{id:'tagm',role:'status'},t(s==='on'?'tag_hold':'tag_'+s)),s==='on'?el('p',{class:'note'},t('tag_over')):null,el('div',{class:'row'},el('button',{onclick(){Native.tagWrite('');tagTo=null;openSheet({id:p.id,u,c})}},t('close'))))}
-function nfcDone(x){const m=$('#tagm');if(!m)return;m.textContent=t('tag_'+x);m.className=x==='ok'?'okk':'warn';if(x==='ok'){lastTag=tagText(tagTo.p,tagTo.u);lastAt=Date.now()+3000;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}popIn(m)}}
+function presets(f){return packs.map(p=>el('div',{class:'li'},el('button',{onclick(){f(p)}},p.name,el('small',{},sub(p)))))}
+function newTag(other){if($('#dlg').open&&!$('#ntag'))return;if(!packs.length)return editPack(null,0);dlg(el('h2',{id:'ntag'},t('new_tag')),el('p',{style:'margin-bottom:12px'},t('new_tag_q')),other?el('p',{class:'warn'},t('tag_over')):null,...presets(tagDlg),el('div',{class:'row'},el('button',{onclick:closeD},t('cancel'))))}
+function tagDlg(p){const tid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);tagTo={tid,p};Native.tagWrite(JSON.stringify([2,tid,p.id,p.name,p.type,p.cells,p.mah,p.ma,p.da||1000]));
+  dlg(el('h2',{},t('new_tag')),el('p',{class:'tn'},p.name),el('p',{id:'tagm',role:'status'},t('tag_hold')),el('div',{class:'row'},el('button',{onclick:closeD},t('cancel'))))}
+function nfcDone(x){const m=$('#tagm');if(!m||!tagTo)return;m.textContent=t('tag_'+x);m.className=x==='ok'?'okk':'warn';popIn(m);if(x!=='ok')return;const {tid,p}=tagTo;tagTo=null;tags[tid]={p:p.id};saveTags();lastTid=tid;lastAt=Date.now()+4000;$('#dlg .row button').textContent=t('close');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}later(()=>{if($('#tagm')===m)gotTag(tid)},1800)}
+/* the tag was moved to another battery: same tag, history from zero. Nothing has to be written again */
+function relink(tid){dlg(el('h2',{},t('relink')),el('p',{style:'margin-bottom:12px'},t('relink_t')),...presets(p=>{const c=tg.indexOf(tid),k=c>=0&&cur[c];tags[tid]={p:p.id,f:k?k.t:Date.now()};saveTags();if(c>=0)setSel(c,p.id);closeD();draw()}),el('div',{class:'row'},el('button',{onclick(){openSheet({tag:tid})}},t('cancel'))))}
 
 /* ---------- backup ---------- */
 function outFile(name,type,text){if(window.Native)return Native.save(name,type,text);const a=el('a',{download:name,href:URL.createObjectURL(new Blob([text],{type}))});a.click()}
-const okRec=k=>k&&typeof k.i==='string'&&[k.u,k.c,k.m,k.t,k.d,k.q,k.e,k.T].every(Number.isFinite)&&[k.v0,k.v1,k.r].every(a=>Array.isArray(a)&&a.length<=6&&a.every(Number.isFinite))&&Array.isArray(k.k)&&k.k.length<=100&&k.k.every(a=>Array.isArray(a)&&a.length>=2&&a.length<=8&&a.every(Number.isFinite));
+const okRec=k=>k&&typeof k.i==='string'&&[k.c,k.m,k.t,k.d,k.q,k.e,k.T].every(Number.isFinite)&&[k.v0,k.v1,k.r].every(a=>Array.isArray(a)&&a.length<=6&&a.every(Number.isFinite))&&Array.isArray(k.k)&&k.k.length<=100&&k.k.every(a=>Array.isArray(a)&&a.length>=2&&a.length<=8&&a.every(Number.isFinite));
 function restore(x){let d;try{d=JSON.parse(x)}catch(e){}if(!d||d.app!=='ChargeDeck'||!Array.isArray(d.packs)||!Array.isArray(d.hist))return t('b_bad');let a=0,b=0;
-  for(const p of d.packs){const q={id:p.id,name:p.name,type:p.type,cells:p.cells,mah:p.mah,ma:p.ma,da:p.da||1000,n:p.n||1};if(okPack(q)&&!packs.some(y=>y.id===q.id)){packs.push(q);a++}}
-  const key=k=>k.t+'/'+k.c,h=new Set(hist.map(key));for(const k of d.hist)if(okRec(k)&&!h.has(key(k))){h.add(key(k));hist.push(k);b++}hist.sort((x,y)=>x.t-y.t);store.set('packs',packs);if(!S.demo)store.set('hist',hist);draw();return t('b_ok',a,b)}
-function csv(){const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',two=x=>String(x).padStart(2,'0');return '\ufeff'+[['Date','Battery','Number','Mode','Channel','Minutes','mAh','Max temp C','End','Start V (cells)','End V (cells)','Resistance mOhm (cells)'],...hist.map(k=>{const d=new Date(k.t),p=packs.find(x=>x.id===k.i),v=a=>a.map(x=>(x/1000).toFixed(3)).join(' / ');
-  return [d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes()),p?p.name:k.i||'?',k.u||'',['charge','discharge','storage'][k.m],'AB'[k.c],(k.d/60).toFixed(1),k.q,k.T,['incomplete','completed','stopped','error'][k.e],v(k.v0),v(k.v1),k.r.map(x=>(x/10).toFixed(1)).join(' / ')]})].map(a=>a.map(q).join(',')).join('\r\n')}
-function backupDlg(){const d=new Date().toISOString().slice(0,10);dlg(el('h2',{},t('backup')),el('p',{style:'margin-bottom:12px'},t('b_text')),el('p',{id:'bkm',role:'status'}),...[['b_save',()=>outFile('ChargeDeck-'+d+'.json','application/json',JSON.stringify({app:'ChargeDeck',v:1,packs,hist}))],['b_load',()=>{if(window.Native)return Native.load();const i=el('input',{type:'file',onchange(){this.files[0].text().then(x=>$('#bkm').textContent=restore(x))}});i.click()}],['b_xls',()=>outFile('ChargeDeck-'+d+'.csv','text/csv',csv())]].map(([k,f])=>el('div',{class:'li'},el('button',{onclick:f},t(k)))),el('div',{class:'row'},el('button',{onclick:closeD},t('close'))))}
+  for(const p of d.packs){const q={id:p.id,name:p.name,type:p.type,cells:p.cells,mah:p.mah,ma:p.ma,da:p.da||1000};if(okPack(q)&&!packs.some(y=>y.id===q.id)){packs.push(q);a++}}
+  const key=k=>k.t+'/'+k.c,h=new Set(hist.map(key));for(const k of d.hist)if(okRec(k)&&!h.has(key(k))){h.add(key(k));hist.push(k);b++}hist.sort((x,y)=>x.t-y.t);for(const [k,v] of Object.entries(d.tags||{}))if(okId(k)&&!tags[k]&&v&&okId(v.p))tags[k]={p:v.p,f:Number.isFinite(v.f)?v.f:0};saveTags();store.set('packs',packs);if(!S.demo)store.set('hist',hist);draw();return t('b_ok',a,b)}
+function csv(){const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',two=x=>String(x).padStart(2,'0');return '\ufeff'+[['Date','Battery','Tag','Mode','Channel','Minutes','mAh','Max temp C','End','Start V (cells)','End V (cells)','Resistance mOhm (cells)'],...hist.map(k=>{const d=new Date(k.t),p=packs.find(x=>x.id===(tags[k.i]||{}).p),v=a=>a.map(x=>(x/1000).toFixed(3)).join(' / ');
+  return [d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes()),k.n||(p?p.name:'?'),k.i,['charge','discharge','storage'][k.m],'AB'[k.c],(k.d/60).toFixed(1),k.q,k.T,['incomplete','completed','stopped','error'][k.e],v(k.v0),v(k.v1),k.r.map(x=>(x/10).toFixed(1)).join(' / ')]})].map(a=>a.map(q).join(',')).join('\r\n')}
+function backupDlg(){const d=new Date().toISOString().slice(0,10);dlg(el('h2',{},t('backup')),el('p',{style:'margin-bottom:12px'},t('b_text')),el('p',{id:'bkm',role:'status'}),...[['b_save',()=>outFile('ChargeDeck-'+d+'.json','application/json',JSON.stringify({app:'ChargeDeck',v:2,packs,tags,hist}))],['b_load',()=>{if(window.Native)return Native.load();const i=el('input',{type:'file',onchange(){this.files[0].text().then(x=>$('#bkm').textContent=restore(x))}});i.click()}],['b_xls',()=>outFile('ChargeDeck-'+d+'.csv','text/csv',csv())]].map(([k,f])=>el('div',{class:'li'},el('button',{onclick:f},t(k)))),el('div',{class:'row'},el('button',{onclick:closeD},t('close'))))}
 function fileIn(e){const m=$('#bkm'),x=e.r==='loaded'?restore(e.d):t(e.r==='saved'?'b_saved':'b_bad');if(m){m.textContent=x;popIn(m)}else msg(x)}
 
 /* ---------- packs ---------- */
 let big=false;
 let origin=null,shut=null;
-function dlg(...k){const d=$('#dlg'),was=d.open&&!shut;if(shut){shut.cancel();shut=null}d.inert=false;d.classList.remove('bye');d.classList.toggle('sh',big);if(tagTo&&!k.some(x=>x&&x.id==='tagm')){Native.tagWrite('');tagTo=null}d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0;
+function dlg(...k){const d=$('#dlg'),was=d.open&&!shut;if(shut){shut.cancel();shut=null}d.inert=false;d.classList.remove('bye');d.classList.toggle('sh',big);if(tagTo&&!k.some(x=>x&&x.id==='tagm')){Native.tagWrite('');tagTo=null}d.replaceChildren(...k.filter(Boolean));if(!d.open)d.showModal();d.tabIndex=-1;d.focus();/* no button may look preselected */d.scrollTop=0;
   if(was)return;d.from=origin;origin=null;if(still())return;if(!d.from||!zoom(d,d.from))d.animate(keys(i=>({transform:'scale('+mix(.86,1,spr(i*.55,15,.68))+')',opacity:cl(i*3)})),{duration:550/PACE,easing:'linear'})}
 function closeD(){const d=$('#dlg');if(!d.open||shut)return;if(tagTo){Native.tagWrite('');tagTo=null}const f=d.from&&d.from.offsetParent?d.from:null;d.from=null;if(still())return d.close();
   /* inert first: a second tap on Start while the window shrinks must not send a second command */
   d.inert=true;d.classList.add('bye');const a=f&&zoom(d,f,true)||d.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.93)',opacity:0}],{duration:160,easing:'ease-in'});shut=a;const fin=()=>{if(shut!==a)return;shut=null;d.inert=false;d.classList.remove('bye');d.close()};a.onfinish=fin;setTimeout(fin,400)}
-const sub=p=>iso(TN[p.type]+' · '+p.cells+'S · '+p.mah+'mAh · '+(p.ma/1000).toFixed(1)+'A');
-function pickPack(c){if(!packs.length)return editPack(null,c);dlg(el('h2',{},t('bat_for','AB'[c])),...packs.map(p=>el('div',{class:'li'},el('button',{onclick(){setBat(c,p.id,0);closeD();draw()}},p.name+((p.n||1)>1?' ×'+p.n:''),el('small',{},sub(p))),el('button',{onclick(){editPack(p,c)}},t('edit')))),el('div',{class:'row'},el('button',{class:'go',onclick(){editPack(null,c)}},t('bat_new')),el('button',{onclick:backupDlg},t('backup')),el('button',{onclick:closeD},t('close'))))}
+const sub=p=>iso(TN[p.type]+' '+p.cells+'S · '+(p.ma/1000).toFixed(1)+'A');
+function pickPack(c){if(!packs.length)return editPack(null,c);const n=S.ch[c]?live(S.ch[c]).length:0,L=n?packs.filter(p=>p.cells===n):packs;dlg(el('h2',{},t('bat_for','AB'[c])+(n?' · '+iso(n+'S'):'')),L.length?null:el('p',{style:'margin-bottom:14px;color:var(--dim)'},t('no_fit',iso(n+'S'))),...L.map(p=>el('div',{class:'li'},el('button',{class:!man[c]&&sel[c]===p.id?'on':'',onclick(){setSel(c,p.id);tg[c]='';due[c]=false;closeD();draw()}},p.name,el('small',{},sub(p))),el('button',{'aria-label':t('edit')+': '+p.name,onclick(){editPack(p,c)}},t('edit')))),el('div',{class:'row'},el('button',{class:'go',onclick(){editPack(null,c)}},t('bat_new')),el('button',{onclick:closeD},t('close'))))}
 function editPack(p,c){const n=!p;const seen=S.ch[c]?live(S.ch[c]).length:0;p=p||{type:1,cells:seen||6,mah:5000,ma:5000,da:1000,name:''};
-  const name=el('input',{value:p.name,maxLength:30}),type=el('select',{},...[1,0,2,3].map(i=>el('option',{value:i,selected:i===p.type},TN[i]))),cells=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,selected:i===p.cells},i+'S'))),mah=el('input',{type:'number',inputMode:'numeric',value:p.mah}),amp=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:p.ma/1000}),dam=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:(p.da||1000)/1000}),qt=el('input',{type:'number',inputMode:'numeric',value:p.n||1}),er=el('p',{class:'warn'});
-  dlg(el('h2',{},n?t('bat_new'):t('bat_edit')),el('label',{},t('name'),name),el('label',{},t('type'),type),el('label',{},t('cells'),cells),el('label',{},t('cap'),mah),el('label',{},t('amps'),amp),el('label',{},t('damps'),dam),el('label',{},t('qty'),qt),er,
-   el('div',{class:'row'},el('button',{class:'go',onclick(){const q={id:p.id||Date.now().toString(36),type:+type.value,cells:+cells.value,mah:Math.round(+mah.value),ma:Math.round(+amp.value*10)*100,da:Math.round(+dam.value*10)*100,n:Math.round(+qt.value)};q.name=name.value.trim()||TN[q.type]+' '+q.cells+'S '+q.mah;
-     if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');if(!(q.n>=1&&q.n<=99))return er.textContent=t('e_qty');
-     const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;store.set('packs',packs);setBat(c,q.id,sel[c]===q.id&&un[c]<=q.n?un[c]:0);closeD();draw()}},t('save')),
-    n?null:el('button',{onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
-$('#blog').onclick=()=>dlg(el('h2',{},t('log')),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist()}},t('demo_go'))),el('pre',{},logs.slice(-150).join('\n')||t('empty')),
-  el('div',{class:'row'},el('button',{onclick(){const x=logs.join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
+  const name=el('input',{value:p.name,maxLength:30}),type=el('select',{},...[1,0,2,3].map(i=>el('option',{value:i,selected:i===p.type},TN[i]))),cells=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,selected:i===p.cells},i+'S'))),mah=el('input',{type:'number',inputMode:'numeric',value:p.mah}),amp=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:p.ma/1000}),dam=el('input',{type:'number',inputMode:'decimal',step:'0.1',value:(p.da||1000)/1000}),er=el('p',{class:'warn'});
+  dlg(el('h2',{},n?t('bat_new'):t('bat_edit')),el('label',{},t('name'),name),el('label',{},t('type'),type),el('label',{},t('cells'),cells),el('label',{},t('cap'),mah),el('label',{},t('amps'),amp),el('label',{},t('damps'),dam),er,
+   el('div',{class:'row'},el('button',{class:'go',onclick(){const q={id:p.id||Date.now().toString(36),type:+type.value,cells:+cells.value,mah:Math.round(+mah.value),ma:Math.round(+amp.value*10)*100,da:Math.round(+dam.value*10)*100};q.name=name.value.trim()||TN[q.type]+' '+q.cells+'S '+q.mah;
+     if(!(q.mah>=50&&q.mah<=50000))return er.textContent=t('e_cap');if(!(q.ma>=100&&q.ma<=16000))return er.textContent=t('e_amp');if(q.ma>q.mah*2)return er.textContent=t('e_2c');if(!(q.da>=100&&q.da<=3000))return er.textContent=t('e_damp');
+     const i=packs.findIndex(x=>x.id===q.id);i<0?packs.push(q):packs[i]=q;store.set('packs',packs);if(n){setSel(c,q.id);tg[c]='';due[c]=false}closeD();draw()}},t('save')),
+    n?null:el('button',{class:'dl',onclick(){packs=packs.filter(x=>x.id!==p.id);store.set('packs',packs);closeD();draw()}},t('del')),el('button',{onclick:closeD},t('cancel'))))}
+$('#blog').onclick=()=>dlg(el('h2',{},'ChargeDeck 0.8.1'),S.conn||S.want?null:el('p',{style:'margin-bottom:12px'},el('button',{onclick(){closeD();demo();demoHist();/* show what a tag does */later(()=>{if(S.demo&&tags.demo&&!$('#dlg').open)gotTag('demo')},2200)}},t('demo_go'))),el('pre',{},logs.slice(-150).join('\n')||t('empty')),
+  el('div',{class:'row'},el('button',{onclick:backupDlg},t('backup')),el('button',{onclick(){const x=logs.join('\n');if(window.Native)Native.share(x);else navigator.clipboard.writeText(x).then(()=>this.textContent=t('copied'))}},t(window.Native?'share':'copy')),el('button',{onclick:closeD},t('close'))));
 function setLang(k){li=LANGS.findIndex(x=>x[0]===k);if(li<0)li=0;lang=LANGS[li][0];document.documentElement.lang=lang;document.documentElement.dir=/he|ar/.test(lang)?'rtl':'ltr';$('#blang').textContent=LANGS[li][2];$('#blang').setAttribute('aria-label',t('language'));$('#bview').setAttribute('aria-label',t('view'));$('#msg button').textContent=t('close');status(...stk)}
 $('#blang').onclick=()=>{origin=$('#blang');dlg(el('h2',{},t('language')),...LANGS.map(x=>el('div',{class:'li'},el('button',{lang:x[0],class:x[0]===lang?'on':'',onclick(){store.set('lang',x[0]);closeD();msg('');setLang(x[0]);svc=null;draw();keep()}},x[1]))))};
 $('#bcon').onclick=()=>{if(S.conn||S.want){disconnect()}else{msg('');tr.pick()}};
@@ -656,36 +718,58 @@ function devView(x){const big=(p,v,u)=>el('div',{class:'dn'},ico(p),el('b',{},v)
   el('div',{class:'d3'},el('span',{},x.type),el('span',{dir:'auto',class:x.err?'er':''},x.state)),el('div',{class:'db'},el('i',{style:'width:'+x.pct+'%'})),
   el('div',{class:'d4'},x.empty?el('div',{class:'de',dir:'auto'},x.empty):el('div',{class:'dc'},...x.d.map(k=>el('div',{class:'k'+k.c},el('span',{class:'dq'},k.n),el('b',{class:'cv'},k.v),el('span',{class:'om'},k.r+' mΩ')))),
    el('div',{class:'ds'},el('span',{},x.v+' V / '+x.w+' W'),el('span',{},x.t+'°C'),el('span',{},'Δ '+x.sp+' mV')))]}
-function cellView(d,w){const om=x=>el('span',{class:'om'},el('b',{},x.r),' mΩ'),bar=x=>el('div',{class:'ln'},el('i',{style:'width:'+x.w+'%'}));
-  if(!d.length)return [];
-  if(w===0)return [el('div',{class:'g',style:'--n:'+(d.length>4?3:2)},...d.map(x=>el('div',{class:'k cell'+x.c},el('div',{class:'bt'},el('i',{style:'width:calc('+x.w+'% - 2px)'}),el('b',{},x.p)),el('div',{},el('div',{class:'cv'},x.v),om(x)))))];
-  if(w===1){return [el('div',{class:'g',style:'--n:'+(d.length>4?3:2)},...d.map(x=>el('div',{class:'k'+x.c},el('div',{class:'cv'},x.v),bar(x),el('div',{class:'ks'},el('span',{},x.p),om(x)))))]}
-  if(w===2)return [el('div',{class:'pk'},...d.map(x=>el('div',{class:'k'+x.c},el('i',{style:'height:'+x.w+'%'}),el('b',{class:'cv'},x.v),el('span',{},x.p)))),el('div',{class:'oh'},...d.map(om))];
-  return d.map(x=>el('div',{class:'k rw'+x.c},el('span',{class:'no'},x.n),bar(x),el('b',{class:'cv'},x.v),el('span',{class:'pc'},x.p),om(x)))}
+/* om = show resistance instead of voltage: same places, blue, with its unit, so 3.9 V and 3.9 mOhm cannot be mixed up */
+function cellView(d,w,om){if(!d.length)return [];const R=d.map(x=>+x.r||0),mx=Math.max(...R,1)*1.15,so=R.filter(x=>x).sort((a,b)=>a-b),md=so[so.length>>1]||0,
+   val=x=>om?el('div',{class:'cv'},x.r,el('small',{},' mΩ')):el('div',{class:'cv'},x.v),W=x=>om?(+x.r||0)/mx*100:x.w,C=x=>om?(md&&+x.r>md*1.5?' low':''):x.c,bar=x=>el('div',{class:'ln'},el('i',{style:'width:'+W(x)+'%'}));let k;
+  if(w===0)k=[el('div',{class:'g',style:'--n:'+(d.length>4?3:2)},...d.map(x=>el('div',{class:'k cell'+C(x)},om?el('span',{class:'cn'},x.n):el('div',{class:'bt'},el('i',{style:'width:calc('+x.w+'% - 2px)'})),val(x))))];
+  else if(w===1)k=[el('div',{class:'g',style:'--n:'+(d.length>4?3:2)},...d.map(x=>el('div',{class:'k'+C(x)},val(x),bar(x))))];
+  else if(w===2)k=[el('div',{class:'pk'},...d.map(x=>el('div',{class:'k'+C(x)},el('i',{style:'height:'+W(x)*(om?.8:1)+'%'}),om?el('b',{class:'cv'},x.r,el('small',{},'mΩ')):el('b',{class:'cv'},x.v))))];
+  else return d.map(x=>el('div',{class:'k rw'+x.c},el('span',{class:'no'},x.n),bar(x),val(x),el('span',{class:'om'+(md&&+x.r>md*1.5?' hi':'')},x.r,+x.r?el('small',{},' mΩ'):'')));/* the table has room for both, so there is nothing to turn over */
+  if(om&&!md)k=[el('div',{class:'empty'},t('om_wait'))];
+  return [...k,el('div',{class:'dots'},el('i',{class:om?'':'on'}),el('i',{class:om?'on':''}))]}
 $('#bview').onclick=()=>{origin=$('#bview');const d=[[3943,'3.3'],[3946,'3.6'],[3941,'3.1'],[3948,'3.8']].map(([v,q],i)=>({n:i+1,v:(v/1000).toFixed(3),p:soc(v,1)+'%',w:soc(v,1),r:q,c:''}));
   dlg(el('h2',{},t('view')),...[0,1,2,3,4].map(w=>el('button',{class:'vw'+(w===view?' on':''),onclick(){view=w;store.set('view',w);closeD();draw()}},el('span',{class:'vt'},t('view'+w)),w===4?el('div',{class:'dev',dir:'ltr'},...devView({time:'00:02:21',ch:'A',a:'5.2',mah:'2310',type:'LiPo-4S',state:stat(1)+' 69%',pct:69,d,v:'15.78',w:'82',t:31,sp:7})):el('div',{class:'cells v'+w,dir:'ltr'},...cellView(d,w)))),el('button',{onclick:closeD},t('close')))};
-const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch'},o.top=el('div',{class:'top'},o.h=el('h2'),o.bat=el('button',{class:'bat',onclick(){origin=this;const p=packs.find(x=>x.id===sel[c]),k=cur[c];if(!p||k&&!k.i)pickPack(c);else openSheet({id:p.id,u:un[c],c});origin=null}})),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'}),o.state=el('span',{class:'state'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr'}),o.note=el('div',{class:'note'}),
-  o.act=el('div',{class:'act'},o.go=el('button',{class:'go',onclick(){o.src=0;origin=this;startFlow(c,'charge');origin=null}}),o.sto=el('button',{onclick(){o.src=1;origin=this;startFlow(c,'storage');origin=null}}),o.dis=el('button',{onclick(){o.src=2;origin=this;startFlow(c,'discharge');origin=null}}),o.stop=el('button',{class:'stop',onclick(){origin=this;stop(c);origin=null}}),o.wait=el('div',{class:'wt',hidden:''},el('i',{class:'sp'}))));$('#chs').append(o.root);return o});
-function draw(){const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
- cards.forEach((o,c)=>{const r=S.ch[c],p=packs.find(x=>x.id===sel[c]),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
+const ICO={go:'M13 3L5 14h6l-1 7 8-11h-6z',sto:'M4 8h16v11H4zM3 4h18v4H3zM10 12h4',dis:'M12 4v13M6 12l6 6 6-6M5 21h14'},face=(b,d)=>{b.classList.add('ib');b.append(ico(d),b.lb=el('span'))};
+const cards=[0,1].map(c=>{const o={};o.root=el('section',{class:'ch lw'},o.top=el('div',{class:'top'},el('div',{class:'tt'},o.h=el('h2'),o.state=el('span',{class:'state'}))),o.mid=el('div',{class:'mid'},o.big=el('div',{class:'big'})),o.dev=el('div',{class:'dev',dir:'ltr'}),o.nums=el('div',{class:'nums'}),o.cells=el('div',{class:'cells',dir:'ltr',role:'button',tabIndex:0}),o.px=el('div',{class:'pbx',role:'alert',hidden:true},ico('M12 4L2.5 20h19zM12 10v5M12 17.6v.2'),o.pt=el('p'),o.pb=el('button')),
+  o.act=el('div',{class:'act idle'},o.pr=el('div',{class:'pr'},o.bat=el('button',{class:'bat',onclick(){origin=this;if(liveRec(c))openSheet({c});else pickPack(c);origin=null}}),o.hs=el('button',{class:'hs',hidden:true,onclick(){origin=this;if(liveRec(c)&&S.ch[c]&&S.ch[c].status)openSheet({c});else if(tg[c])openSheet({tag:tg[c]});else manual(c);origin=null}},o.hi=el('span',{class:'hi'}),o.hl=el('span'))),o.go=el('button',{class:'go',onclick(){o.src=0;origin=this;startFlow(c,'charge');origin=null}}),o.sto=el('button',{onclick(){o.src=1;origin=this;startFlow(c,'storage');origin=null}}),o.dis=el('button',{onclick(){o.src=2;origin=this;startFlow(c,'discharge');origin=null}}),o.stop=el('button',{class:'stop',onclick(){origin=this;stop(c);origin=null}}),o.wait=el('div',{class:'wt',hidden:''},el('i',{class:'sp'}))));$('#chs').append(o.root);return o});
+cards.forEach(o=>{face(o.go,ICO.go);face(o.sto,ICO.sto);face(o.dis,ICO.dis)});
+/* a tap or a swipe on the cells turns them over: voltage <-> resistance. The children ignore the finger, so redrawing them never swallows a tap */
+function flip(c){const o=cards[c],go=()=>{OM[c]=!OM[c];draw()};if(view===3)return;if(o.fl)o.fl();if(still())return go();
+  const R=o.root.getBoundingClientRect(),C=o.cells.getBoundingClientRect(),old=o.cells.cloneNode(true),toR=!OM[c];go();
+  const W=C.width+8,H=C.height-2,z=Math.min(76,H),m=.42,T={duration:460,easing:'linear',fill:'both'},G=[47,122,82],L=[52,104,148],N=(getComputedStyle(o.root).backgroundColor.match(/\d+/g)||[32,38,42]).slice(0,3).map(Number),an=[];
+  old.removeAttribute('role');old.removeAttribute('tabindex');Object.assign(old.style,{position:'absolute',left:'4px',top:0,width:C.width+'px',height:C.height+'px',margin:0,flex:'none'});
+  const bb=el('div',{class:'fb'},old),box=el('div',{class:'mo','aria-hidden':'true'},bb);Object.assign(bb.style,{left:C.left-R.left-o.root.clientLeft-4+'px',top:C.top-R.top-o.root.clientTop+'px',width:W+'px',height:H+'px'});o.root.append(box);o.cells.style.zIndex=3;/* the new numbers sit on the bubble, not under it */
+  /* one window closes to a bubble and opens again without stopping. It only crops: the numbers inside are never squashed */
+  const io=t=>t*t*(3-2*t),size=q=>q<m?1-io(q/m):1-Math.pow(1-io((q-m)/(1-m)),1.6),crop=(q,e)=>{const k=size(q),x=(W-mix(z,W,k))/2,y=(H-mix(z,H,Math.pow(k,.85)))/2;return 'inset('+y+'px '+(x-e)+'px '+(y+(e?2:0))+'px '+(x-e)+'px round '+mix(z/2,18,k)+'px)'};
+  const a=toR?G:L,b=toR?L:G,rgb=q=>{const u=q<m?N.map((v,i)=>mix(v,a[i],io(cl(q/.3)))):N.map((v,i)=>mix(b[i],v,io(cl((q-.5)/.46)))),f=io(cl((q-.3)/.24));return 'rgb('+u.map((v,i)=>Math.round(q<.3||q>.54?v:mix(a[i],b[i],f)))+')'};
+  an.push(bb.animate(keys(q=>({clipPath:crop(q,0),backgroundColor:rgb(q)}),40),T),
+   old.animate(keys(q=>({opacity:1-io(cl(q/.26)),transform:'scale('+mix(1,.9,io(cl(q/m)))+')'}),40),T),
+   o.cells.animate(keys(q=>({clipPath:q>.97?'inset(-9px)':crop(q,4),opacity:io(cl((q-.46)/.3)),transform:'scale('+mix(.94,1,io(cl((q-m)/(1-m))))+')'}),40),T));
+  const fin=()=>{if(o.fl!==fin)return;o.fl=null;an.forEach(x=>x.cancel());box.remove();o.cells.style.zIndex=''};o.fl=fin;an[0].onfinish=fin;setTimeout(fin,900)}
+cards.forEach((o,c)=>{let x=null,sw=false;o.cells.onpointerdown=e=>{x=e.clientX;sw=false};o.cells.onpointerup=e=>{if(x!==null&&Math.abs(e.clientX-x)>36){sw=true;if(S.ch[c])flip(c)}x=null};o.cells.onclick=()=>{if(!sw&&S.ch[c]&&live(S.ch[c]).length)flip(c);sw=false};o.cells.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(c)}}});
+function draw(){ports();const on=S.conn||S.want;$('#bcon').textContent=t(on?'disconnect':'connect');$('#bcon').className=on?'':'go';
+ cards.forEach((o,c)=>{const r=S.ch[c],p=stale[c]&&!r?null:bat(c),run=!!(r&&r.status),fin=r&&DONE.includes(r.status);const old=S.want&&!S.ready;o.root.className='ch lw'+(old&&r?' old':'')+(r&&r.err?' err':fin?' done':run?' run':'');
   const kind=S.busy[c]?'busy':run?(fin?'fin':'run'):'idle',mv=o.kind&&o.kind!==kind&&!still(),A=mv?snap(o):null;if(kind==='busy'&&o.kind!=='busy'){o.ww=o.kind==='run'||o.kind==='fin';o.wait.classList.toggle('rd',o.kind==='run')}const wide=kind==='busy'?!!o.ww:run;
-  o.h.textContent=chn(c);o.go.textContent=t('charge');o.sto.textContent=t('storage');o.dis.textContent=t('discharge');o.stop.textContent=t(fin?'done':'stop');o.stop.className=fin?'fin':'stop';
-  o.state.textContent=S.busy[c]?t('wait'):old&&r?t('stale'):r?(r.err?errTxt(r.err):stat(r.status)):'—';
-  const v=r?live(r):[],sum=v.reduce((a,b)=>a+b,0);o.big.replaceChildren(r&&(r.vout||sum)?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'—',el('small',{},' V'+(run&&r.pct<=100?'  ·  '+r.pct+'%':'')));o.big.dir='ltr';
-  const neg=!!r&&[4,5,7].includes(r.status);const two=x=>String(x>99?0:x).padStart(2,'0');o.nums.replaceChildren(...[[t('current'),r?(Math.abs(r.amps)/1000).toFixed(1)+' A':'—'],[t(neg?'used':'charged'),r?Math.abs(r.mah)+' mAh':'—'],[t('time'),r?two(r.h)+':'+two(r.m)+':'+two(r.s):'—'],[t('temp'),r?r.temp+'°':'—']].map(([a,b])=>el('div',{},el('span',{},a),iso(b))));
+  o.h.textContent=chn(c);o.go.lb.textContent=t('charge');o.sto.lb.textContent=t('storage');o.dis.lb.textContent=t('discharge');o.stop.textContent=t(fin?'done':'stop');o.stop.className=fin?'fin':'stop';
+  {const x=S.busy[c]?t('wait'):old&&r?t('stale'):r?(r.err?errTxt(r.err):stat(r.status)):'—';o.sk=x;o.state.textContent=x+(run&&!fin&&!S.busy[c]&&!r.err&&!old&&r.pct<=100?' '+iso(r.pct+'%'):'')}
+  const v=r?live(r):[],sum=v.reduce((a,b)=>a+b,0);o.big.replaceChildren(...[[r&&(r.vout||sum)?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'—',' V'],[r?(Math.abs(r.amps)/1000).toFixed(1):'—',' A']].map(([a,b])=>el('div',{},el('span',{dir:'ltr'},a,el('small',{},b)))));
+  const neg=!!r&&[4,5,7].includes(r.status);const two=x=>String(x>99?0:x).padStart(2,'0');o.nums.replaceChildren(...(run?[Math.abs(r.mah)+' mAh',hm((r.h>99?0:r.h)*3600+r.m*60+r.s),r.temp+'°']:[]).map(x=>el('div',{},iso(x))));o.root.classList.toggle('idl',!run);
   const ty=run?r.type:p?p.type:1,lo=Math.min(...v),hi=Math.max(...v),last=v.length?Math.max(...r.cells.map((x,i)=>x>500?i+1:0)):0;
-  o.cells.className='cells v'+view;o.cells.replaceChildren(...cellView(Array.from({length:last},(_,i)=>{const x=r.cells[i],has=x>500,pc=has?soc(x,ty):0;return {n:i+1,v:has?(x/1000).toFixed(3):'–',p:has?pc+'%':'–',w:pc,r:has&&r.res[i]>0?(r.res[i]/10).toFixed(1):'–',c:!has?' none':pc<10?' bad':hi-lo>30&&x===lo?' low':''}}),view));
+  const om=OM[c]&&view!==3;o.cells.className='cells v'+view;o.cells.replaceChildren(...cellView(Array.from({length:last},(_,i)=>{const x=r.cells[i],has=x>500,pc=has?soc(x,ty):0;return {n:i+1,v:has?(x/1000).toFixed(3):'–',p:has?pc+'%':'–',w:pc,r:has&&(LR[c]||r.res)[i]>0?((LR[c]||r.res)[i]/10).toFixed(1):'–',c:!has?' none':pc<10?' bad':hi-lo>30&&x===lo?' low':''}}),view,om));o.cells.classList.toggle('om',om);o.cells.setAttribute('aria-label',t(om?'g_res':'cells'));if(view===3){o.cells.removeAttribute('role');o.cells.tabIndex=-1}else{o.cells.setAttribute('role','button');o.cells.tabIndex=0}
   o.root.classList.toggle('dv',view===4);if(view===4){const sg=x=>(neg&&x?'-':'')+x,none=t(S.ready?'nobat':S.conn?'connecting':'off');o.dev.replaceChildren(...devView({time:r?two(r.h)+':'+two(r.m)+':'+two(r.s):'--:--:--',ch:'AB'[c],a:r?sg((Math.abs(r.amps)/1000).toFixed(1)):'-',mah:r?sg(Math.abs(r.mah)):'-',
     type:v.length?(TN[ty]||'')+'-'+v.length+'S':'',state:S.busy[c]?t('wait'):old&&r?t('stale'):r?(r.err?errTxt(r.err):stat(r.status)+(run&&r.pct<=100?' '+r.pct+'%':'')):'',err:!!(r&&r.err),pct:run?Math.min(r.pct,100):0,
     d:Array.from({length:last},(_,i)=>{const x=r.cells[i];return {n:i+1,v:x>500?(x/1000).toFixed(3)+'V':'–',r:x>500&&r.res[i]>0?(r.res[i]/10).toFixed(1):'–',c:x>500&&hi-lo>30&&x===lo?' low':''}}),empty:v.length?'':none,v:r?((run?r.vout||sum:sum||r.vout)/1000).toFixed(2):'-',w:r?sg(Math.abs(r.pout)):'-',t:r?r.temp:'-',sp:v.length>1?hi-lo:'-'}))}
+  {let q=prob[c],x='';if(q&&q.x)x=q.x;else if(q){x=p&&r&&!r.status&&!S.busy[c]?check(r,p,q.m):'';if(!x&&!old)prob[c]=null}
+   o.root.classList.toggle('pb',!!x);o.px.classList.toggle('rd',!!(q&&q.x));if(!!x===o.px.hidden){o.px.hidden=!x;if(x)popIn(o.px)}if(x){const tagged=!!tg[c],cells=!q.x&&!tagged&&v.length!==p.cells;if(!q.x&&tagged&&v.length&&v.length!==p.cells)x=t('c_tag',v.length,p.cells,iso((sum/1000).toFixed(2)+' V'));o.pt.textContent=x;o.pb.textContent=t(cells?'p_pick':'close');o.pb.onclick=()=>{if(cells){origin=o.pb;pickPack(c);origin=null}else{prob[c]=null;draw()}}}}
   if(!v.length)o.cells.append(el('div',{class:'empty'},t(S.ready?'nobat':S.conn?'connecting':'off')));
-  o.note.textContent=v.length>1?t('diff',iso((hi-lo)+' mV'))+(run?' · '+t('says',iso((TN[r.type]||r.type)+' '+(r.tgtV/1000).toFixed(2)+'V')):''):'';
-  const pk=lang+un[c]+!!(cur[c]&&!cur[c].i)+JSON.stringify(p||0);if(o.pk!==pk){o.pk=pk;o.bat.replaceChildren(p&&!(cur[c]&&!cur[c].i)?el('span',{},el('b',{},nameOf(p,un[c])),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
-  o.bat.disabled=kind==='busy';{const lowr=(view===4||view===0)&&(wide||innerHeight>800),pa=lowr?o.act:o.top,ps=lowr?o.top:o.mid;if(o.bat.parentNode!==pa)lowr?pa.prepend(o.bat):pa.append(o.bat);if(o.state.parentNode!==ps)ps.append(o.state);o.act.classList.toggle('idle',!wide);o.act.classList.toggle('wb',wide&&kind==='busy');o.root.classList.toggle('lw',lowr)}
-  o.go.hidden=o.sto.hidden=o.dis.hidden=kind!=='idle';o.stop.hidden=kind!=='run'&&kind!=='fin';o.wait.hidden=kind!=='busy';const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off;o.kind=kind;if(mv)morph(o,A,snap(o));if(o.stx!==o.state.textContent){if(o.stx)popIn(o.state);o.stx=o.state.textContent}});shDraw()}
+  if(v.length>1&&hi-lo>30)o.nums.append(el('div',{class:'dfw'},iso('Δ '+(hi-lo)+' mV')));
+  const pk=lang+JSON.stringify(p||0);if(o.pk!==pk){o.pk=pk;o.bat.replaceChildren(p?el('span',{},el('b',{},p.name),el('small',{},sub(p))):el('b',{},t('bat_pick')))}
+  o.bat.disabled=kind==='busy';/* the lower part is the same in every display and every state: preset row, then the actions */
+  o.go.hidden=o.sto.hidden=o.dis.hidden=kind!=='idle';o.stop.hidden=kind!=='run'&&kind!=='fin';o.wait.hidden=kind!=='busy';const off=!S.ready||S.busy[c]||S.busy[1-c];o.go.disabled=o.sto.disabled=o.dis.disabled=off;o.stop.disabled=off;o.kind=kind;const lv=run&&!!liveRec(c),ht=lv?'graph':tg[c]?'hist':'manual',first=!o.ht,nw=o.ht!==ht;if(nw){o.ht=ht;o.hs.dataset.k=ht;o.hi.replaceChildren(ico({graph:'M3 20h18M4 15l5-5 4 3 7-8',hist:'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.5l3 2',manual:'M4 7h9M19 7h1M4 17h1M11 17h9M13 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0'}[ht]))}
+  o.hl.textContent=t(ht);o.hs.disabled=ht==='manual'&&(off||run||!v.length);if(first)o.hs.hidden=false;else if(o.tap){o.tap=false;budd(o,true,true)}else if(nw)turn(o);if(mv)morph(o,A,snap(o));if(o.stx!==o.sk){if(o.stx)popIn(o.state);o.stx=o.sk}});shDraw()}
 
 /* ---------- demo charger (speaks the real frame format) ---------- */
-function demo(opt={}){S.demo=true;hist=[];cur=[null,null];tr=T.demo=mkDemo(opt);status('demo');up()}
+function demo(opt={}){stale.fill(false);S.demo=true;hist=[];cur=[null,null];tags={};tg=['',''];man=[null,null];tr=T.demo=mkDemo(opt);status('demo');up()}
 function mkDemo(opt){const n=[6,4],ch=[0,1].map(i=>({st:0,type:3,mv:3650,ma:2000,mah:0,sec:0,cells:Array.from({length:6},(_,k)=>k<n[i]?3790+((k*7+i*5)%19):0),n:n[i]}));let last=0;
  const reply=(cmd,d)=>{const f=P.build(cmd,d,0x20,0x11);setTimeout(()=>{for(let i=0;i<f.length;i+=20)rx(f.slice(i,i+20))},15)},w=v=>[v&255,(v>>8)&255];
  const tick=setInterval(()=>ch.forEach(h=>{if(h.st===4){h.sec++;h.mah+=Math.round(h.ma/60);h.cells=h.cells.map(v=>v?Math.max(h.mv,v-(opt.rate||2)):0);if(h.cells.slice(0,h.n).every(v=>v<=h.mv))h.st=5}
@@ -697,7 +781,7 @@ function mkDemo(opt){const n=[6,4],ch=[0,1].map(i=>({st:0,type:3,mv:3650,ma:2000
   else if(f[4]===0x45){if(opt.stuck)return;ch[last].st=0;if(opt.stopAll)ch.forEach(h=>h.st=0);reply(0x45,[0,last])}}}}
 setLang(store.get('lang','en'));draw();
 if(!store.get('seen',0))dlg(el('h2',{},'ChargeDeck'),el('p',{style:'margin-bottom:16px'},t('notice')),el('div',{class:'row'},el('button',{class:'go',onclick(){store.set('seen',1);closeD()}},'OK')));
-cur.forEach((k,c)=>{if(k&&k.i&&k.i===sel[c])un[c]=k.u});draw();
+man=man.map((m,c)=>cur[c]?m:null);cur.forEach((k,c)=>{if(k&&k.i&&tags[k.i])tg[c]=k.i});draw();
 if(window.Native){const a=store.get('addr','');if(a){status('connecting');Native.connect(a)}}
 nfcIn();
 </script></body></html>
