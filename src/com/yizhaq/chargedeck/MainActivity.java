@@ -61,7 +61,10 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() { service(false, "", ""); stopScan(); close(); web.destroy(); super.onDestroy(); }
-    @Override public void onBackPressed() { moveTaskToBack(true); }
+    /** An open window takes one step back or closes; only with nothing open does the app go to the background. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("!!(window.onBack&&onBack())", new ValueCallback<String>() { public void onReceiveValue(String v) { if (!"true".equals(v) && !isDestroyed()) moveTaskToBack(true); } });
+    }
 
     @Override protected void onResume() {
         super.onResume(); emit("resume");
@@ -287,7 +290,10 @@ public class MainActivity extends Activity {
         @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int st) {
             post(new Runnable() { public void run() { start(); } });
         }
-        void start() { if (!started) { started = true; up = true; tries = 0; emit("up"); if (!auto) askNotify(); } }
+        void start() { if (!started) { started = true; up = true; tries = 0; emit("up"); if (!auto) askNotify(); rssi(); } }
+        /** Signal strength, for the connection diary. Asks the phone's own radio, nothing is sent to the charger. */
+        void rssi() { if (my != gen || !up || gatt == null) return; try { gatt.readRemoteRssi(); } catch (Exception e) { } ui.postDelayed(new Runnable() { public void run() { rssi(); } }, 5000); }
+        @Override public void onReadRemoteRssi(BluetoothGatt g, int v, int st) { if (my == gen && st == 0) emit("rssi", "v", String.valueOf(v)); }
         @Override public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) {
             byte[] v = c.getValue();
             if (my != gen || v == null) return;
